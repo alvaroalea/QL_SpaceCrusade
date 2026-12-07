@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "paths": {
+    "original": "Original",
+    "ql_png": "QL-PNG",
+    "ql_manual": "QL-Manual",
+    "ql": "QL"
+  },
+  "origen": {
+    "par": 1.0,
+    "nota": "alto/ancho del p\u00edxel del original en pantalla 4:3: Spectrum 256x192 = 1.0; VGA 320x200 = 1.2; EGA 320x200 = 1.2"
+  },
+  "defaults": {
+    "ql4": {
+      "escala_x": 2,
+      "resample": "lanczos",
+      "dither": "ATK=8",
+      "sigma": 0.6,
+      "alpha_threshold": 128,
+      "multiplo_ancho": true
+    },
+    "ql8": {
+      "escala_x": 1,
+      "resample": "lanczos",
+      "dither": "ATK=8",
+      "sigma": 0.6,
+      "alpha_threshold": 128,
+      "multiplo_ancho": true
+    }
+  },
+  "variantes": [
+    "NONE",
+    "ORD=4",
+    "ORD=8",
+    "ATK=8",
+    "ATK=50",
+    "ATK",
+    "FLOYD=50",
+    "FLOYD"
+  ],
+  "perfiles": {
+    "pixelart": {
+      "resample": "nearest",
+      "dither": "NONE",
+      "sigma": 0
+    },
+    "iso": {
+      "par_origen": 1.2,
+      "escala": [
+        0.75,
+        1.125
+      ],
+      "multiplo_ancho": true,
+      "resample": "box",
+      "dither": "ATK=8",
+      "sigma": 0
+    }
+  },
+  "assets": {
+    "tiles/*": {
+      "perfil": "pixelart",
+      "escala": [
+        1,
+        1.3333333333333333
+      ]
+    },
+    "sprites/*": {
+      "perfil": "pixelart",
+      "escala": [
+        1,
+        1.3333333333333333
+      ]
+    },
+    "fuente.png": {
+      "perfil": "pixelart",
+      "escala": [
+        1,
+        1.375
+      ],
+      "grid": {
+        "columns": 16,
+        "rows": 16,
+        "separator": 0
+      }
+    },
+    "pantallas/*": {
+      "perfil": "pixelart",
+      "escala": [
+        1,
+        1.3333333333333333
+      ]
+    }
+  },
+  "paquetes": {
+    "tiles": {
+      "modo": "ql8",
+      "incluye": [
+        "tiles/*"
+      ],
+      "salida": "build/tiles.bin"
+    },
+    "sprites": {
+      "modo": "ql8",
+      "incluye": [
+        "sprites/*"
+      ],
+      "salida": "build/sprites.bin"
+    },
+    "fuente": {
+      "modo": "ql8",
+      "incluye": [
+        "fuente.png"
+      ],
+      "salida": "build/fuente.bin"
+    },
+    "menus": {
+      "modo": "ql8",
+      "incluye": [
+        "pantallas/pantalla_carga.png",
+        "pantallas/titulo.png",
+        "pantallas/menu_principal.png",
+        "pantallas/seleccion_grupos.png",
+        "pantallas/capitulo_menu.png",
+        "pantallas/setup_equipo.png",
+        "pantallas/setup_marinos.png",
+        "pantallas/grupos_hecho.png",
+        "pantallas/lista_misiones.png",
+        "pantallas/briefing_m1.png",
+        "pantallas/informe_mision.png"
+      ],
+      "salida": "build/menus.bin"
+    },
+    "juego": {
+      "modo": "ql8",
+      "incluye": [
+        "pantallas/juego_m1.png",
+        "pantallas/juego_marino.png"
+      ],
+      "salida": "build/juego.bin"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+ "descripcion": "Patron de fondo (suelo en rejilla) replicado por bank1:E2D1 en todo el buffer; blanco = bit 1. Ocho copias identicas (2 filas x 4 columnas, losetas 0..7).",
+ "origen": "analisis/iso/iso_fondo.png",
+ "celda": [
+  32,
+  16
+ ],
+ "columnas": 4,
+ "separador": 1,
+ "salida": "celdas",
+ "paquete": "iso",
+ "escala_y": 1.0,
+ "nombres": [
+  "iso_fondo/suelo_0",
+  "iso_fondo/suelo_1",
+  "iso_fondo/suelo_2",
+  "iso_fondo/suelo_3",
+  "iso_fondo/suelo_4",
+  "iso_fondo/suelo_5",
+  "iso_fondo/suelo_6",
+  "iso_fondo/suelo_7"
+ ],
+ "tam": [
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ]
+ ],
+ "relleno_arriba": 4,
+ "alinear": "abajo"
+}

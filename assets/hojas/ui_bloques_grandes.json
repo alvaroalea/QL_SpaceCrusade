@@ -1,0 +1,47 @@
+{
+ "descripcion": "Bloques graficos de interfaz de bank4:C000.. (rutina 8745: [w celdas|bit7=RLE col][h px|bit7=LZ] + datos fila a fila). Color: atributo con el que se dibujo (9E15). Ver 10_ui_iso.md.",
+ "origen": "analisis/ui/ui_bloques_grandes_hoja.png",
+ "celda": [
+  128,
+  24
+ ],
+ "columnas": 4,
+ "separador": 1,
+ "salida": "celdas",
+ "paquete": "ui",
+ "escala_y": 1.3125,
+ "nombres": [
+  "ui_bloques_grandes/gfx_C000",
+  "ui_bloques_grandes/gfx_C182",
+  "ui_bloques_grandes/gfx_C1D2",
+  "ui_bloques_grandes/gfx_C2EC",
+  "ui_bloques_grandes/gfx_C396",
+  "ui_bloques_grandes/gfx_C888"
+ ],
+ "tam": [
+  [
+   128,
+   24
+  ],
+  [
+   48,
+   13
+  ],
+  [
+   48,
+   24
+  ],
+  [
+   56,
+   24
+  ],
+  [
+   56,
+   22
+  ],
+  [
+   64,
+   15
+  ]
+ ]
+}

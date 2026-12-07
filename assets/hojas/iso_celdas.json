@@ -1,0 +1,124 @@
+{
+ "descripcion": "Registros de celda de la vista isometrica. Valor de celda v (0x11..0x29, sin bit 7) -> puntero en la tabla bank1:E3DA[(v-0x10)*2 & 0xFF]. 0x00-0x0E,0x10: no dibujan (suelo = fondo); 0x0F: registro de mision (iso_objetos_mision, A7B0); 0x30-0x3F: marinos (iso_marinos); 0x40-0x77: unidades (iso_unidades). Origen del dibujo: ver 10_ui_iso.md (posicion = baja-izquierda, flags: bit7 +8 px x, bit6 -8 px x, bit5 +8 y, bits0-4 sube la base).",
+ "origen": "analisis/iso/iso_celdas.png",
+ "celda": [
+  32,
+  40
+ ],
+ "columnas": 6,
+ "separador": 1,
+ "salida": "celdas",
+ "paquete": "iso",
+ "escala_y": 1.0,
+ "nombres": [
+  "iso_celdas/celda_C000",
+  "iso_celdas/celda_C143",
+  "iso_celdas/celda_C286",
+  "iso_celdas/celda_C3C9",
+  "iso_celdas/celda_C50C",
+  "iso_celdas/celda_C64F",
+  "iso_celdas/celda_C6D2",
+  "iso_celdas/celda_C755",
+  "iso_celdas/celda_C813",
+  "iso_celdas/celda_C8CE",
+  "iso_celdas/celda_CA11",
+  "iso_celdas/celda_CAAB",
+  "iso_celdas/celda_CB2E",
+  "iso_celdas/celda_CBB1",
+  "iso_celdas/celda_CC57",
+  "iso_celdas/celda_CCFB",
+  "iso_celdas/celda_DD26",
+  "iso_celdas/celda_DD9D",
+  "iso_celdas/celda_DE65",
+  "iso_celdas/celda_DF3B",
+  "iso_celdas/fuera_de_mapa_DF3B"
+ ],
+ "tam": [
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   32
+  ],
+  [
+   32,
+   32
+  ],
+  [
+   32,
+   32
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   32,
+   16
+  ]
+ ],
+ "relleno_arriba": 4,
+ "alinear": "abajo"
+}

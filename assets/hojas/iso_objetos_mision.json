@@ -1,0 +1,64 @@
+{
+ "descripcion": "Registros graficos propios de mision: cabecera +0x6B (A7B0) = registro de la celda 0x0F, +0x71 (A7B6) = registro de la unidad clase 9 (se escriben en bank1:E264/E266 y E268/E26A al iniciar la mision).",
+ "origen": "analisis/iso/iso_objetos_mision.png",
+ "celda": [
+  32,
+  40
+ ],
+ "columnas": 5,
+ "separador": 1,
+ "salida": "celdas",
+ "paquete": "iso",
+ "escala_y": 1.0,
+ "nombres": [
+  "iso_objetos_mision/mision_C8CE",
+  "iso_objetos_mision/mision_E40E",
+  "iso_objetos_mision/mision_E491",
+  "iso_objetos_mision/mision_E4D4",
+  "iso_objetos_mision/mision_E517",
+  "iso_objetos_mision/mision_E55A",
+  "iso_objetos_mision/mision_E59D",
+  "iso_objetos_mision/mision_E5E0",
+  "iso_objetos_mision/mision_E623"
+ ],
+ "tam": [
+  [
+   32,
+   40
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ],
+  [
+   16,
+   16
+  ]
+ ],
+ "relleno_arriba": 4,
+ "alinear": "abajo"
+}
