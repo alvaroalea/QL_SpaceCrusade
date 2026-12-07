@@ -1,0 +1,514 @@
+{
+ "descripcion": "Sprites 16x16 con mascara (mascara 1 = fondo; imagen 1 = tinta con el ink del atributo; interior con imagen 0 = negro/paper del fondo). 33 bloques contiguos bank4:D378. sets: tabla bank4:CDF0 de 12 punteros a conjuntos de imagenes (0x44 bytes cada una; direccion/giro por la tabla bank4:E12F: offset16,flags(bit0 espejo H?, bit1 espejo V?),0).",
+ "sprites": [
+  {
+   "id": 0,
+   "bank": 4,
+   "addr": "D378",
+   "bytes": 68,
+   "png": "sprites/sprite_00.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": 1,
+   "bank": 4,
+   "addr": "D3BC",
+   "bytes": 68,
+   "png": "sprites/sprite_01.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    64,
+    0
+   ]
+  },
+  {
+   "id": 2,
+   "bank": 4,
+   "addr": "D400",
+   "bytes": 68,
+   "png": "sprites/sprite_02.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 3,
+   "bank": 4,
+   "addr": "D444",
+   "bytes": 68,
+   "png": "sprites/sprite_03.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 4,
+   "bank": 4,
+   "addr": "D488",
+   "bytes": 68,
+   "png": "sprites/sprite_04.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    7,
+    128
+   ]
+  },
+  {
+   "id": 5,
+   "bank": 4,
+   "addr": "D4CC",
+   "bytes": 68,
+   "png": "sprites/sprite_05.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 6,
+   "bank": 4,
+   "addr": "D510",
+   "bytes": 68,
+   "png": "sprites/sprite_06.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 7,
+   "bank": 4,
+   "addr": "D554",
+   "bytes": 68,
+   "png": "sprites/sprite_07.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 8,
+   "bank": 4,
+   "addr": "D598",
+   "bytes": 68,
+   "png": "sprites/sprite_08.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 9,
+   "bank": 4,
+   "addr": "D5DC",
+   "bytes": 68,
+   "png": "sprites/sprite_09.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 10,
+   "bank": 4,
+   "addr": "D620",
+   "bytes": 68,
+   "png": "sprites/sprite_10.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 11,
+   "bank": 4,
+   "addr": "D664",
+   "bytes": 68,
+   "png": "sprites/sprite_11.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 12,
+   "bank": 4,
+   "addr": "D6A8",
+   "bytes": 68,
+   "png": "sprites/sprite_12.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 13,
+   "bank": 4,
+   "addr": "D6EC",
+   "bytes": 68,
+   "png": "sprites/sprite_13.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 14,
+   "bank": 4,
+   "addr": "D730",
+   "bytes": 68,
+   "png": "sprites/sprite_14.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 15,
+   "bank": 4,
+   "addr": "D774",
+   "bytes": 68,
+   "png": "sprites/sprite_15.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 16,
+   "bank": 4,
+   "addr": "D7B8",
+   "bytes": 68,
+   "png": "sprites/sprite_16.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 17,
+   "bank": 4,
+   "addr": "D7FC",
+   "bytes": 68,
+   "png": "sprites/sprite_17.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    64
+   ]
+  },
+  {
+   "id": 18,
+   "bank": 4,
+   "addr": "D840",
+   "bytes": 68,
+   "png": "sprites/sprite_18.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 19,
+   "bank": 4,
+   "addr": "D884",
+   "bytes": 68,
+   "png": "sprites/sprite_19.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    128
+   ]
+  },
+  {
+   "id": 20,
+   "bank": 4,
+   "addr": "D8C8",
+   "bytes": 68,
+   "png": "sprites/sprite_20.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    5,
+    94
+   ]
+  },
+  {
+   "id": 21,
+   "bank": 4,
+   "addr": "D90C",
+   "bytes": 68,
+   "png": "sprites/sprite_21.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    13,
+    94,
+    231,
+    96
+   ]
+  },
+  {
+   "id": 22,
+   "bank": 4,
+   "addr": "D950",
+   "bytes": 68,
+   "png": "sprites/sprite_22.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    15,
+    224,
+    245,
+    64
+   ]
+  },
+  {
+   "id": 23,
+   "bank": 4,
+   "addr": "D994",
+   "bytes": 68,
+   "png": "sprites/sprite_23.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    245,
+    96,
+    31,
+    255
+   ]
+  },
+  {
+   "id": 24,
+   "bank": 4,
+   "addr": "D9D8",
+   "bytes": 68,
+   "png": "sprites/sprite_24.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    31,
+    104,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 25,
+   "bank": 4,
+   "addr": "DA1C",
+   "bytes": 68,
+   "png": "sprites/sprite_25.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 26,
+   "bank": 4,
+   "addr": "DA60",
+   "bytes": 68,
+   "png": "sprites/sprite_26.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 27,
+   "bank": 4,
+   "addr": "DAA4",
+   "bytes": 68,
+   "png": "sprites/sprite_27.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 28,
+   "bank": 4,
+   "addr": "DAE8",
+   "bytes": 68,
+   "png": "sprites/sprite_28.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    0,
+    0,
+    85,
+    87
+   ]
+  },
+  {
+   "id": 29,
+   "bank": 4,
+   "addr": "DB2C",
+   "bytes": 68,
+   "png": "sprites/sprite_29.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    168,
+    234,
+    8,
+    160
+   ]
+  },
+  {
+   "id": 30,
+   "bank": 4,
+   "addr": "DB70",
+   "bytes": 68,
+   "png": "sprites/sprite_30.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    12,
+    96,
+    20,
+    136
+   ]
+  },
+  {
+   "id": 31,
+   "bank": 4,
+   "addr": "DBB4",
+   "bytes": 68,
+   "png": "sprites/sprite_31.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    19,
+    8,
+    0,
+    128
+   ]
+  },
+  {
+   "id": 32,
+   "bank": 4,
+   "addr": "DBF8",
+   "bytes": 68,
+   "png": "sprites/sprite_32.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    1,
+    128,
+    9,
+    32
+   ]
+  }
+ ],
+ "sets_tabla_CDF0": [
+  "D378",
+  "D668",
+  "D404",
+  "D800",
+  "D59C",
+  "D734",
+  "D4D0",
+  "D8CC",
+  "D954",
+  "D9DC",
+  "DA64",
+  "DC4A"
+ ]
+}

@@ -1,0 +1,42 @@
+# Graficos de Space Crusade (ZX Spectrum 128K). Pixel original 1x1 (relacion de aspecto 1,0). Color por atributo de celda 8x8 (PNG ya resuelto; paleta ZX normal/brillo).
+# fuente.png: 16x16 caracteres de 8x8, blanco sobre alfa (bank3:D75A)
+# tiles/tile_NNN.png 16x16 (celda de hoja tiles_hoja.png: 17x17, 16 por fila) -> tiles.json
+# sprites/sprite_NN.png 16x16 con alfa (hoja sprites_hoja.png: 17x17, 11 por fila) -> sprites.json
+pantallas/pantalla_carga.png 256 192 Pantalla de carga (bloque TZX 5, 6912 bytes)
+pantallas/titulo.png 256 192 Pantalla de titulo/creditos del juego (tras el cargador; la imagen de carga es el bloque TZX 5)
+pantallas/menu_principal.png 256 192 Menu principal (3 botones)
+pantallas/seleccion_grupos.png 256 192 Seleccion de capitulo (Blood Angels / Imperial Fists / Ultra Marines)
+pantallas/capitulo_menu.png 256 192 Capitulo elegido: SETUP / LOAD / STATUS
+pantallas/setup_equipo.png 256 192 SETUP: arma del comandante, equipo y ordenes (cartas)
+pantallas/setup_marinos.png 256 192 SETUP: marinos y armas
+pantallas/grupos_hecho.png 256 192 Vuelta a seleccion de grupos
+pantallas/lista_misiones.png 256 192 Lista de 12 misiones
+pantallas/briefing_m1.png 256 192 Briefing de la mision 1
+pantallas/juego_m1.png 256 192 Tablero: vista 9x9 tiles de 16x16, minimapa, panel de marino, iconos de accion, retratos
+pantallas/juego_marino.png 256 192 Marino seleccionado (nombre, arma, carta de equipo)
+pantallas/informe_mision.png 256 192 Informe de mision (al abandonar/terminar)
+pantallas/juego_m02.png 256 192 Tablero de la mision 2 al empezar
+pantallas/juego_m03.png 256 192 Tablero de la mision 3 al empezar
+pantallas/juego_m04.png 256 192 Tablero de la mision 4 al empezar
+pantallas/juego_m05.png 256 192 Tablero de la mision 5 al empezar
+pantallas/juego_m06.png 256 192 Tablero de la mision 6 al empezar
+pantallas/juego_m07.png 256 192 Tablero de la mision 7 al empezar
+pantallas/juego_m08.png 256 192 Tablero de la mision 8 al empezar
+pantallas/juego_m09.png 256 192 Tablero de la mision 9 al empezar
+pantallas/juego_m10.png 256 192 Tablero de la mision 10 al empezar
+pantallas/juego_m11.png 256 192 Tablero de la mision 11 al empezar
+pantallas/juego_m12.png 256 192 Tablero de la mision 12 al empezar
+pantallas/mapa_mision_01.png 640 640 mapa completo de la mision 1 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_02.png 640 640 mapa completo de la mision 2 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_03.png 640 640 mapa completo de la mision 3 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_04.png 640 640 mapa completo de la mision 4 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_05.png 640 640 mapa completo de la mision 5 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_06.png 640 640 mapa completo de la mision 6 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_07.png 640 640 mapa completo de la mision 7 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_08.png 640 640 mapa completo de la mision 8 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_09.png 640 640 mapa completo de la mision 9 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_10.png 640 640 mapa completo de la mision 10 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_11.png 640 640 mapa completo de la mision 11 (40x40 celdas de 16x16, tiles originales)
+pantallas/mapa_mision_12.png 640 640 mapa completo de la mision 12 (40x40 celdas de 16x16, tiles originales)
+# T014: 2d/unidades2d_hoja.png 8 columnas (orientaciones 1..8) x 15 filas (3 marinos por colores de grupo + 12 conjuntos CDF0), celda 16x16, separador 1 px, alfa por mascara, pixel 1:1 (aspecto 1,0); metadatos en assets/json/unidades2d.json y 2d/unidades2d_hoja.json (origen bank4:CE08 y bank4:CDF0, regla bank4:E12F)
+graficos/2d/unidades2d_hoja.png 8x15 celdas de 16x16 (hoja 137x256)

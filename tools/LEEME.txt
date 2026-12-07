@@ -1,0 +1,33 @@
+SPACE CRUSADE para Sinclair QL
+==============================
+Requisitos: QL con 640 KB (o mas), Minerva o JS ROM, modo 8 (256x256). Opcional: QSound (musica/efectos), raton QIMSI/QIMI.
+Ficheros: spacecrusade (ejecutable), boot, paquetes *_bin, sonido_bin y musica_bin, game_<L>_bin (textos del juego) y la campana: spacecrusade_<L>_cam + spacecrusade_<L>_sc1..scC
+(las 12 misiones y sus textos; L = s espanol, e ingles). Otras campanas: copiar su fichero *_cam y los 12 que nombra; el tercer boton del menu las lista y carga.
+
+QL real / otro emulador
+  Una sola imagen para los dos idiomas. Disco 720 KB (spacecrusade.img): insertar en flp1_ y escribir  LRUN flp1_boot   (o arrancar con BOOT en flp1_).
+  Disco duro QXL.WIN (spacecrusade.win, 2 MB): como win1_ y escribir  LRUN win1_boot.
+  El boot detecta solo el dispositivo (flp1_ o win1_), lo guarda en D$ y lanza spacecrusade. El juego pregunta al empezar, antes de la pantalla de carga:
+    ELIGE IDIOMA / SELECT LANGUAGE:   1 = espanol, 2 = English            (carga game_<L>_bin y spacecrusade_<L>_cam; L = s / e)
+    ELIJE CONTROLES / SELECT CONTROLS: Q = raton QIMSI, U = raton QIMI, K = cursores / joystick
+  Si L$ o M$ ya estan definidas en SuperBASIC ("s" / "e"; "qimsi" / "qimi" / "none"), no pregunta lo que ya esta fijado (pruebas, otros arranques).
+  Si no cupiera en un disco de 720 KB, tools/hacer_imagenes.sh lo reparte en spacecrusade_1.img, spacecrusade_2.img... (hoy cabe en uno).
+  Sin boot: D$="flp1_" : EXEC_W flp1_spacecrusade
+
+sQLux (ejemplo de sqlux.ini)
+  SYSROM = Minerva_1.98a1.bin   RAMTOP = 768   MOUSE = QIMSI
+  Disco:      DEVICE = FLP1,spacecrusade.img,qdos-fs     BOOT_DEVICE = FLP1
+  Disco duro: DEVICE = WIN1,spacecrusade.win,qdos-native BOOT_DEVICE = WIN1
+  (con MOUSE = QIMSI sQLux desactiva TK2: no hace falta para el juego.)
+
+Controles
+  Raton QIMSI/QIMI: boton izquierdo = elegir y actuar. Boton derecho sobre el tablero o el radar = desplaza la vista a ese punto (sobre el icono 3D, mantenido = vista 3D).
+  Solo teclado: el puntero se mueve con W (arriba), S (abajo), O (izquierda), P (derecha) o con los cursores; ESPACIO = clic izquierdo. En la lista de misiones estas teclas
+    mueven el puntero (no cambian la mision). Sin raton, el puntero salta a veces a donde esta el siguiente clic (flecha de confirmar, primer boton de accion al elegir un
+    marino con espacio, centro del radar ante un aviso, flecha tras completar el codigo de 21 caracteres...). Tras mover o disparar vuelve el modo auto.
+  Teclas 1 a 5: eligen el marino del retrato (una segunda pulsacion centra la vista en el).
+  Tecla D (o boton de desplazamiento bajo el 3D): activa / desactiva el desplazamiento. Con el modo activo, las teclas de movimiento desplazan la vista una casilla y no se
+    cancela el movimiento o disparo elegido (sirve para ver el alcance y la cobertura). Se sale con D o con ESPACIO sobre el boton. Con raton sigue funcionando normal.
+  ENTER = aceptar / fin de turno del equipo, ESC = atras (en partida: abandonar con confirmacion).
+  Lista de misiones: un clic solo marca la mision; la flecha (o ENTER) la elige.
+Reconstruir: source tmp/ql/env.sh; make dist   (tools/hacer_imagenes.sh)

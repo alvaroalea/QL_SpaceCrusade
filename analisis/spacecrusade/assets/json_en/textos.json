@@ -1,0 +1,482 @@
+{
+ "charset": "ASCII + 0x7F=(c); 0x0D = salto de linea; edicion inglesa",
+ "cadenas_bank3_C000_CCE7": [
+  {
+   "addr": "C000",
+   "texto": "\\x05EXPANSION  MISSIONS"
+  },
+  {
+   "addr": "C015",
+   "texto": "\\x04  SELECT  MISSION"
+  },
+  {
+   "addr": "C028",
+   "texto": "\\x04  SELECT CHAPTERS"
+  },
+  {
+   "addr": "C03B",
+   "texto": " DONE"
+  },
+  {
+   "addr": "C041",
+   "texto": "\n\n\\x05ALL MARINES STILL\n\nIN THE SHIP\n\nHAVE BEEN LOST\n\n"
+  },
+  {
+   "addr": "C075",
+   "texto": "\nPress fire.      "
+  },
+  {
+   "addr": "C088",
+   "texto": "\\x06INSERT LOAD/SAVE DISK\n   and press fire.\n\nIf the disk is new, it\nmust be formatted."
+  },
+  {
+   "addr": "C0DD",
+   "texto": "\\x05INSERT THE DATA TAPE\n    and press fire."
+  },
+  {
+   "addr": "C107",
+   "texto": "\\x02ERROR IN LOAD"
+  },
+  {
+   "addr": "C116",
+   "texto": "COMMANDER SELECT WEAPON"
+  },
+  {
+   "addr": "C12E",
+   "texto": "SELECT EQUIPMENT"
+  },
+  {
+   "addr": "C13F",
+   "texto": "ORDERS"
+  },
+  {
+   "addr": "C146",
+   "texto": "\\x06  MARINES SELECT\n     WEAPONS"
+  },
+  {
+   "addr": "C165",
+   "texto": "MARINES"
+  },
+  {
+   "addr": "C16D",
+   "texto": "\nMOTHERSHIP COMMO\nSECONDARY MISSION:\nMessage reads...\n\n"
+  },
+  {
+   "addr": "C1A5",
+   "texto": "MISSION DE-BRIEFING"
+  },
+  {
+   "addr": "C1B9",
+   "texto": "Congratulations you have\nwon this mission\n\n"
+  },
+  {
+   "addr": "C1E5",
+   "texto": "Hard luck you have lost\nthis mission\n\n"
+  },
+  {
+   "addr": "C20C",
+   "texto": "You have won this Mission\n\n"
+  },
+  {
+   "addr": "C228",
+   "texto": "You have lost this mission\n\n"
+  },
+  {
+   "addr": "C245",
+   "texto": "Mission record:-"
+  },
+  {
+   "addr": "C256",
+   "texto": "TRADE"
+  },
+  {
+   "addr": "C25C",
+   "texto": "\\x07STATUS"
+  },
+  {
+   "addr": "C264",
+   "texto": "Score:"
+  },
+  {
+   "addr": "C26B",
+   "texto": "Kills:"
+  },
+  {
+   "addr": "C272",
+   "texto": "\\x06Well done, you have\n\n won the Campaign."
+  },
+  {
+   "addr": "C29B",
+   "texto": "\\x06The minimum score required\nto win this mission\nis "
+  },
+  {
+   "addr": "C2CF",
+   "texto": " points.\n"
+  },
+  {
+   "addr": "C2D9",
+   "texto": "\\x07Press a key to\nselect a joystick:\n\n\n\\x061: SINCLAIR\n\\x052: KEMPSTON\n\\x043: KEYBOARD"
+  },
+  {
+   "addr": "C325",
+   "texto": "\\x05Enter Chapter Code:"
+  },
+  {
+   "addr": "C33A",
+   "texto": "\\x05Chapter Save Code: \n"
+  },
+  {
+   "addr": "C350",
+   "texto": "\\x07Press fire to continue,\nQ to quit."
+  },
+  {
+   "addr": "C374",
+   "texto": "\n\\x05For full details refer to\nthe manual."
+  },
+  {
+   "addr": "C39C",
+   "texto": "\\x06     SPACE CRUSADE © 1991\n     Hasbro Bradley Inc.\n     All rights reserved.\n\n\\x07  Space Crusade is produced\n     in association with\n     GAMES WORKSHOP Ltd.\n\n\\x05'Space Marines' is the property\n    of GAMES WORKSHOP Ltd.\n\n\\x06Software © 1992 Gremlin Graphics\n          Software Ltd.\n\n\\x03Programming by\\x05 Paul Hiley\n\\x03Graphics by  -\\x05 Ade Carless\n\\x03Produced by  -\\x05 Peter J. Cook\n\\x03Music by - - -\\x05 IMAGITEC"
+  },
+  {
+   "addr": "C525",
+   "texto": "\\x13 SELECT A MARINE  "
+  },
+  {
+   "addr": "C539",
+   "texto": "  REPORTING IN    "
+  },
+  {
+   "addr": "C54C",
+   "texto": " NO HEAVY WEAPON  "
+  },
+  {
+   "addr": "C55F",
+   "texto": " RE-ROLL SCORE?   "
+  },
+  {
+   "addr": "C572",
+   "texto": "   MALFUNCTION    "
+  },
+  {
+   "addr": "C585",
+   "texto": " NOT IN THE SHIP! "
+  },
+  {
+   "addr": "C598",
+   "texto": "  WEAPON JAMMED   "
+  },
+  {
+   "addr": "C5AB",
+   "texto": "  AUTO-DEFENCE    "
+  },
+  {
+   "addr": "C5BE",
+   "texto": "   BOOBY TRAP     "
+  },
+  {
+   "addr": "C5D1",
+   "texto": "   OUT OF AMMO    "
+  },
+  {
+   "addr": "C5E4",
+   "texto": "     DEFENCE      "
+  },
+  {
+   "addr": "C5F7",
+   "texto": " MASTER CONTROLS  "
+  },
+  {
+   "addr": "C60A",
+   "texto": "  SELECT A DOOR   "
+  },
+  {
+   "addr": "C61D",
+   "texto": " SUICIDE ANDROID  "
+  },
+  {
+   "addr": "C630",
+   "texto": "  ANDROID FAULT   "
+  },
+  {
+   "addr": "C643",
+   "texto": "   MECH ASSAULT   "
+  },
+  {
+   "addr": "C656",
+   "texto": " PSYCHIC ATTACK   "
+  },
+  {
+   "addr": "C669",
+   "texto": " TURNS REMAINING  "
+  },
+  {
+   "addr": "C67C",
+   "texto": "   PRESS FIRE     "
+  },
+  {
+   "addr": "C68F",
+   "texto": "  MOTHERSHIP SCAN "
+  },
+  {
+   "addr": "C6A2",
+   "texto": "     RE-FIRE      "
+  },
+  {
+   "addr": "C6B5",
+   "texto": "  LURE OF CHAOS   "
+  },
+  {
+   "addr": "C6C8",
+   "texto": "RUBBLE         "
+  },
+  {
+   "addr": "C6D8",
+   "texto": "EGGS           "
+  },
+  {
+   "addr": "C6E8",
+   "texto": "BRAIN CONTAINER"
+  },
+  {
+   "addr": "C6F8",
+   "texto": "RADIOACTIVE    "
+  },
+  {
+   "addr": "C708",
+   "texto": "WEAPON         "
+  },
+  {
+   "addr": "C718",
+   "texto": "CUBE OF CHAOS! "
+  },
+  {
+   "addr": "C728",
+   "texto": "PANEL          "
+  },
+  {
+   "addr": "C738",
+   "texto": "WEAK SPOT      "
+  },
+  {
+   "addr": "C748",
+   "texto": "NUCLEAR POWER  "
+  },
+  {
+   "addr": "C758",
+   "texto": "\\x0f BLOOD ANGELS "
+  },
+  {
+   "addr": "C768",
+   "texto": "IMPERIAL FISTS"
+  },
+  {
+   "addr": "C777",
+   "texto": "ULTRA  MARINES"
+  },
+  {
+   "addr": "C786",
+   "texto": "\\x14Sergeant           "
+  },
+  {
+   "addr": "C79B",
+   "texto": "Lieutenant Primus  "
+  },
+  {
+   "addr": "C7AF",
+   "texto": "Lieutenant Senioris"
+  },
+  {
+   "addr": "C7C3",
+   "texto": "Captain Primus     "
+  },
+  {
+   "addr": "C7D7",
+   "texto": "Captain Senioris   "
+  },
+  {
+   "addr": "C7EB",
+   "texto": "Captain Supremus   "
+  },
+  {
+   "addr": "C7FF",
+   "texto": "\\x10UNIDENTIFIED   "
+  },
+  {
+   "addr": "C810",
+   "texto": "GRETCHIN       "
+  },
+  {
+   "addr": "C820",
+   "texto": "ORK            "
+  },
+  {
+   "addr": "C830",
+   "texto": "SOUL SUCKER    "
+  },
+  {
+   "addr": "C840",
+   "texto": "CHAOS MARINE   "
+  },
+  {
+   "addr": "C850",
+   "texto": "CHAOS COMMANDER"
+  },
+  {
+   "addr": "C860",
+   "texto": "ANDROID        "
+  },
+  {
+   "addr": "C870",
+   "texto": "DREADNOUGHT    "
+  },
+  {
+   "addr": "C880",
+   "texto": "UNIDENTIFIED   "
+  },
+  {
+   "addr": "C890",
+   "texto": "               "
+  },
+  {
+   "addr": "C8A0",
+   "texto": "\\x17Seek and Destroy      "
+  },
+  {
+   "addr": "C8B8",
+   "texto": "Eliminate and Survive "
+  },
+  {
+   "addr": "C8CF",
+   "texto": "Disable Alien Vessel  "
+  },
+  {
+   "addr": "C8E6",
+   "texto": "Locate and Rescue     "
+  },
+  {
+   "addr": "C8FD",
+   "texto": "Locate and Retrieve   "
+  },
+  {
+   "addr": "C914",
+   "texto": "Purge and Withdraw    "
+  },
+  {
+   "addr": "C92B",
+   "texto": "Interception          "
+  },
+  {
+   "addr": "C942",
+   "texto": "Exterminate           "
+  },
+  {
+   "addr": "C959",
+   "texto": "Locate and Exterminate"
+  },
+  {
+   "addr": "C970",
+   "texto": "Sabotage and Withdraw "
+  },
+  {
+   "addr": "C987",
+   "texto": "Destroy Alien ship 17 "
+  },
+  {
+   "addr": "C99E",
+   "texto": "Destroy Cube of Chaos "
+  },
+  {
+   "addr": "C9B5",
+   "texto": "Destroy lone\nAndroid on board."
+  },
+  {
+   "addr": "C9D4",
+   "texto": "Seek and destroy\nDreadnought."
+  },
+  {
+   "addr": "C9F2",
+   "texto": "The enemy have\ndeployed five\nChaos Marines,\na marine team must\nseek and destroy\nthem all."
+  },
+  {
+   "addr": "CA4C",
+   "texto": "Destroy engine\ncontrol panel\nlocated in\nEngineering room."
+  },
+  {
+   "addr": "CA86",
+   "texto": "Seek and destroy\nDreadnought and\nan Android."
+  },
+  {
+   "addr": "CAB3",
+   "texto": "Locate and destroy\nRadio-active\nsource. A weapon\nhit of two or more\nis required to\ndestroy RA source."
+  },
+  {
+   "addr": "CB19",
+   "texto": "Seek and destroy\nnuclear power pack\nwhich requires a\nweapon hit of two\nor above."
+  },
+  {
+   "addr": "CB6A",
+   "texto": "Kill as many\nSoulsucker adults\nas possible. If\nonly one marine\nteam is deployed\nthen at least ten\nsoulsucker adults\nmust be destroyed."
+  },
+  {
+   "addr": "CBF1",
+   "texto": "There are three\nAndroids on board\nwho are infected\nwith a computer\nvirus that must\nnot leave the\nalien ship. Seek\nand destroy all\nof the three\nAndroids."
+  },
+  {
+   "addr": "CC8A",
+   "texto": "Set self destruct\nin Control room\nby destroying\ncontrol panel\nwith weapon hit\nof two or more."
+  }
+ ],
+ "mensajes_barra_estado_C568_19B": [
+  " SELECT A MARINE",
+  "REPORTING IN",
+  "NO HEAVY WEAPON",
+  "RE-ROLL SCORE?",
+  "MALFUNCTION",
+  "NOT IN THE SHIP!",
+  "WEAPON JAMMED",
+  "AUTO-DEFENCE",
+  "BOOBY TRAP",
+  "OUT OF AMMO",
+  "DEFENCE",
+  "MASTER CONTROLS",
+  "SELECT A DOOR",
+  "SUICIDE ANDROID",
+  "ANDROID FAULT",
+  "MECH ASSAULT",
+  "PSYCHIC ATTACK",
+  "TURNS REMAINING",
+  "PRESS FIRE",
+  "MOTHERSHIP SCAN",
+  "RE-FIRE",
+  "LURE OF CHAOS"
+ ],
+ "informes_fin_mision_bank3_CDB6_comprimido": [
+  "The Imperium are very\ndispleased with your\nincompetence. You are lucky to\nbe only stripped of any Honour\nbadges you may have gained.",
+  "You have done very badly. The\nImperium are disappointed with\nyour poor performance and\ninadequate leadership. You are\nto be stripped of any honour\nbadges you may have gained.",
+  "That was an acceptable attempt\nand you have been awarded one\nhonour badge as recognition of\nyou achievement.",
+  "The Imperium are pleased with\nyour very good performance and\nhave awarded you one Honour\nbadge but expect better of you\non your next Mission.",
+  "That was a commendable\nperformance and has put you in\ngood favour with the Imperium\nwho have awarded you two\nhonour badges.",
+  "Congratulations, that was a\nheroic performance. You have\nbeen awarded three Honour\nbadges and have my\nappreciation for wasting the\nAlien scum.",
+  "Not only have you disgraced\nyourself with your poor\nperformance but you have also\nfailed to achieve your Primary\nMission objective.",
+  "Your performance was barely\nadequate, you failed to\ncomplete your Primary Mission\nobjective.",
+  "However your performance could\nhave been better as you failed\nto achieve your Primary\nMission objective.",
+  "The Imperium are pleased to\nhear the report that you have\nsuccessfully completed the\nPrimary Mission objective.",
+  "You died heroically serving\n\nthe Imperium. A full Honour\n\nguard watches as your coffin\n\nis ceremoniously set adrift\n\ninto the tranquility of\n\nspace.",
+  "Your Commander has died. A new\n\nCommander with the rank of\n\nSergeant will command the next\n\nmission.",
+  "Congratulations, we are\npleased to award you the rank\nof Captain Supremus, an honour\nthat is bestowed to only a\nfew, the rare breed of\nCommanders who have\nconsistantly proved their\ncourage and skill by\ncompleting all of their\nPrimary Mission objectives."
+ ],
+ "briefings_bank3_D214_comprimido": [
+  "Seek and destroy Dreadnought.\nThe Aliens have blocked some\ncorridors with rubble. Clear\nrubble with weapon hit of one\nor above.",
+  "The Empire has failed to\ndestroy all Aliens on board by\nusing experimental germ\nwarfare. Eliminate Aliens and\nalso any Marines from another\nChapter as there is only\nenough antidote available\naboard the Mother ship for one\nMarine chapter.  If only one\nMarine Chapter is deployed on\nthis Mission then eliminate\nall five infected Chaos\nMarines.",
+  "Disable Alien vessel by\ndestroying engineering control\npanel located in the Engine\nroom. The panel requires a\nweapons hit of two or above to\ndestroy it.",
+  "Locate a container which is\npreserving the brain of the\nEmpire's top scientist and\nreturn it to the docking claw.",
+  "A marine squad have been wiped\nout whilst testing a\nsecret experimental weapon.\nLocate the experimental weapon\nand return it to docking claw.",
+  "Intelligence reports that\nAlien vessel has three outer\nhull doors. Open an outer hull\ndoor and withdraw from the\nvacuum that will spread to the\nrest of the ship.",
+  "Aliens have been detected\naboard a drifting hulk. As\nmany Aliens must be engaged\nand destroyed as possible.\nIntelligence reports\nRadio-Active source aboard\nwhich is known to sometimes\ncause false scanner readings.\nIf only one marine team is\ndeployed then at least 15\naliens must be destroyed.",
+  "There are reports of a very\ndangerous breed of alien\nnick-named Soulsuckers aboard.\nEliminate all Soulsuckers\nthat are encountered. If only\none marine team is deployed\nthen at least ten Soulsuckers\nmust be destroyed.",
+  "Soulsucker eggs are reported\nto be hidden on board. Locate\negg hatchery room and destroy\nas many of the Soulsucker eggs\nas possible. Eggs can only be\ndestroyed with a weapon hit of\none or above. If only one\nmarine team is deployed then\nall soulsucker eggs must be\ndestroyed.",
+  "Intelligence reports the\ndiscovery of a weak spot in\nthe outer hull. Locate the\nweak spot, blow a hole in the\nouter hull, a weapon hit of\nthree or above is required and\nretreat from the vacuum that\nwill spread throughout the\nship.",
+  "Intelligence reports that the\nship has not had its self\ndestruct mechanism disabled by\nthe Aliens. Activate ship self\ndestruct by destroying control\npanel in Control room with\nweapon hit of two or above.",
+  "Intelligence reports that the\nAliens are protecting 'The\nCube of Chaos', a device that\nis close to completion. If\nthis device is allowed to\nsurvive the Aliens plan to use\nit to rip a hole in the fabric\nof space and time and allow\nthe realm of Chaos to enter\nthrough the warp. The Cube\nrequires a weapon hit of three\nor above."
+ ]
+}

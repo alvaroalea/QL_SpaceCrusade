@@ -1,0 +1,108 @@
+# Space Crusade QL - mision 2. Formato y leyenda: doc/campanas.md
+# Se compila con: python3 -I tools/campana.py build campanas/classic_en build/final
+
+[mision]
+numero = 2
+titulo = Eliminate and Survive
+objeto = 
+entidad9 = RUBBLE
+
+[briefing]
+The Empire has failed to
+destroy all Aliens on board by
+using experimental germ
+warfare. Eliminate Aliens and
+also any Marines from another
+Chapter as there is only
+enough antidote available
+aboard the Mother ship for one
+Marine chapter.  If only one
+Marine Chapter is deployed on
+this Mission then eliminate
+all five infected Chaos
+Marines.
+
+[secundaria]
+Seek and destroy
+Dreadnought.
+
+[reglas]
+# ranuras: entidades iniciales; aparicion: x y ancho alto de la zona donde aparecen aliens; puntos_muerte: tipos 1..7
+# umbral: dano minimo contra el objeto; puntos_*: ver doc/campanas.md
+ranuras = 15
+refuerzos = 6
+aparicion = 10 5 20 20
+puntos_muerte = 1 1 2 5 5 2 4
+umbral = 0
+puntos_objetivo = 0
+puntos_superviviente = 2
+puntos_baja = 0
+puntos_minimos = 80
+puntos_tipo9 = 1
+armadura_tipo9 = 0
+
+[aliens]
+# aliens de cada tipo (1 Gretchin, 2 Orco, 3 Robagenes, 4 Marino Caos, 5 Comandante Caos, 6 Androide, 7 Acorazado, 8 -)
+# segun el numero de grupos de marinos (g1..g3); g0 guarda en el Spectrum los puntos por muerte (informativo)
+g0 = 20  1  1  2  5  5  2  4
+g1 = 14  8  1  0  0  4  1  0
+g2 = 14  8  1  0  0  4  1  0
+g3 = 14  8  1  0  0  4  1  0
+
+[entidades]
+# orden: indice de las entidades fijas (por defecto, en orden de lectura del mapa); x,y = 13 bytes: datos a mano
+orden = 21,9 22,10 22,11 19,15 20,15 20,16 20,17 18,19 17,20 24,18 25,17 27,13 27,14 27,15 28,13 30,15 30,16 25,32 26,32 27,32 27,33 26,33
+25,32 = 4 6 1 0 0 0 5 5 17 0 0 0 128
+26,32 = 1 0 1 0 0 0 4 4 18 3 0 0 128
+26,33 = 4 0 1 0 0 0 4 4 21 0 0 0 128
+27,32 = 3 0 1 0 0 0 4 4 19 6 0 0 128
+27,33 = 4 0 1 0 0 0 4 4 20 0 0 0 128
+
+[parches]
+# x,y = tile: lo que el generador de tiles no deduce del dibujo
+3,17 = 0x1E
+3,22 = 0x1B
+
+[mapa]
+#0         1         2         3         
+#0123456789012345678901234567890123456789
++--------------------------------+ yy
+|................................| yy
+|................................| yy
+|..+-----dd-+---+-------------+..+-YY--+
+|..|........|...|.............|..|.....|
+|..|........|...|.............|..d.....|
+|..|........d...d..+---dd--+..|..d.....|
+|..|........d...d..|.......|..|..|.....|
+|..|........|...|..|.......|..|..|.....|
+|..+----dd--+...|..|.X.....|..|..+--+--+
+|..|........+---+..|..X....|..|.....|..|
+|..|........|......|..X....|..|.....|..|
+|..|........|......|.......+--+--+--+..|
+|..|........|..+---+....1..XX....|..|..|
+|..+--------+..|...........X.....|..|..|
+|...........|..|...XX......X..X..|..|..|
+|...........|..d....X.........X..|..|..|
++--+-----+..|..d....X....X...+---+..|..|
+   |.....|..|..|........X....|......|..|
+rrrR.....d..|..|..X..........|......|..|
+rrrR.....d..|..|.X...........|..+---+..|
+   |.....|..|..|.............|..|...|..|
++--+-----+..|..|.............|..d...|..|
+|...........|..+------+......|..d...|..|
+|...........|.........+--dd--+..|...|..|
+|..+--------+...................|...|..|
+|..|........+--dd--+............|...|..|
+|..|........|......+-+----------+...|..|
+|..|........|........|..........|...|..|
+|..|........|........|..........|...|..|
+|..|........|........|..+-dd-+..|...|..|
+|..+-dd-+---+--+--dd-+..|....|..|...|..|
+|..|....|......|.....|..|cCC.|..|...d..|
+|..d....d......d.....|..|.CC.|..|...d..|
+|..d....d......d.....|..|....|..|...|..|
+|..|....|......|.....|..|....|..|...|..|
+|..+----+------+-----+..+-BB-+..+---+..|
+|.......................| bb |.........|
+|.......................| bb |.........|
++-----------------------+ bb +---------+

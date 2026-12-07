@@ -1,0 +1,4067 @@
+@start
+@org
+; refrescar_zonas: dibuja zonas de aterrizaje de los 3 grupos
+;
+; Used by the routine at #R$C3F6.
+c$C000 LD DE,($A77E)   ;
+ $C004 LD BC,($A780)   ;
+ $C008 LD (IY+$55),$08 ;
+ $C00C PUSH IX         ;
+ $C00E LD IX,$A7BC     ;
+ $C012 BIT 7,(IX+$0D)  ;
+ $C016 POP IX          ;
+ $C018 CALL NZ,$C068   ;
+ $C01B LD DE,($A787)   ;
+ $C01F LD BC,($A789)   ;
+ $C023 LD (IY+$55),$09 ;
+ $C027 PUSH IX         ;
+ $C029 LD IX,$A85E     ;
+ $C02D BIT 7,(IX+$0D)  ;
+ $C031 POP IX          ;
+ $C033 CALL NZ,$C068   ;
+ $C036 LD DE,($A790)   ;
+ $C03A LD BC,($A792)   ;
+ $C03E LD (IY+$55),$0A ;
+ $C042 PUSH IX         ;
+ $C044 LD IX,$A900     ;
+ $C048 BIT 7,(IX+$0D)  ;
+ $C04C POP IX          ;
+ $C04E CALL NZ,$C068   ;
+ $C051 RET             ;
+ $C052 LD A,(HL)       ;
+ $C053 AND $80         ;
+ $C055 BIT 7,(IY+$42)  ;
+ $C059 JR Z,$C063      ;
+ $C05B BIT 7,A         ;
+ $C05D JR NZ,$C063     ;
+ $C05F OR $0D          ;
+ $C061 JR $C066        ;
+*$C063 OR (IY+$55)     ;
+*$C066 LD (HL),A       ;
+ $C067 RET             ;
+
+; rect_celdas: aplica rutina sobre rectangulo del mapa
+;
+; Used by the routine at #R$C000.
+c$C068 PUSH AF         ;
+ $C069 PUSH BC         ;
+ $C06A PUSH DE         ;
+ $C06B PUSH HL         ;
+ $C06C PUSH AF         ;
+ $C06D LD A,B          ;
+ $C06E OR C            ;
+ $C06F JR Z,$C093      ;
+ $C071 PUSH HL         ;
+ $C072 CALL $9B9E      ;
+ $C075 POP DE          ;
+ $C076 POP AF          ;
+*$C077 PUSH DE         ;
+ $C078 PUSH BC         ;
+ $C079 PUSH HL         ;
+*$C07A PUSH AF         ;
+ $C07B PUSH BC         ;
+ $C07C PUSH DE         ;
+ $C07D PUSH HL         ;
+ $C07E CALL $9550      ;
+ $C081 POP HL          ;
+ $C082 POP DE          ;
+ $C083 POP BC          ;
+ $C084 POP AF          ;
+ $C085 INC HL          ;
+ $C086 DEC C           ;
+ $C087 JR NZ,$C07A     ;
+ $C089 POP HL          ;
+ $C08A POP BC          ;
+ $C08B LD DE,$0028     ;
+ $C08E ADD HL,DE       ;
+ $C08F POP DE          ;
+ $C090 DJNZ $C077      ;
+ $C092 PUSH AF         ;
+*$C093 POP AF          ;
+ $C094 POP HL          ;
+ $C095 POP DE          ;
+ $C096 POP BC          ;
+ $C097 POP AF          ;
+ $C098 RET             ;
+ $C099 PUSH AF         ;
+ $C09A XOR (HL)        ;
+ $C09B AND $7F         ;
+ $C09D XOR (HL)        ;
+ $C09E LD (HL),A       ;
+ $C09F POP AF          ;
+ $C0A0 RET             ;
+; This entry point is used by the routines at #R$C3F6, #R$CD80 and #R$CFAD.
+*$C0A1 PUSH HL         ;
+ $C0A2 LD HL,($A7A2)   ;
+ $C0A5 RES 7,(IY+$3D)  ;
+*$C0A9 RES 7,(IY+$3C)  ;
+ $C0AD LD A,(HL)       ;
+ $C0AE INC HL          ;
+ $C0AF LD E,A          ;
+ $C0B0 INC A           ;
+ $C0B1 JR Z,$C0D1      ;
+ $C0B3 LD D,(HL)       ;
+ $C0B4 DEC HL          ;
+ $C0B5 EX (SP),HL      ;
+ $C0B6 PUSH DE         ;
+ $C0B7 PUSH HL         ;
+ $C0B8 CALL $954F      ;
+ $C0BB POP HL          ;
+ $C0BC POP DE          ;
+ $C0BD INC E           ;
+ $C0BE PUSH DE         ;
+ $C0BF PUSH HL         ;
+ $C0C0 CALL $954F      ;
+ $C0C3 POP HL          ;
+ $C0C4 POP DE          ;
+ $C0C5 EX (SP),HL      ;
+ $C0C6 BIT 7,(IY+$3C)  ;
+ $C0CA CALL NZ,$C13E   ;
+ $C0CD INC HL          ;
+ $C0CE INC HL          ;
+ $C0CF JR $C0A9        ;
+*$C0D1 RES 7,(IY+$3C)  ;
+ $C0D5 LD A,(HL)       ;
+ $C0D6 INC HL          ;
+ $C0D7 LD E,A          ;
+ $C0D8 INC A           ;
+ $C0D9 JR Z,$C0F9      ;
+ $C0DB LD D,(HL)       ;
+ $C0DC DEC HL          ;
+ $C0DD EX (SP),HL      ;
+ $C0DE PUSH DE         ;
+ $C0DF PUSH HL         ;
+ $C0E0 CALL $954F      ;
+ $C0E3 POP HL          ;
+ $C0E4 POP DE          ;
+ $C0E5 INC D           ;
+ $C0E6 PUSH DE         ;
+ $C0E7 PUSH HL         ;
+ $C0E8 CALL $954F      ;
+ $C0EB POP HL          ;
+ $C0EC POP DE          ;
+ $C0ED EX (SP),HL      ;
+ $C0EE BIT 7,(IY+$3C)  ;
+ $C0F2 CALL NZ,$C13E   ;
+ $C0F5 INC HL          ;
+ $C0F6 INC HL          ;
+ $C0F7 JR $C0D1        ;
+*$C0F9 POP HL          ;
+ $C0FA RET             ;
+ $C0FB BIT 7,(IY+$3A)  ;
+ $C0FF JR Z,$C103      ;
+ $C101 RES 7,E         ;
+*$C103 CALL $9B9E      ;
+ $C106 RET NC          ;
+ $C107 BIT 7,(HL)      ;
+ $C109 RET Z           ;
+ $C10A LD B,$04        ;
+*$C10C PUSH DE         ;
+ $C10D LD A,B          ;
+ $C10E CALL $C326      ;
+ $C111 CALL $9B9E      ;
+ $C114 LD A,(HL)       ;
+ $C115 AND $7F         ;
+ $C117 CP $20          ;
+ $C119 JR NZ,$C11F     ;
+ $C11B SET 7,(IY+$51)  ;
+*$C11F POP DE          ;
+ $C120 DJNZ $C10C      ;
+ $C122 SET 7,(IY+$3C)  ;
+ $C126 BIT 7,(IY+$51)  ;
+ $C12A RET Z           ;
+ $C12B BIT 7,(IY+$52)  ;
+ $C12F RET NZ          ;
+ $C130 SET 7,(IY+$52)  ;
+ $C134 LD A,($9E0B)    ;
+ $C137 OR A            ;
+ $C138 RET Z           ;
+ $C139 SET 7,(IX+$0E)  ;
+ $C13D RET             ;
+*$C13E LD A,(HL)       ;
+ $C13F XOR $80         ;
+ $C141 LD ($9DFD),A    ;
+ $C144 LD (HL),A       ;
+ $C145 SET 7,(IY+$3D)  ;
+ $C149 RET             ;
+ $C14A BIT 7,E         ;
+ $C14C JR NZ,$C178     ;
+ $C14E LD BC,$0423     ;
+*$C151 PUSH DE         ;
+ $C152 LD A,B          ;
+ $C153 CALL $C326      ;
+ $C156 CALL $9B9E      ;
+ $C159 POP DE          ;
+ $C15A JR NC,$C162     ;
+ $C15C CALL $C380      ;
+ $C15F CALL C,$C166    ;
+*$C162 INC C           ;
+ $C163 DJNZ $C151      ;
+ $C165 RET             ;
+*$C166 CALL $9B9E      ;
+ $C169 LD A,(HL)       ;
+ $C16A AND $80         ;
+ $C16C OR C            ;
+ $C16D LD (HL),A       ;
+ $C16E RET             ;
+ $C16F BIT 7,E         ;
+ $C171 RET NZ          ;
+ $C172 CALL $9B9E      ;
+ $C175 LD (HL),$0F     ;
+ $C177 RET             ;
+*$C178 RES 7,E         ;
+ $C17A CALL $9B9E      ;
+ $C17D LD A,(HL)       ;
+ $C17E AND $7F         ;
+ $C180 CP $20          ;
+ $C182 RET Z           ;
+ $C183 LD A,(HL)       ;
+ $C184 AND $80         ;
+ $C186 LD (HL),A       ;
+ $C187 RET             ;
+ $C188 CALL $9B9E      ;
+ $C18B RET NC          ;
+ $C18C SET 7,(HL)      ;
+ $C18E RET             ;
+ $C18F RES 7,E         ;
+ $C191 CALL $9B9E      ;
+ $C194 RES 7,(HL)      ;
+ $C196 RET             ;
+; This entry point is used by the routines at #R$C3F6, #R$CD80 and #R$CFAD.
+*$C197 LD HL,$9EBD     ;
+ $C19A LD BC,$063F     ;
+*$C19D PUSH HL         ;
+ $C19E PUSH BC         ;
+ $C19F PUSH DE         ;
+ $C1A0 CALL $9550      ;
+ $C1A3 POP DE          ;
+ $C1A4 POP BC          ;
+ $C1A5 POP HL          ;
+ $C1A6 INC HL          ;
+ $C1A7 DEC BC          ;
+ $C1A8 BIT 7,B         ;
+ $C1AA JR Z,$C19D      ;
+ $C1AC RET             ;
+ $C1AD SET 7,(HL)      ;
+ $C1AF RET             ;
+ $C1B0 RES 7,(HL)      ;
+ $C1B2 RET             ;
+ $C1B3 BIT 7,(IX+$0E)  ;
+ $C1B7 RET Z           ;
+ $C1B8 BIT 7,(IX+$08)  ;
+ $C1BC RET NZ          ;
+ $C1BD CALL $9B96      ;
+ $C1C0 LD A,(IX+$08)   ;
+ $C1C3 CP $07          ;
+ $C1C5 JR Z,$C1D7      ;
+ $C1C7 LD A,(HL)       ;
+ $C1C8 LD (IX+$03),A   ;
+ $C1CB LD A,(IX+$0A)   ;
+ $C1CE ADD A,$40       ;
+ $C1D0 LD C,A          ;
+ $C1D1 LD A,(HL)       ;
+ $C1D2 AND $80         ;
+ $C1D4 OR C            ;
+ $C1D5 LD (HL),A       ;
+ $C1D6 RET             ;
+*$C1D7 PUSH DE         ;
+ $C1D8 PUSH HL         ;
+ $C1D9 LD A,(IX+$02)   ;
+ $C1DC DEC A           ;
+ $C1DD AND $03         ;
+ $C1DF LD HL,$C213     ;
+ $C1E2 CALL $955B      ;
+ $C1E5 CALL $C1F7      ;
+ $C1E8 INC E           ;
+ $C1E9 CALL $C1F7      ;
+ $C1EC INC D           ;
+ $C1ED CALL $C1F7      ;
+ $C1F0 DEC E           ;
+ $C1F1 CALL $C1F7      ;
+ $C1F4 POP HL          ;
+ $C1F5 POP DE          ;
+ $C1F6 RET             ;
+*$C1F7 PUSH HL         ;
+ $C1F8 LD C,(HL)       ;
+ $C1F9 LD (IY+$1A),C   ;
+ $C1FC CALL $9B9E      ;
+ $C1FF LD A,(HL)       ;
+ $C200 LD B,A          ;
+ $C201 AND $80         ;
+ $C203 OR C            ;
+ $C204 LD (HL),A       ;
+ $C205 LD A,C          ;
+ $C206 SUB $78         ;
+ $C208 LD HL,$9970     ;
+ $C20B CALL $9548      ;
+ $C20E LD (HL),B       ;
+ $C20F POP HL          ;
+ $C210 INC HL          ;
+ $C211 RET             ;
+ $C212 INC B           ;
+ $C213 LD A,D          ;
+ $C214 LD A,E          ;
+ $C215 LD A,C          ;
+ $C216 LD A,B          ;
+ $C217 LD A,B          ;
+ $C218 LD A,C          ;
+ $C219 LD A,E          ;
+ $C21A LD A,D          ;
+ $C21B LD A,B          ;
+ $C21C LD A,C          ;
+ $C21D LD A,E          ;
+ $C21E LD A,D          ;
+ $C21F LD A,C          ;
+ $C220 LD A,B          ;
+ $C221 LD A,D          ;
+ $C222 LD A,E          ;
+; This entry point is used by the routine at #R$C3F6.
+*$C223 BIT 7,(IX+$0E)  ;
+ $C227 RET Z           ;
+ $C228 BIT 7,(IX+$08)  ;
+ $C22C RET NZ          ;
+ $C22D CALL $9B96      ;
+ $C230 LD A,(HL)       ;
+ $C231 AND $80         ;
+ $C233 LD (HL),A       ;
+ $C234 BIT 7,(IY+$19)  ;
+ $C238 RET Z           ;
+ $C239 INC E           ;
+ $C23A CALL $C247      ;
+ $C23D INC D           ;
+ $C23E CALL $C247      ;
+ $C241 DEC E           ;
+ $C242 CALL $C247      ;
+ $C245 DEC D           ;
+ $C246 RET             ;
+*$C247 CALL $9B9E      ;
+ $C24A LD A,(HL)       ;
+ $C24B AND $80         ;
+ $C24D LD (HL),A       ;
+ $C24E RET             ;
+ $C24F BIT 7,(IX+$0E)  ;
+ $C253 RET Z           ;
+ $C254 BIT 7,(IX+$08)  ;
+ $C258 RET NZ          ;
+ $C259 CALL $9B96      ;
+ $C25C RES 7,(HL)      ;
+ $C25E BIT 7,(IY+$19)  ;
+ $C262 RET Z           ;
+ $C263 INC E           ;
+ $C264 CALL $9B9E      ;
+ $C267 RES 7,(HL)      ;
+ $C269 INC D           ;
+ $C26A CALL $9B9E      ;
+ $C26D RES 7,(HL)      ;
+ $C26F DEC E           ;
+ $C270 CALL $9B9E      ;
+ $C273 RES 7,(HL)      ;
+ $C275 DEC D           ;
+ $C276 RET             ;
+ $C277 BIT 7,(IX+$08)  ;
+ $C27B RET NZ          ;
+ $C27C CALL $9B96      ;
+ $C27F SET 7,(HL)      ;
+ $C281 BIT 7,(IY+$19)  ;
+ $C285 RET Z           ;
+ $C286 INC E           ;
+ $C287 CALL $9B9E      ;
+ $C28A SET 7,(HL)      ;
+ $C28C INC D           ;
+ $C28D CALL $9B9E      ;
+ $C290 SET 7,(HL)      ;
+ $C292 DEC E           ;
+ $C293 CALL $9B9E      ;
+ $C296 SET 7,(HL)      ;
+ $C298 DEC D           ;
+ $C299 RET             ;
+ $C29A LD A,(IX+$08)   ;
+ $C29D OR A            ;
+ $C29E RET NZ          ;
+ $C29F CALL $9B96      ;
+ $C2A2 BIT 7,(HL)      ;
+ $C2A4 RET Z           ;
+ $C2A5 LD A,(IX+$09)   ;
+ $C2A8 CP $08          ;
+ $C2AA JR Z,$C2B8      ;
+ $C2AC CALL $C2C1      ;
+ $C2AF SET 7,(IY+$39)  ;
+ $C2B3 SET 7,(IX+$0E)  ;
+ $C2B7 RET             ;
+; This entry point is used by the routine at #R$D4F9.
+*$C2B8 LD (IX+$08),$FF ;
+ $C2BC RES 7,(IX+$0E)  ;
+ $C2C0 RET             ;
+; This entry point is used by the routine at #R$D4F9.
+*$C2C1 PUSH DE         ;
+ $C2C2 LD E,$04        ;
+ $C2C4 CALL $89E9      ;
+ $C2C7 POP DE          ;
+ $C2C8 HALT            ;
+ $C2C9 HALT            ;
+ $C2CA HALT            ;
+ $C2CB LD A,(IX+$09)   ;
+ $C2CE LD (IX+$08),A   ;
+ $C2D1 SET 7,(IY+$08)  ;
+ $C2D5 RET             ;
+; This entry point is used by the routine at #R$C3F6.
+*$C2D6 BIT 7,(IX+$0C)  ;
+ $C2DA RET Z           ;
+ $C2DB BIT 7,(IX+$41)  ;
+ $C2DF RET Z           ;
+ $C2E0 CALL $9B9B      ;
+ $C2E3 LD A,(HL)       ;
+ $C2E4 LD (IX+$4B),A   ;
+ $C2E7 EX DE,HL        ;
+ $C2E8 CALL $C316      ;
+ $C2EB LD C,A          ;
+ $C2EC LD A,(DE)       ;
+ $C2ED AND $80         ;
+ $C2EF OR C            ;
+ $C2F0 LD (DE),A       ;
+ $C2F1 JP $C3F6        ;
+; This entry point is used by the routine at #R$C3F6.
+*$C2F4 BIT 7,(IX+$0C)  ;
+ $C2F8 RET Z           ;
+ $C2F9 BIT 7,(IX+$41)  ;
+ $C2FD RET Z           ;
+ $C2FE CALL $9B9B      ;
+ $C301 LD A,(HL)       ;
+ $C302 AND $80         ;
+ $C304 LD (HL),A       ;
+ $C305 RET             ;
+ $C306 BIT 7,(IX+$0C)  ;
+ $C30A RET Z           ;
+ $C30B BIT 7,(IX+$41)  ;
+ $C30F RET Z           ;
+ $C310 CALL $9B9B      ;
+ $C313 RES 7,(HL)      ;
+ $C315 RET             ;
+*$C316 LD L,(IX+$00)   ;
+ $C319 DEC L           ;
+ $C31A LD H,$05        ;
+ $C31C CALL $9202      ;
+ $C31F LD A,($9E0A)    ;
+ $C322 ADD A,L         ;
+ $C323 ADD A,$2F       ;
+ $C325 RET             ;
+; This entry point is used by the routines at #R$C3F6 and #R$CFAD.
+*$C326 PUSH HL         ;
+ $C327 PUSH DE         ;
+ $C328 RLCA            ;
+ $C329 LD L,A          ;
+ $C32A LD H,$00        ;
+ $C32C LD DE,$C339     ;
+ $C32F ADD HL,DE       ;
+ $C330 CALL $8F34      ;
+ $C333 POP DE          ;
+ $C334 CALL $954F      ;
+ $C337 POP HL          ;
+ $C338 RET             ;
+ $C339 LD H,(HL)       ;
+ $C33A SUB L           ;
+ $C33B LD C,(HL)       ;
+ $C33C JP $C356        ;
+ $C33F LD E,(HL)       ;
+ $C340 JP $C366        ;
+ $C343 LD C,E          ;
+ $C344 JP $C363        ;
+ $C347 LD E,E          ;
+ $C348 JP $C353        ;
+ $C34B CALL $C35E      ;
+*$C34E DEC D           ;
+ $C34F LD A,D          ;
+ $C350 CP $28          ;
+ $C352 RET             ;
+*$C353 CALL $C366      ;
+*$C356 INC D           ;
+ $C357 LD A,D          ;
+ $C358 CP $28          ;
+ $C35A RET             ;
+ $C35B CALL $C356      ;
+*$C35E DEC E           ;
+ $C35F LD A,E          ;
+ $C360 CP $28          ;
+ $C362 RET             ;
+*$C363 CALL $C34E      ;
+*$C366 INC E           ;
+ $C367 LD A,E          ;
+ $C368 CP $28          ;
+ $C36A RET             ;
+; This entry point is used by the routine at #R$C3F6.
+*$C36B LD A,(HL)       ;
+ $C36C AND $7F         ;
+ $C36E CP $10          ;
+ $C370 RET             ;
+; This entry point is used by the routine at #R$C3F6.
+*$C371 LD A,(HL)       ;
+ $C372 AND $70         ;
+ $C374 CP $10          ;
+ $C376 JR Z,$C37E      ;
+ $C378 CP $20          ;
+ $C37A JR Z,$C37E      ;
+ $C37C OR A            ;
+ $C37D RET             ;
+*$C37E SCF             ;
+ $C37F RET             ;
+*$C380 LD A,(HL)       ;
+ $C381 AND $7F         ;
+ $C383 SUB $10         ;
+ $C385 CP $10          ;
+ $C387 RET             ;
+; This entry point is used by the routines at #R$C3F6 and #R$CFAD.
+*$C388 LD E,(IX+$3C)   ;
+ $C38B LD D,(IX+$3D)   ;
+ $C38E RET             ;
+ $C38F LD E,(IX+$00)   ;
+ $C392 LD D,(IX+$01)   ;
+ $C395 RET             ;
+ $C396 LD A,(IX+$00)   ;
+ $C399 ADD A,(IY+$1C)  ;
+ $C39C LD E,A          ;
+ $C39D LD A,(IX+$01)   ;
+ $C3A0 ADD A,(IY+$1D)  ;
+ $C3A3 LD D,A          ;
+ $C3A4 RET             ;
+; This entry point is used by the routines at #R$C3F6, #R$CFAD and #R$D4F9.
+*$C3A5 PUSH HL         ;
+ $C3A6 LD DE,($9E45)   ;
+ $C3AA LD HL,($9E47)   ;
+ $C3AD SRL H           ;
+ $C3AF RR L            ;
+ $C3B1 LD A,L          ;
+ $C3B2 SRL A           ;
+ $C3B4 SRL A           ;
+ $C3B6 SUB $01         ;
+ $C3B8 SRL A           ;
+ $C3BA ADD A,E         ;
+ $C3BB LD E,A          ;
+ $C3BC LD A,($9E49)    ;
+ $C3BF SRL A           ;
+ $C3C1 SRL A           ;
+ $C3C3 SRL A           ;
+ $C3C5 SUB $01         ;
+ $C3C7 SRL A           ;
+ $C3C9 ADD A,D         ;
+ $C3CA LD D,A          ;
+ $C3CB POP HL          ;
+ $C3CC RET             ;
+
+; seleccionar_marino: A=1..5
+;
+; Used by the routines at #R$C3F6 and #R$D4F9.
+@label=SELECCIONAR_MARINO
+c$C3CD LD ($9E0A),A   ;
+ $C3D0 OR A           ;
+ $C3D1 JR Z,$C3F1     ;
+ $C3D3 PUSH AF        ;
+ $C3D4 PUSH BC        ;
+ $C3D5 PUSH DE        ;
+ $C3D6 PUSH HL        ;
+ $C3D7 PUSH IX        ;
+ $C3D9 LD L,A         ;
+ $C3DA LD H,$11       ;
+ $C3DC CALL $9202     ;
+ $C3DF PUSH IX        ;
+ $C3E1 POP DE         ;
+ $C3E2 ADD HL,DE      ;
+ $C3E3 LD DE,$003C    ;
+ $C3E6 ADD HL,DE      ;
+ $C3E7 LD DE,$003C    ;
+ $C3EA ADD IX,DE      ;
+ $C3EC PUSH IX        ;
+ $C3EE POP DE         ;
+ $C3EF JR $C419       ;
+*$C3F1 RES 7,(IX+$41) ;
+ $C3F5 RET            ;
+
+; guardar_marino
+;
+; Used by the routines at #R$C068, #R$CD80, #R$CFAD and #R$D4F9.
+c$C3F6 PUSH AF         ;
+ $C3F7 PUSH BC         ;
+ $C3F8 PUSH DE         ;
+ $C3F9 PUSH HL         ;
+ $C3FA PUSH IX         ;
+ $C3FC LD A,($9E0A)    ;
+ $C3FF LD L,A          ;
+ $C400 OR A            ;
+ $C401 JR Z,$C41E      ;
+ $C403 LD H,$11        ;
+ $C405 CALL $9202      ;
+ $C408 PUSH IX         ;
+ $C40A POP DE          ;
+ $C40B ADD HL,DE       ;
+ $C40C LD DE,$003C     ;
+ $C40F ADD HL,DE       ;
+ $C410 LD DE,$003C     ;
+ $C413 ADD IX,DE       ;
+ $C415 PUSH IX         ;
+ $C417 POP DE          ;
+ $C418 EX DE,HL        ;
+; This entry point is used by the routine at #R$C3CD.
+*$C419 LD BC,$0011     ;
+ $C41C LDIR            ;
+*$C41E POP IX          ;
+ $C420 POP HL          ;
+ $C421 POP DE          ;
+ $C422 POP BC          ;
+ $C423 POP AF          ;
+ $C424 RET             ;
+; This entry point is used by the routine at #R$D4F9.
+*$C425 LD ($9EBB),HL   ;
+*$C428 LD A,(HL)       ;
+ $C429 INC HL          ;
+ $C42A AND (HL)        ;
+ $C42B INC HL          ;
+ $C42C INC A           ;
+ $C42D RET Z           ;
+ $C42E INC HL          ;
+ $C42F INC HL          ;
+ $C430 PUSH HL         ;
+ $C431 LD E,(HL)       ;
+ $C432 INC HL          ;
+ $C433 LD D,(HL)       ;
+ $C434 INC HL          ;
+ $C435 CALL $8F34      ;
+ $C438 EX DE,HL        ;
+ $C439 LD A,L          ;
+ $C43A OR H            ;
+ $C43B LD (IY+$56),$45 ;
+ $C43F CALL NZ,$8745   ;
+ $C442 POP HL          ;
+ $C443 LD BC,$0006     ;
+ $C446 ADD HL,BC       ;
+ $C447 JR $C428        ;
+; This entry point is used by the routine at #R$D4F9.
+*$C449 PUSH AF         ;
+ $C44A PUSH DE         ;
+ $C44B PUSH HL         ;
+ $C44C DEC A           ;
+ $C44D LD D,A          ;
+ $C44E LD E,$06        ;
+ $C450 LD HL,($9EBB)   ;
+ $C453 CALL $9594      ;
+ $C456 SET 7,(HL)      ;
+ $C458 POP HL          ;
+ $C459 POP DE          ;
+ $C45A POP AF          ;
+ $C45B RET             ;
+; This entry point is used by the routine at #R$D4F9.
+*$C45C PUSH AF         ;
+ $C45D PUSH DE         ;
+ $C45E PUSH HL         ;
+ $C45F DEC A           ;
+ $C460 LD D,A          ;
+ $C461 LD E,$06        ;
+ $C463 LD HL,($9EBB)   ;
+ $C466 CALL $9594      ;
+ $C469 RES 7,(HL)      ;
+ $C46B POP HL          ;
+ $C46C POP DE          ;
+ $C46D POP AF          ;
+ $C46E RET             ;
+; This entry point is used by the routine at #R$CFAD.
+*$C46F LD ($9DE0),A    ;
+ $C472 PUSH AF         ;
+ $C473 PUSH DE         ;
+ $C474 PUSH HL         ;
+ $C475 EX DE,HL        ;
+ $C476 LD HL,($9EBB)   ;
+ $C479 LD A,$04        ;
+ $C47B CALL $955B      ;
+ $C47E LD (HL),E       ;
+ $C47F INC HL          ;
+ $C480 LD (HL),D       ;
+ $C481 INC HL          ;
+ $C482 SET 7,(IY+$06)  ;
+ $C486 POP HL          ;
+ $C487 POP DE          ;
+ $C488 POP AF          ;
+ $C489 RET             ;
+ $C48A LD A,(HL)       ;
+ $C48B CP $0F          ;
+ $C48D RET NZ          ;
+ $C48E LD (HL),$00     ;
+ $C490 RET             ;
+ $C491 PUSH DE         ;
+ $C492 LD HL,$C16F     ;
+ $C495 CALL $C0A1      ;
+ $C498 SET 7,(IY+$1B)  ;
+ $C49C LD HL,$C533     ;
+ $C49F CALL $778B      ;
+ $C4A2 CALL $C223      ;
+ $C4A5 LD HL,$C2D6     ;
+ $C4A8 CALL $78BD      ;
+ $C4AB POP DE          ;
+ $C4AC CALL $C547      ;
+ $C4AF LD HL,$C254     ;
+ $C4B2 JP $778B        ;
+*$C4B5 PUSH DE         ;
+ $C4B6 PUSH DE         ;
+ $C4B7 LD HL,$C16F     ;
+ $C4BA CALL $C0A1      ;
+ $C4BD BIT 7,(IY+$1E)  ;
+ $C4C1 JR Z,$C4D2      ;
+ $C4C3 LD A,($A779)    ;
+ $C4C6 RLA             ;
+ $C4C7 JR C,$C4D2      ;
+ $C4C9 LD DE,($9DDE)   ;
+ $C4CD CALL $9B9E      ;
+ $C4D0 LD (HL),$20     ;
+*$C4D2 LD HL,$C2D6     ;
+ $C4D5 CALL $78BD      ;
+ $C4D8 LD HL,$C2F4     ;
+ $C4DB CALL $78EA      ;
+ $C4DE LD HL,$C228     ;
+ $C4E1 CALL $778B      ;
+ $C4E4 SET 7,(IY+$1B)  ;
+ $C4E8 LD HL,$C533     ;
+ $C4EB CALL $778B      ;
+ $C4EE POP DE          ;
+ $C4EF CALL $C547      ;
+ $C4F2 RES 7,(IY+$39)  ;
+ $C4F6 CALL $C388      ;
+ $C4F9 EXX             ;
+ $C4FA LD HL,$9501     ;
+ $C4FD CALL $778B      ;
+ $C500 POP DE          ;
+ $C501 SET 7,(IY+$1B)  ;
+ $C505 LD HL,$C533     ;
+ $C508 CALL $778B      ;
+ $C50B BIT 7,(IY+$39)  ;
+ $C50F CALL NZ,$C547   ;
+ $C512 RES 7,(IY+$39)  ;
+ $C516 BIT 7,(IY+$1E)  ;
+ $C51A JR Z,$C527      ;
+ $C51C LD DE,($9DDE)   ;
+ $C520 CALL $9B9E      ;
+ $C523 LD A,(HL)       ;
+ $C524 AND $80         ;
+ $C526 LD (HL),A       ;
+*$C527 LD HL,$C306     ;
+ $C52A CALL $78EA      ;
+ $C52D LD HL,$C254     ;
+ $C530 JP $778B        ;
+ $C533 BIT 7,(IX+$0E)  ;
+ $C537 RET Z           ;
+ $C538 BIT 7,(IX+$08)  ;
+ $C53C RET NZ          ;
+ $C53D CALL $9B96      ;
+ $C540 LD A,(HL)       ;
+ $C541 AND $80         ;
+ $C543 OR $40          ;
+ $C545 LD (HL),A       ;
+ $C546 RET             ;
+*$C547 LD (IY+$13),$08 ;
+ $C54B BIT 7,(IY+$19)  ;
+ $C54F JR Z,$C555      ;
+ $C551 LD (IY+$13),$04 ;
+*$C555 PUSH DE         ;
+ $C556 CALL $94A4      ;
+ $C559 LD DE,$C5E1     ;
+ $C55C CALL $C197      ;
+ $C55F POP DE          ;
+ $C560 LD A,($9DD1)    ;
+ $C563 OR A            ;
+ $C564 LD B,A          ;
+ $C565 CALL NZ,$C574   ;
+ $C568 LD DE,$C5CA     ;
+ $C56B CALL $C197      ;
+ $C56E LD HL,$C306     ;
+ $C571 JP $78BD        ;
+*$C574 LD C,$00        ;
+*$C576 CALL $9B9E      ;
+ $C579 RET NC          ;
+ $C57A CALL $C36B      ;
+ $C57D RET NC          ;
+ $C57E BIT 7,(IY+$19)  ;
+ $C582 JP Z,$C5A8      ;
+ $C585 INC E           ;
+ $C586 CALL $9B9E      ;
+ $C589 DEC E           ;
+ $C58A RET NC          ;
+ $C58B CALL $C36B      ;
+ $C58E RET NC          ;
+ $C58F INC D           ;
+ $C590 CALL $9B9E      ;
+ $C593 DEC D           ;
+ $C594 RET NC          ;
+ $C595 CALL $C36B      ;
+ $C598 RET NC          ;
+ $C599 INC D           ;
+ $C59A INC E           ;
+ $C59B CALL $9B9E      ;
+ $C59E DEC E           ;
+ $C59F DEC D           ;
+ $C5A0 RET NC          ;
+ $C5A1 CALL $C36B      ;
+ $C5A4 RET NC          ;
+ $C5A5 CALL $9B9E      ;
+*$C5A8 INC C           ;
+ $C5A9 LD A,C          ;
+ $C5AA CP (HL)         ;
+ $C5AB JP NC,$C5C8     ;
+ $C5AE LD (HL),A       ;
+ $C5AF SUB (IY+$12)    ;
+ $C5B2 NEG             ;
+ $C5B4 INC A           ;
+ $C5B5 JP Z,$C5C8      ;
+ $C5B8 LD B,(IY+$13)   ;
+*$C5BB PUSH DE         ;
+ $C5BC PUSH BC         ;
+ $C5BD LD A,B          ;
+ $C5BE CALL $C326      ;
+ $C5C1 CALL $C576      ;
+ $C5C4 POP BC          ;
+ $C5C5 POP DE          ;
+ $C5C6 DJNZ $C5BB      ;
+*$C5C8 DEC C           ;
+ $C5C9 RET             ;
+ $C5CA CALL $C36B      ;
+ $C5CD RET NC          ;
+ $C5CE CP $0F          ;
+ $C5D0 RET Z           ;
+ $C5D1 SET 7,(HL)      ;
+ $C5D3 RET             ;
+ $C5D4 BIT 7,(HL)      ;
+ $C5D6 RET Z           ;
+ $C5D7 LD (HL),$00     ;
+ $C5D9 RET             ;
+ $C5DA CALL $C36B      ;
+ $C5DD RET NC          ;
+ $C5DE LD (HL),$00     ;
+ $C5E0 RET             ;
+ $C5E1 CALL $C36B      ;
+ $C5E4 RET NC          ;
+ $C5E5 LD (HL),$0F     ;
+ $C5E7 RET             ;
+*$C5E8 LD ($9E41),HL   ;
+ $C5EB PUSH IX         ;
+ $C5ED PUSH DE         ;
+ $C5EE PUSH HL         ;
+ $C5EF PUSH DE         ;
+ $C5F0 PUSH HL         ;
+ $C5F1 LD DE,$C5E1     ;
+ $C5F4 CALL $C197      ;
+ $C5F7 SUB A           ;
+ $C5F8 LD ($9E7F),A    ;
+ $C5FB LD ($9DD7),A    ;
+ $C5FE LD IX,$9E6F     ;
+ $C602 POP HL          ;
+ $C603 POP DE          ;
+ $C604 LD A,($9DD1)    ;
+ $C607 CP $0D          ;
+ $C609 LD (IY+$13),$08 ;
+ $C60D BIT 7,(IY+$19)  ;
+ $C611 JR Z,$C617      ;
+ $C613 LD (IY+$13),$04 ;
+*$C617 CALL C,$C625    ;
+ $C61A LD DE,$C5DA     ;
+ $C61D CALL $C197      ;
+ $C620 POP HL          ;
+ $C621 POP DE          ;
+ $C622 POP IX          ;
+ $C624 RET             ;
+*$C625 LD (IX+$00),A   ;
+ $C628 LD (IX+$01),$00 ;
+ $C62C CALL $9B9E      ;
+ $C62F RET NC          ;
+ $C630 CALL $C36B      ;
+ $C633 RET NC          ;
+ $C634 BIT 7,(IY+$19)  ;
+ $C638 JP Z,$C65E      ;
+ $C63B INC E           ;
+ $C63C CALL $9B9E      ;
+ $C63F DEC E           ;
+ $C640 RET NC          ;
+ $C641 CALL $C36B      ;
+ $C644 RET NC          ;
+ $C645 INC D           ;
+ $C646 CALL $9B9E      ;
+ $C649 DEC D           ;
+ $C64A RET NC          ;
+ $C64B CALL $C36B      ;
+ $C64E RET NC          ;
+ $C64F INC D           ;
+ $C650 INC E           ;
+ $C651 CALL $9B9E      ;
+ $C654 DEC E           ;
+ $C655 DEC D           ;
+ $C656 RET NC          ;
+ $C657 CALL $C36B      ;
+ $C65A RET NC          ;
+ $C65B CALL $9B9E      ;
+*$C65E INC IX          ;
+ $C660 LD A,($9DD7)    ;
+ $C663 INC A           ;
+ $C664 LD ($9DD7),A    ;
+ $C667 CP (HL)         ;
+ $C668 JP NC,$C6B0     ;
+ $C66B LD (HL),A       ;
+ $C66C SUB (IY+$12)    ;
+ $C66F NEG             ;
+ $C671 LD B,A          ;
+ $C672 INC B           ;
+ $C673 INC B           ;
+ $C674 LD A,($9E41)    ;
+ $C677 SUB E           ;
+ $C678 BIT 7,A         ;
+ $C67A JR Z,$C67E      ;
+ $C67C NEG             ;
+*$C67E CP B            ;
+ $C67F JP NC,$C6B0     ;
+ $C682 LD C,A          ;
+ $C683 LD A,($9E42)    ;
+ $C686 SUB D           ;
+ $C687 BIT 7,A         ;
+ $C689 JR Z,$C68D      ;
+ $C68B NEG             ;
+*$C68D CP B            ;
+ $C68E JR NC,$C6B0     ;
+ $C690 OR C            ;
+ $C691 CALL Z,$C6B6    ;
+ $C694 LD A,B          ;
+ $C695 DEC A           ;
+ $C696 OR A            ;
+ $C697 JP Z,$C6B0      ;
+ $C69A LD B,(IY+$13)   ;
+*$C69D LD A,($9DD2)    ;
+ $C6A0 INC A           ;
+ $C6A1 SUB B           ;
+ $C6A2 PUSH BC         ;
+ $C6A3 PUSH DE         ;
+ $C6A4 PUSH AF         ;
+ $C6A5 CALL $C326      ;
+ $C6A8 POP AF          ;
+ $C6A9 CALL $C625      ;
+ $C6AC POP DE          ;
+ $C6AD POP BC          ;
+ $C6AE DJNZ $C69D      ;
+*$C6B0 DEC IX          ;
+ $C6B2 DEC (IY+$18)    ;
+ $C6B5 RET             ;
+*$C6B6 PUSH BC         ;
+ $C6B7 PUSH DE         ;
+ $C6B8 LD HL,$9E70     ;
+ $C6BB LD DE,$9E7F     ;
+ $C6BE LD BC,$000F     ;
+ $C6C1 LDIR            ;
+ $C6C3 POP DE          ;
+ $C6C4 POP BC          ;
+ $C6C5 RET             ;
+ $C6C6 PUSH BC         ;
+ $C6C7 PUSH DE         ;
+ $C6C8 PUSH HL         ;
+ $C6C9 CALL $C6D0      ;
+ $C6CC POP HL          ;
+ $C6CD POP DE          ;
+ $C6CE POP BC          ;
+ $C6CF RET             ;
+*$C6D0 LD A,L          ;
+ $C6D1 SUB E           ;
+ $C6D2 LD C,$01        ;
+ $C6D4 JR NC,$C6DA     ;
+ $C6D6 LD C,$FF        ;
+ $C6D8 NEG             ;
+*$C6DA LD L,A          ;
+ $C6DB LD A,H          ;
+ $C6DC SUB D           ;
+ $C6DD LD B,$01        ;
+ $C6DF JR NC,$C6E5     ;
+ $C6E1 LD B,$FF        ;
+ $C6E3 NEG             ;
+*$C6E5 LD H,A          ;
+ $C6E6 LD ($9DD3),BC   ;
+ $C6EA CP L            ;
+ $C6EB JR C,$C6F5      ;
+ $C6ED LD C,$00        ;
+ $C6EF LD A,L          ;
+ $C6F0 LD L,H          ;
+ $C6F1 LD H,A          ;
+ $C6F2 JP $C6F7        ;
+*$C6F5 LD B,$00        ;
+*$C6F7 LD ($9DD5),BC   ;
+ $C6FB LD B,L          ;
+ $C6FC LD C,A          ;
+ $C6FD SRL C           ;
+*$C6FF PUSH HL         ;
+ $C700 CALL $C72A      ;
+ $C703 POP HL          ;
+ $C704 RET NC          ;
+ $C705 LD A,B          ;
+ $C706 OR A            ;
+ $C707 RET Z           ;
+ $C708 DEC B           ;
+ $C709 LD A,C          ;
+ $C70A ADD A,H         ;
+ $C70B LD C,A          ;
+ $C70C SUB L           ;
+ $C70D JR NC,$C71C     ;
+ $C70F LD A,E          ;
+ $C710 ADD A,(IY+$16)  ;
+ $C713 LD E,A          ;
+ $C714 LD A,D          ;
+ $C715 ADD A,(IY+$17)  ;
+ $C718 LD D,A          ;
+ $C719 JP $C6FF        ;
+*$C71C LD C,A          ;
+ $C71D LD A,E          ;
+ $C71E ADD A,(IY+$14)  ;
+ $C721 LD E,A          ;
+ $C722 LD A,D          ;
+ $C723 ADD A,(IY+$15)  ;
+ $C726 LD D,A          ;
+ $C727 JP $C6FF        ;
+*$C72A CALL $9B9E      ;
+ $C72D RET NC          ;
+ $C72E LD A,(HL)       ;
+ $C72F AND $70         ;
+ $C731 JR Z,$C73E      ;
+ $C733 CALL $C371      ;
+ $C736 JR C,$C73C      ;
+ $C738 SET 7,(HL)      ;
+ $C73A OR A            ;
+ $C73B RET             ;
+*$C73C OR A            ;
+ $C73D RET             ;
+*$C73E SET 7,(HL)      ;
+ $C740 SCF             ;
+ $C741 RET             ;
+ $C742 CALL $9802      ;
+*$C745 BIT 7,(IY+$00)  ;
+ $C749 CALL NZ,$C78B   ;
+ $C74C BIT 7,(IY+$01)  ;
+ $C750 CALL NZ,$C790   ;
+ $C753 BIT 7,(IY+$02)  ;
+ $C757 CALL NZ,$C795   ;
+ $C75A BIT 7,(IY+$03)  ;
+ $C75E CALL NZ,$C79A   ;
+ $C761 CALL $C77F      ;
+ $C764 LD A,($9E9E)    ;
+ $C767 BIT 1,A         ;
+ $C769 JR Z,$C771      ;
+ $C76B BIT 7,(IY+$04)  ;
+ $C76F JR Z,$C745      ;
+*$C771 LD DE,$161C     ;
+ $C774 LD BC,$0202     ;
+ $C777 LD A,$45        ;
+ $C779 CALL $88B0      ;
+ $C77C JP $9802        ;
+*$C77F BIT 7,(IY+$0F)  ;
+ $C783 RES 7,(IY+$0F)  ;
+ $C787 RET Z           ;
+ $C788 JP $9914        ;
+*$C78B DEC (IY+$0E)    ;
+ $C78E JR $C79D        ;
+*$C790 INC (IY+$0E)    ;
+ $C793 JR $C79D        ;
+*$C795 DEC (IY+$0D)    ;
+ $C798 JR $C79D        ;
+*$C79A INC (IY+$0D)    ;
+*$C79D LD HL,($9DCC)   ;
+ $C7A0 CALL $C960      ;
+ $C7A3 LD ($9DCC),HL   ;
+ $C7A6 SET 7,(IY+$0F)  ;
+ $C7AA RET             ;
+ $C7AB SET 7,(IY+$06)  ;
+ $C7AF BIT 7,(IY+$11)  ;
+ $C7B3 JR NZ,$C7BB     ;
+ $C7B5 SET 7,(IY+$11)  ;
+ $C7B9 JR $C7BF        ;
+*$C7BB RES 7,(IY+$11)  ;
+*$C7BF JP $9802        ;
+ $C7C2 SET 7,(IY+$06)  ;
+ $C7C6 LD A,($9E0A)    ;
+ $C7C9 OR A            ;
+ $C7CA JP Z,$C9D9      ;
+ $C7CD BIT 7,(IY+$4E)  ;
+ $C7D1 RET NZ          ;
+ $C7D2 BIT 7,(IX+$41)  ;
+ $C7D6 RET Z           ;
+ $C7D7 BIT 7,(IX+$4A)  ;
+ $C7DB JP NZ,$C9E5     ;
+ $C7DE SET 7,(IY+$4E)  ;
+ $C7E2 CALL $D044      ;
+ $C7E5 CALL $C388      ;
+ $C7E8 PUSH DE         ;
+ $C7E9 LD E,$0B        ;
+ $C7EB CALL $89E9      ;
+ $C7EE POP DE          ;
+ $C7EF LD BC,$0420     ;
+*$C7F2 PUSH BC         ;
+ $C7F3 PUSH DE         ;
+ $C7F4 CALL $C815      ;
+ $C7F7 CALL $82FF      ;
+ $C7FA POP DE          ;
+ $C7FB POP BC          ;
+ $C7FC LD A,C          ;
+ $C7FD ADD A,$20       ;
+ $C7FF LD C,A          ;
+ $C800 DJNZ $C7F2      ;
+ $C802 CALL $C388      ;
+ $C805 EXX             ;
+ $C806 LD HL,$9501     ;
+ $C809 CALL $778B      ;
+ $C80C CALL $94A4      ;
+ $C80F CALL $98F0      ;
+ $C812 JP $82FF        ;
+*$C815 LD B,$0B        ;
+ $C817 LD HL,$C84A     ;
+*$C81A PUSH BC         ;
+ $C81B PUSH DE         ;
+ $C81C PUSH HL         ;
+ $C81D PUSH HL         ;
+ $C81E LD L,(HL)       ;
+ $C81F LD H,C          ;
+ $C820 CALL $9202      ;
+ $C823 ADD HL,HL       ;
+ $C824 LD A,H          ;
+ $C825 POP HL          ;
+ $C826 PUSH AF         ;
+ $C827 PUSH AF         ;
+ $C828 LD L,B          ;
+ $C829 DEC L           ;
+ $C82A LD H,C          ;
+ $C82B CALL $9202      ;
+ $C82E ADD HL,HL       ;
+ $C82F LD A,H          ;
+ $C830 ADD A,D         ;
+ $C831 LD D,A          ;
+ $C832 LD A,B          ;
+ $C833 POP AF          ;
+ $C834 PUSH HL         ;
+ $C835 CALL $C855      ;
+ $C838 POP HL          ;
+ $C839 LD A,H          ;
+ $C83A NEG             ;
+ $C83C ADD A,A         ;
+ $C83D ADD A,D         ;
+ $C83E LD D,A          ;
+ $C83F POP AF          ;
+ $C840 CALL $C855      ;
+ $C843 POP HL          ;
+ $C844 POP DE          ;
+ $C845 POP BC          ;
+ $C846 INC HL          ;
+ $C847 DJNZ $C81A      ;
+ $C849 RET             ;
+ $C84A LD (BC),A       ;
+ $C84B DEC B           ;
+ $C84C LD B,$07        ;
+ $C84E EX AF,AF'       ;
+ $C84F ADD HL,BC       ;
+ $C850 LD A,(BC)       ;
+ $C851 LD A,(BC)       ;
+ $C852 DEC BC          ;
+ $C853 DEC BC          ;
+ $C854 DEC BC          ;
+*$C855 PUSH DE         ;
+ $C856 LD B,A          ;
+ $C857 NEG             ;
+ $C859 ADD A,E         ;
+ $C85A LD E,A          ;
+ $C85B SLA B           ;
+ $C85D INC B           ;
+*$C85E CALL $C866      ;
+ $C861 INC E           ;
+ $C862 DJNZ $C85E      ;
+ $C864 POP DE          ;
+ $C865 RET             ;
+*$C866 CALL $9B9E      ;
+ $C869 RET NC          ;
+ $C86A CALL $C36B      ;
+ $C86D RET NC          ;
+ $C86E SET 7,(HL)      ;
+ $C870 RET             ;
+ $C871 LD HL,($9E47)   ;
+ $C874 LD DE,$0090     ;
+ $C877 OR A            ;
+ $C878 SBC HL,DE       ;
+ $C87A LD A,L          ;
+ $C87B SRL A           ;
+ $C87D SRL A           ;
+ $C87F SRL A           ;
+ $C881 SRL A           ;
+; This entry point is used by the routine at #R$CFAD.
+*$C883 RES 7,(IY+$37)  ;
+ $C887 CP $05          ;
+ $C889 RET NC          ;
+ $C88A INC A           ;
+ $C88B CP (IY+$4B)     ;
+ $C88E JR NZ,$C897     ;
+ $C890 PUSH AF         ;
+ $C891 CALL $C919      ;
+ $C894 POP AF          ;
+ $C895 JR $C8CA        ;
+*$C897 CALL $D044      ;
+ $C89A LD B,(IY+$4B)   ;
+ $C89D BIT 7,(IX+$2F)  ;
+ $C8A1 JR Z,$C8B0      ;
+ $C8A3 CP $01          ;
+ $C8A5 JR NZ,$C8B0     ;
+ $C8A7 LD A,$01        ;
+ $C8A9 CALL $93ED      ;
+ $C8AC LD A,B          ;
+ $C8AD LD A,($9E0A)    ;
+*$C8B0 CALL $C3CD      ;
+ $C8B3 BIT 7,(IX+$41)  ;
+ $C8B7 JR NZ,$C8BA     ;
+ $C8B9 LD A,B          ;
+*$C8BA BIT 7,(IY+$43)  ;
+ $C8BE JR NZ,$C8C7     ;
+ $C8C0 BIT 7,(IX+$4A)  ;
+ $C8C4 JR Z,$C8C7      ;
+ $C8C6 LD A,B          ;
+*$C8C7 CALL $C3CD      ;
+*$C8CA PUSH AF         ;
+ $C8CB LD DE,$FFFF     ;
+ $C8CE BIT 7,(IX+$41)  ;
+ $C8D2 CALL NZ,$C388   ;
+ $C8D5 LD ($9E43),DE   ;
+ $C8D9 LD A,(IX+$48)   ;
+ $C8DC LD ($9DD1),A    ;
+ $C8DF CALL $9250      ;
+ $C8E2 CALL $8073      ;
+ $C8E5 SET 7,(IY+$06)  ;
+ $C8E9 SET 7,(IY+$0F)  ;
+ $C8ED CALL $80CF      ;
+ $C8F0 CALL $98F0      ;
+ $C8F3 POP AF          ;
+ $C8F4 LD L,A          ;
+ $C8F5 LD H,$00        ;
+ $C8F7 LD BC,$0001     ;
+ $C8FA LD DE,$0005     ;
+*$C8FD DEC L           ;
+ $C8FE BIT 7,(IY+$02)  ;
+ $C902 CALL NZ,$9571   ;
+ $C905 BIT 7,(IY+$03)  ;
+ $C909 CALL NZ,$9567   ;
+ $C90C INC L           ;
+ $C90D BIT 7,(IY+$04)  ;
+ $C911 RET Z           ;
+ $C912 CP L            ;
+ $C913 JR Z,$C8FD      ;
+ $C915 LD A,L          ;
+ $C916 JP $C897        ;
+*$C919 LD A,($9E0A)    ;
+ $C91C OR A            ;
+ $C91D RET Z           ;
+ $C91E BIT 7,(IX+$41)  ;
+ $C922 RET Z           ;
+ $C923 LD L,(IX+$3C)   ;
+ $C926 LD H,(IX+$3D)   ;
+ $C929 CALL $C960      ;
+ $C92C LD ($9E3F),HL   ;
+ $C92F SET 7,(IY+$09)  ;
+*$C933 RES 7,(IY+$09)  ;
+ $C937 LD A,($9E3F)    ;
+ $C93A LD HL,$9DCC     ;
+ $C93D CALL $C953      ;
+ $C940 LD A,($9E40)    ;
+ $C943 LD HL,$9DCD     ;
+ $C946 CALL $C953      ;
+ $C949 CALL $9914      ;
+ $C94C BIT 7,(IY+$09)  ;
+ $C950 JR NZ,$C933     ;
+ $C952 RET             ;
+*$C953 SUB (HL)        ;
+ $C954 RET Z           ;
+ $C955 RLCA            ;
+ $C956 SBC A,A         ;
+ $C957 ADD A,A         ;
+ $C958 INC A           ;
+ $C959 ADD A,(HL)      ;
+ $C95A LD (HL),A       ;
+ $C95B SET 7,(IY+$09)  ;
+ $C95F RET             ;
+*$C960 LD A,L          ;
+ $C961 SUB $04         ;
+ $C963 LD L,A          ;
+ $C964 LD A,H          ;
+ $C965 SUB $04         ;
+ $C967 LD H,A          ;
+ $C968 LD DE,$2020     ;
+ $C96B CALL $9579      ;
+ $C96E LD DE,$0404     ;
+ $C971 ADD HL,DE       ;
+ $C972 RET             ;
+ $C973 LD A,($9DE0)    ;
+ $C976 CP $01          ;
+ $C978 JP Z,$CC90      ;
+ $C97B SET 7,(IY+$06)  ;
+ $C97F SET 7,(IY+$08)  ;
+ $C983 LD A,($9E0A)    ;
+ $C986 OR A            ;
+ $C987 JP Z,$C9D9      ;
+ $C98A BIT 7,(IX+$41)  ;
+ $C98E RET Z           ;
+ $C98F BIT 7,(IY+$43)  ;
+ $C993 JR NZ,$C99A     ;
+ $C995 BIT 7,(IX+$4A)  ;
+ $C999 RET NZ          ;
+*$C99A SET 7,(IY+$4D)  ;
+ $C99E BIT 7,(IX+$44)  ;
+ $C9A2 CALL NZ,$D86F   ;
+ $C9A5 LD A,(IX+$47)   ;
+ $C9A8 OR A            ;
+ $C9A9 JP Z,$9802      ;
+ $C9AC CALL $C388      ;
+ $C9AF LD A,(IX+$48)   ;
+ $C9B2 LD ($9DD1),A    ;
+ $C9B5 CALL $C4B5      ;
+ $C9B8 LD HL,$C052     ;
+ $C9BB CALL $C000      ;
+ $C9BE LD A,$07        ;
+ $C9C0 ADD A,(IX+$00)  ;
+ $C9C3 EX AF,AF'       ;
+ $C9C4 LD HL,$C9F1     ;
+ $C9C7 CALL $C000      ;
+ $C9CA SET 7,(IY+$42)  ;
+ $C9CE LD HL,$C9FC     ;
+ $C9D1 LD A,$01        ;
+ $C9D3 CALL $C46F      ;
+ $C9D6 JP $98EC        ;
+; This entry point is used by the routines at #R$CFAD and #R$D4F9.
+*$C9D9 PUSH DE         ;
+ $C9DA LD E,$01        ;
+ $C9DC CALL $89E9      ;
+ $C9DF POP DE          ;
+ $C9E0 LD A,$00        ;
+ $C9E2 JP $93ED        ;
+*$C9E5 PUSH DE         ;
+ $C9E6 LD E,$01        ;
+ $C9E8 CALL $89E9      ;
+ $C9EB POP DE          ;
+ $C9EC LD A,$05        ;
+ $C9EE JP $93ED        ;
+ $C9F1 EX AF,AF'       ;
+ $C9F2 LD B,A          ;
+ $C9F3 EX AF,AF'       ;
+ $C9F4 LD A,(HL)       ;
+ $C9F5 AND $7F         ;
+ $C9F7 CP B            ;
+ $C9F8 RET Z           ;
+ $C9F9 RES 7,(HL)      ;
+ $C9FB RET             ;
+ $C9FC CALL $C3A5      ;
+ $C9FF CALL $9B9E      ;
+ $CA02 BIT 7,(HL)      ;
+ $CA04 JP Z,$D05F      ;
+ $CA07 DEC (IX+$47)    ;
+ $CA0A CALL $C3F6      ;
+ $CA0D LD HL,($9DCC)   ;
+ $CA10 PUSH HL         ;
+ $CA11 LD L,(IX+$3C)   ;
+ $CA14 LD H,(IX+$3D)   ;
+ $CA17 LD A,(IX+$48)   ;
+ $CA1A LD ($9DD1),A    ;
+ $CA1D EX DE,HL        ;
+ $CA1E LD A,E          ;
+ $CA1F ADD A,L         ;
+ $CA20 SRL A           ;
+ $CA22 LD ($9DCC),A    ;
+ $CA25 LD A,D          ;
+ $CA26 ADD A,H         ;
+ $CA27 SRL A           ;
+ $CA29 LD ($9DCD),A    ;
+ $CA2C PUSH DE         ;
+ $CA2D PUSH HL         ;
+ $CA2E CALL $94A4      ;
+ $CA31 LD A,($9DD0)    ;
+ $CA34 LD ($9DCF),A    ;
+ $CA37 CALL $98F0      ;
+ $CA3A CALL $82FF      ;
+ $CA3D LD HL,$C16F     ;
+ $CA40 CALL $C0A1      ;
+ $CA43 LD HL,$C2D6     ;
+ $CA46 CALL $78BD      ;
+ $CA49 LD HL,$C2F4     ;
+ $CA4C CALL $78EA      ;
+ $CA4F SET 7,(IY+$1B)  ;
+ $CA53 LD HL,$C538     ;
+ $CA56 CALL $778B      ;
+ $CA59 POP HL          ;
+ $CA5A POP DE          ;
+ $CA5B CALL $94A4      ;
+ $CA5E CALL $C5E8      ;
+ $CA61 PUSH DE         ;
+ $CA62 LD HL,$C14A     ;
+ $CA65 CALL $C0A1      ;
+ $CA68 LD HL,$FFFF     ;
+ $CA6B LD ($9E43),HL   ;
+ $CA6E POP DE          ;
+ $CA6F LD HL,$9E7F     ;
+*$CA72 LD A,(HL)       ;
+ $CA73 OR A            ;
+ $CA74 JP Z,$CB41      ;
+ $CA77 PUSH AF         ;
+ $CA78 PUSH HL         ;
+ $CA79 CALL $C2F4      ;
+ $CA7C POP HL          ;
+ $CA7D POP AF          ;
+ $CA7E LD (IX+$3E),A   ;
+ $CA81 CALL $C326      ;
+ $CA84 CALL $C3F6      ;
+ $CA87 PUSH DE         ;
+ $CA88 PUSH HL         ;
+ $CA89 PUSH DE         ;
+ $CA8A CALL $9B9E      ;
+ $CA8D SET 7,(HL)      ;
+ $CA8F LD HL,$C103     ;
+ $CA92 CALL $C0A1      ;
+ $CA95 BIT 7,(IY+$3D)  ;
+ $CA99 CALL NZ,$D199   ;
+ $CA9C BIT 7,(IY+$3D)  ;
+ $CAA0 JR NZ,$CABD     ;
+ $CAA2 LD HL,$C14A     ;
+ $CAA5 CALL $C0A1      ;
+ $CAA8 LD HL,$C228     ;
+ $CAAB CALL $778B      ;
+ $CAAE LD HL,$C2F4     ;
+ $CAB1 CALL $78BD      ;
+ $CAB4 CALL $94B7      ;
+ $CAB7 LD HL,$C29A     ;
+ $CABA CALL $778B      ;
+*$CABD CALL $94A4      ;
+ $CAC0 BIT 7,(IY+$10)  ;
+ $CAC4 JR Z,$CB03      ;
+ $CAC6 LD HL,$C14A     ;
+ $CAC9 CALL $C0A1      ;
+ $CACC CALL $99DE      ;
+ $CACF LD HL,$C2D6     ;
+ $CAD2 CALL $78BD      ;
+ $CAD5 LD HL,$C1B3     ;
+ $CAD8 CALL $778B      ;
+ $CADB CALL $9914      ;
+ $CADE LD B,$02        ;
+*$CAE0 PUSH BC         ;
+ $CAE1 LD A,(IX+$3E)   ;
+ $CAE4 ADD A,$08       ;
+ $CAE6 LD (IX+$3E),A   ;
+ $CAE9 CALL $C3F6      ;
+ $CAEC LD (IY+$50),$11 ;
+ $CAF0 CALL $9914      ;
+ $CAF3 POP BC          ;
+ $CAF4 DJNZ $CAE0      ;
+ $CAF6 LD A,(IX+$3E)   ;
+ $CAF9 DEC A           ;
+ $CAFA AND $07         ;
+ $CAFC INC A           ;
+ $CAFD LD (IX+$3E),A   ;
+ $CB00 CALL $C2F4      ;
+*$CB03 LD HL,$C14A     ;
+ $CB06 CALL $C0A1      ;
+ $CB09 CALL $99DE      ;
+ $CB0C POP DE          ;
+ $CB0D LD (IX+$3C),E   ;
+ $CB10 LD (IX+$3D),D   ;
+ $CB13 CALL $C3F6      ;
+ $CB16 CALL $9B9B      ;
+ $CB19 LD A,(HL)       ;
+ $CB1A PUSH AF         ;
+ $CB1B LD HL,$C2D6     ;
+ $CB1E CALL $78BD      ;
+ $CB21 LD HL,$C1B3     ;
+ $CB24 CALL $778B      ;
+ $CB27 CALL $C2D6      ;
+ $CB2A POP AF          ;
+ $CB2B LD (IX+$4B),A   ;
+ $CB2E CALL $C3F6      ;
+ $CB31 LD (IY+$50),$11 ;
+ $CB35 CALL $9914      ;
+ $CB38 CALL $82FF      ;
+ $CB3B POP HL          ;
+ $CB3C POP DE          ;
+ $CB3D INC HL          ;
+ $CB3E JP $CA72        ;
+*$CB41 POP HL          ;
+ $CB42 LD ($9DCC),HL   ;
+ $CB45 SET 7,(IY+$4A)  ;
+ $CB49 SET 7,(IY+$06)  ;
+ $CB4D CALL $94A4      ;
+ $CB50 LD HL,$C052     ;
+ $CB53 CALL $C000      ;
+ $CB56 CALL $9B9B      ;
+ $CB59 LD ($9E43),DE   ;
+ $CB5D LD A,E          ;
+ $CB5E CP (IY+$1F)     ;
+ $CB61 JR NZ,$CB6A     ;
+ $CB63 LD A,D          ;
+ $CB64 CP (IY+$20)     ;
+ $CB67 CALL Z,$CB8F    ;
+*$CB6A LD A,(IX+$00)   ;
+ $CB6D ADD A,$07       ;
+ $CB6F CP (HL)         ;
+ $CB70 RES 7,(IX+$4A)  ;
+ $CB74 JR NZ,$CB7A     ;
+ $CB76 SET 7,(IX+$4A)  ;
+*$CB7A CALL $C3F6      ;
+ $CB7D CALL $7181      ;
+ $CB80 LD HL,$C29A     ;
+ $CB83 CALL $778B      ;
+ $CB86 CALL $D044      ;
+ $CB89 CALL $8073      ;
+ $CB8C JP $98EC        ;
+*$CB8F RES 7,(IY+$1E)  ;
+ $CB93 SET 7,(IX+$4C)  ;
+ $CB97 LD HL,($A7B0)   ;
+ $CB9A CALL $9B84      ;
+ $CB9D CALL $829C      ;
+ $CBA0 PUSH DE         ;
+ $CBA1 LD E,$14        ;
+ $CBA3 CALL $89E9      ;
+ $CBA6 POP DE          ;
+ $CBA7 LD HL,$A4FD     ;
+ $CBAA LD BC,$00B0     ;
+ $CBAD LD DE,$0050     ;
+ $CBB0 CALL $D127      ;
+ $CBB3 CALL $97DE      ;
+ $CBB6 CALL $829C      ;
+ $CBB9 SET 7,(IY+$08)  ;
+ $CBBD JP $9418        ;
+ $CBC0 LD A,($9DE0)    ;
+ $CBC3 CP $02          ;
+ $CBC5 JP Z,$CC90      ;
+ $CBC8 SET 7,(IY+$06)  ;
+ $CBCC LD A,($9E0A)    ;
+ $CBCF OR A            ;
+ $CBD0 JP Z,$C9D9      ;
+ $CBD3 BIT 7,(IX+$4A)  ;
+ $CBD7 JP NZ,$C9E5     ;
+ $CBDA BIT 7,(IX+$41)  ;
+ $CBDE RET Z           ;
+ $CBDF BIT 7,(IX+$44)  ;
+ $CBE3 CALL NZ,$D87E   ;
+ $CBE6 BIT 7,(IX+$2D)  ;
+ $CBEA JP NZ,$CC9C     ;
+ $CBED LD A,(IX+$3F)   ;
+ $CBF0 OR A            ;
+ $CBF1 RET Z           ;
+ $CBF2 CP $02          ;
+ $CBF4 RET Z           ;
+*$CBF5 LD A,(IX+$46)   ;
+ $CBF8 OR A            ;
+ $CBF9 JP Z,$9802      ;
+ $CBFC RES 7,(IY+$37)  ;
+ $CC00 LD A,(IX+$3F)   ;
+ $CC03 CP $03          ;
+ $CC05 JR NZ,$CC0E     ;
+ $CC07 BIT 7,(IX+$28)  ;
+ $CC0B CALL NZ,$D621   ;
+; This entry point is used by the routine at #R$CFAD.
+*$CC0E CALL $98EC      ;
+ $CC11 SET 7,(IY+$4D)  ;
+ $CC15 LD A,(IX+$3F)   ;
+ $CC18 LD ($9DEE),A    ;
+ $CC1B LD E,$04        ;
+ $CC1D LD D,A          ;
+ $CC1E LD HL,$E094     ;
+ $CC21 CALL $9594      ;
+ $CC24 CALL $8F34      ;
+ $CC27 PUSH HL         ;
+ $CC28 LD HL,$C2D6     ;
+ $CC2B CALL $78BD      ;
+ $CC2E LD HL,$C1B3     ;
+ $CC31 CALL $778B      ;
+ $CC34 CALL $9B9B      ;
+ $CC37 LD (HL),$00     ;
+ $CC39 CALL $94A4      ;
+ $CC3C CALL $C388      ;
+ $CC3F POP HL          ;
+ $CC40 CALL $954F      ;
+ $CC43 SET 7,(IY+$42)  ;
+ $CC47 SET 7,(IY+$08)  ;
+ $CC4B BIT 7,(IY+$37)  ;
+ $CC4F JR NZ,$CC80     ;
+ $CC51 RES 7,(IY+$34)  ;
+ $CC55 LD A,(IX+$3F)   ;
+ $CC58 CALL $CC96      ;
+ $CC5B OR $80          ;
+ $CC5D CP (IX+$1E)     ;
+ $CC60 CALL Z,$CC8B    ;
+ $CC63 CP (IX+$1F)     ;
+ $CC66 CALL Z,$CC8B    ;
+ $CC69 LD A,($9E0A)    ;
+ $CC6C CP $01          ;
+ $CC6E JR NZ,$CC80     ;
+ $CC70 BIT 7,(IX+$2A)  ;
+ $CC74 JR NZ,$CC7C     ;
+ $CC76 BIT 7,(IX+$26)  ;
+ $CC7A JR Z,$CC80      ;
+*$CC7C SET 7,(IY+$34)  ;
+*$CC80 LD HL,$CFAD     ;
+ $CC83 LD A,$02        ;
+ $CC85 CALL $C46F      ;
+ $CC88 JP $98F0        ;
+*$CC8B SET 7,(IY+$34)  ;
+ $CC8F RET             ;
+*$CC90 CALL $D044      ;
+ $CC93 JP $98E1        ;
+*$CC96 CP $08          ;
+ $CC98 RET C           ;
+ $CC99 LD A,$07        ;
+ $CC9B RET             ;
+*$CC9C LD E,$09        ;
+ $CC9E LD D,(IX+$3F)   ;
+ $CCA1 LD HL,$E094     ;
+ $CCA4 CALL $9594      ;
+ $CCA7 BIT 7,(HL)      ;
+ $CCA9 JP Z,$CBF5      ;
+ $CCAC PUSH DE         ;
+ $CCAD LD E,$01        ;
+ $CCAF CALL $89E9      ;
+ $CCB2 POP DE          ;
+ $CCB3 LD A,$06        ;
+ $CCB5 JP $93ED        ;
+ $CCB8 LD A,($9DE0)    ;
+ $CCBB CP $03          ;
+ $CCBD JP Z,$CC90      ;
+ $CCC0 SET 7,(IY+$06)  ;
+ $CCC4 LD A,($9E0A)    ;
+ $CCC7 OR A            ;
+ $CCC8 JP Z,$C9D9      ;
+ $CCCB BIT 7,(IX+$41)  ;
+ $CCCF RET Z           ;
+ $CCD0 BIT 7,(IX+$4A)  ;
+ $CCD4 JP NZ,$C9E5     ;
+ $CCD7 BIT 7,(IX+$44)  ;
+ $CCDB CALL NZ,$D87E   ;
+ $CCDE BIT 7,(IY+$2E)  ;
+ $CCE2 RET NZ          ;
+
+; datos o codigo no cubierto
+b$CCE3 DEFB $DD,$CB,$45,$7E,$20,$07,$DD,$7E
+ $CCEB DEFB $46,$B7,$CA,$02,$98,$CD,$EC,$98
+ $CCF3 DEFB $FD,$CB,$4D,$FE,$21,$F4,$C2,$CD
+ $CCFB DEFB $BD,$78,$21,$28,$C2,$CD,$8B,$77
+ $CD03 DEFB $CD,$A4,$94,$CD,$9B,$9B,$D5,$D5
+ $CD0B DEFB $D5,$D5,$3E,$01,$CD,$71,$CD,$D1
+ $CD13 DEFB $3E,$02,$CD,$71,$CD,$D1,$3E,$03
+ $CD1B DEFB $CD,$71,$CD,$D1,$3E,$04,$CD,$71
+ $CD23 DEFB $CD,$D1,$DD,$CB,$24,$7E,$28,$21
+ $CD2B DEFB $DD,$7E,$3F,$FE,$07,$38,$1A,$D5
+ $CD33 DEFB $D5,$D5,$3E,$05,$CD,$71,$CD,$D1
+ $CD3B DEFB $3E,$06,$CD,$71,$CD,$D1,$3E,$07
+ $CD43 DEFB $CD,$71,$CD,$D1,$3E,$08,$CD,$71
+ $CD4B DEFB $CD,$21,$D6,$C2,$CD,$BD,$78,$21
+ $CD53 DEFB $B3,$C1,$CD,$8B,$77,$11,$DA,$C5
+ $CD5B DEFB $CD,$97,$C1,$21,$7F,$CD,$3E,$03
+ $CD63 DEFB $CD,$6F,$C4,$FD,$CB,$42,$FE,$FD
+ $CD6B DEFB $CB,$08,$FE,$C3,$F0,$98,$CD,$26
+ $CD73 DEFB $C3,$CD,$9E,$9B,$D0,$CD,$6B,$C3
+ $CD7B DEFB $D0,$CB,$FE,$C9,$CD
+
+; disparo
+c$CD80 AND L           ;
+ $CD81 JP $9ECD        ;
+ $CD84 SBC A,E         ;
+ $CD85 BIT 7,(HL)      ;
+ $CD87 JP Z,$D05F      ;
+ $CD8A PUSH DE         ;
+ $CD8B CALL $CF20      ;
+ $CD8E CALL $CDFA      ;
+ $CD91 CALL $95D4      ;
+ $CD94 BIT 7,(IX+$45)  ;
+ $CD98 RES 7,(IX+$45)  ;
+ $CD9C JR NZ,$CDA1     ;
+ $CD9E DEC (IX+$46)    ;
+*$CDA1 CALL $C3F6      ;
+ $CDA4 EXX             ;
+ $CDA5 POP DE          ;
+ $CDA6 LD L,(IX+$3C)   ;
+ $CDA9 LD H,(IX+$3D)   ;
+ $CDAC EXX             ;
+ $CDAD LD A,($9E0E)    ;
+ $CDB0 LD ($9DEF),A    ;
+ $CDB3 LD A,(IX+$24)   ;
+ $CDB6 LD ($9DF0),A    ;
+ $CDB9 LD A,(IX+$3F)   ;
+ $CDBC LD ($9DEE),A    ;
+ $CDBF LD HL,$C2F4     ;
+ $CDC2 CALL $78BD      ;
+ $CDC5 LD HL,$C228     ;
+ $CDC8 CALL $778B      ;
+ $CDCB LD HL,$C14A     ;
+ $CDCE CALL $C0A1      ;
+ $CDD1 LD DE,$C5DA     ;
+ $CDD4 CALL $C197      ;
+ $CDD7 LD HL,$CEAE     ;
+ $CDDA CALL $78BD      ;
+ $CDDD SET 7,(IY+$1B)  ;
+ $CDE1 LD HL,$CE32     ;
+ $CDE4 CALL $778B      ;
+ $CDE7 CALL $873F      ;
+ $CDEA SET 7,(IY+$2D)  ;
+ $CDEE CALL $D285      ;
+ $CDF1 CALL $946E      ;
+ $CDF4 CALL $D044      ;
+ $CDF7 JP $98E1        ;
+*$CDFA BIT 7,(IX+$49)  ;
+ $CDFE JR Z,$CE0C      ;
+ $CE00 LD A,($9DF1)    ;
+ $CE03 ADD A,$02       ;
+ $CE05 LD ($9DF1),A    ;
+ $CE08 RES 7,(IX+$49)  ;
+*$CE0C CALL $CE23      ;
+ $CE0F RES 7,(IY+$34)  ;
+ $CE13 LD A,($9E0A)    ;
+ $CE16 CP $01          ;
+ $CE18 RET NZ          ;
+ $CE19 LD A,(IX+$23)   ;
+ $CE1C OR (IX+$2A)     ;
+ $CE1F LD ($9DF3),A    ;
+ $CE22 RET             ;
+*$CE23 LD A,(IX+$3F)   ;
+ $CE26 CP $07          ;
+ $CE28 RET C           ;
+ $CE29 BIT 7,(IX+$21)  ;
+ $CE2D RET Z           ;
+ $CE2E INC (IY+$33)    ;
+ $CE31 RET             ;
+ $CE32 BIT 7,(IX+$08)  ;
+ $CE36 RET NZ          ;
+ $CE37 EXX             ;
+ $CE38 LD A,E          ;
+ $CE39 EXX             ;
+ $CE3A CP (IX+$00)     ;
+ $CE3D RET NZ          ;
+ $CE3E EXX             ;
+ $CE3F LD A,D          ;
+ $CE40 EXX             ;
+ $CE41 CP (IX+$01)     ;
+ $CE44 RET NZ          ;
+ $CE45 LD A,($9DF4)    ;
+ $CE48 PUSH AF         ;
+ $CE49 LD (IY+$35),$00 ;
+ $CE4D LD A,(IX+$08)   ;
+ $CE50 CP $09          ;
+ $CE52 JR Z,$CE74      ;
+ $CE54 LD HL,$E0FF     ;
+ $CE57 CALL $955B      ;
+ $CE5A LD E,(HL)       ;
+ $CE5B INC HL          ;
+ $CE5C LD D,(HL)       ;
+ $CE5D INC HL          ;
+ $CE5E LD ($9DF1),DE   ;
+ $CE62 RES 7,(IY+$34)  ;
+ $CE66 CALL $CF32      ;
+ $CE69 LD A,$0A        ;
+ $CE6B CALL $93ED      ;
+ $CE6E CALL $95D4      ;
+ $CE71 CALL $9418      ;
+*$CE74 LD B,$32        ;
+*$CE76 HALT            ;
+ $CE77 CALL $95A3      ;
+ $CE7A AND $1F         ;
+ $CE7C JR NZ,$CE95     ;
+ $CE7E LD A,(IX+$08)   ;
+ $CE81 PUSH DE         ;
+ $CE82 LD E,$0E        ;
+ $CE84 CALL $89E9      ;
+ $CE87 POP DE          ;
+ $CE88 SUB $06         ;
+ $CE8A CP $02          ;
+ $CE8C JR NC,$CE95     ;
+ $CE8E PUSH DE         ;
+ $CE8F LD E,$0D        ;
+ $CE91 CALL $89E9      ;
+ $CE94 POP DE          ;
+*$CE95 DJNZ $CE76      ;
+ $CE97 PUSH DE         ;
+ $CE98 LD E,$0E        ;
+ $CE9A CALL $89E9      ;
+ $CE9D POP DE          ;
+ $CE9E POP AF          ;
+ $CE9F SUB (IY+$35)    ;
+ $CEA2 RET Z           ;
+ $CEA3 JR C,$CF0E      ;
+ $CEA5 PUSH AF         ;
+ $CEA6 CALL $9B96      ;
+ $CEA9 POP AF          ;
+ $CEAA OR $80          ;
+ $CEAC LD (HL),A       ;
+ $CEAD RET             ;
+ $CEAE BIT 7,(IX+$0C)  ;
+ $CEB2 RET Z           ;
+ $CEB3 BIT 7,(IX+$41)  ;
+ $CEB7 RET Z           ;
+ $CEB8 EXX             ;
+ $CEB9 LD A,E          ;
+ $CEBA EXX             ;
+ $CEBB CP (IX+$3C)     ;
+ $CEBE RET NZ          ;
+ $CEBF EXX             ;
+ $CEC0 LD A,D          ;
+ $CEC1 EXX             ;
+ $CEC2 CP (IX+$3D)     ;
+ $CEC5 RET NZ          ;
+ $CEC6 LD A,($9DF4)    ;
+ $CEC9 PUSH AF         ;
+ $CECA CALL $CF20      ;
+ $CECD CALL $CDFA      ;
+ $CED0 CALL $CF32      ;
+ $CED3 CALL $8290      ;
+ $CED6 CALL $873F      ;
+ $CED9 LD A,$0A        ;
+ $CEDB CALL $93ED      ;
+ $CEDE CALL $95D4      ;
+ $CEE1 CALL $9418      ;
+ $CEE4 LD B,$32        ;
+*$CEE6 HALT            ;
+ $CEE7 CALL $95A3      ;
+ $CEEA AND $1F         ;
+ $CEEC JR NZ,$CEF5     ;
+ $CEEE PUSH DE         ;
+ $CEEF LD E,$0E        ;
+ $CEF1 CALL $89E9      ;
+ $CEF4 POP DE          ;
+*$CEF5 DJNZ $CEE6      ;
+ $CEF7 PUSH DE         ;
+ $CEF8 LD E,$0E        ;
+ $CEFA CALL $89E9      ;
+ $CEFD POP DE          ;
+ $CEFE POP AF          ;
+ $CEFF SUB (IY+$35)    ;
+ $CF02 RET Z           ;
+ $CF03 JR C,$CF0E      ;
+ $CF05 PUSH AF         ;
+ $CF06 CALL $9B9B      ;
+ $CF09 POP AF          ;
+ $CF0A OR $80          ;
+ $CF0C LD (HL),A       ;
+ $CF0D RET             ;
+*$CF0E NEG             ;
+ $CF10 EXX             ;
+ $CF11 PUSH HL         ;
+ $CF12 PUSH DE         ;
+ $CF13 PUSH AF         ;
+ $CF14 EX DE,HL        ;
+ $CF15 CALL $9B9E      ;
+ $CF18 POP AF          ;
+ $CF19 OR $80          ;
+ $CF1B LD (HL),A       ;
+ $CF1C POP DE          ;
+ $CF1D POP HL          ;
+ $CF1E EXX             ;
+ $CF1F RET             ;
+*$CF20 LD A,(IX+$3F)   ;
+ $CF23 LD HL,$E094     ;
+ $CF26 CALL $955B      ;
+ $CF29 LD E,(HL)       ;
+ $CF2A INC HL          ;
+ $CF2B LD D,(HL)       ;
+ $CF2C INC HL          ;
+ $CF2D LD ($9DF1),DE   ;
+ $CF31 RET             ;
+*$CF32 BIT 7,(IY+$30)  ;
+ $CF36 CALL NZ,$CF50   ;
+ $CF39 BIT 7,(IY+$31)  ;
+ $CF3D RET Z           ;
+ $CF3E LD A,($9DEE)    ;
+ $CF41 CP $07          ;
+ $CF43 RET C           ;
+ $CF44 EXX             ;
+ $CF45 PUSH DE         ;
+ $CF46 PUSH HL         ;
+ $CF47 EXX             ;
+ $CF48 POP HL          ;
+ $CF49 POP DE          ;
+ $CF4A LD A,E          ;
+ $CF4B CP L            ;
+ $CF4C RET Z           ;
+ $CF4D LD A,D          ;
+ $CF4E CP H            ;
+ $CF4F RET Z           ;
+*$CF50 LD A,($9DF1)    ;
+ $CF53 DEC A           ;
+ $CF54 JP M,$CF5B      ;
+ $CF57 LD ($9DF1),A    ;
+ $CF5A RET             ;
+*$CF5B LD A,($9DF2)    ;
+ $CF5E DEC A           ;
+ $CF5F RET M           ;
+ $CF60 LD ($9DF2),A    ;
+ $CF63 RET             ;
+
+; codigo cubierto (auto)
+c$CF64 PUSH DE        ;
+ $CF65 LD E,$03       ;
+ $CF67 CALL $89E9     ;
+ $CF6A POP DE         ;
+ $CF6B SET 7,(IY+$46) ;
+ $CF6F SET 7,(IY+$06) ;
+ $CF73 CALL $8587     ;
+ $CF76 JP $9802       ;
+ $CF79 LD HL,($9E47)  ;
+ $CF7C LD DE,$00A8    ;
+ $CF7F OR A           ;
+ $CF80 SBC HL,DE      ;
+ $CF82 RET C          ;
+ $CF83 LD A,L         ;
+ $CF84 SRL A          ;
+ $CF86 CP $28         ;
+ $CF88 RET NC         ;
+ $CF89 LD E,A         ;
+ $CF8A LD A,($9E49)   ;
+ $CF8D SUB $48        ;
+ $CF8F SRL A          ;
+ $CF91 LD D,A         ;
+ $CF92 CP $28         ;
+ $CF94 RET NC         ;
+ $CF95 LD ($9DCC),DE  ;
+ $CF99 BIT 7,(IY+$11) ;
+ $CF9D JP Z,$98F0     ;
+ $CFA0 SET 7,(IY+$10) ;
+ $CFA4 CALL $98F0     ;
+ $CFA7 CALL $9802     ;
+ $CFAA JP $98EC       ;
+
+; tirada_y_efecto
+c$CFAD CALL $C3A5      ;
+ $CFB0 CALL $9B9E      ;
+ $CFB3 BIT 7,(HL)      ;
+ $CFB5 JP Z,$D05F      ;
+ $CFB8 PUSH DE         ;
+ $CFB9 BIT 7,(IY+$37)  ;
+ $CFBD JR NZ,$CFD5     ;
+ $CFBF LD D,(IY+$2F)   ;
+ $CFC2 LD E,$02        ;
+ $CFC4 LD HL,$E094     ;
+ $CFC7 CALL $9594      ;
+ $CFCA LD C,(HL)       ;
+ $CFCB INC HL          ;
+ $CFCC LD B,(HL)       ;
+ $CFCD INC HL          ;
+ $CFCE LD ($9DF1),BC   ;
+ $CFD2 CALL $95D4      ;
+*$CFD5 LD E,$06        ;
+ $CFD7 LD D,(IX+$3F)   ;
+ $CFDA LD HL,$E094     ;
+ $CFDD CALL $9594      ;
+ $CFE0 CALL $8F34      ;
+ $CFE3 PUSH HL         ;
+ $CFE4 LD HL,$C2F4     ;
+ $CFE7 CALL $78BD      ;
+ $CFEA LD HL,$C228     ;
+ $CFED CALL $778B      ;
+ $CFF0 LD DE,$C5DA     ;
+ $CFF3 CALL $C197      ;
+ $CFF6 POP HL          ;
+ $CFF7 POP DE          ;
+ $CFF8 LD C,(IX+$3C)   ;
+ $CFFB LD B,(IX+$3D)   ;
+ $CFFE CALL $954F      ;
+ $D001 RES 7,(IY+$2D)  ;
+ $D005 CALL $D285      ;
+ $D008 CALL $946E      ;
+ $D00B BIT 7,(IY+$37)  ;
+ $D00F JR NZ,$D01E     ;
+ $D011 DEC (IX+$46)    ;
+ $D014 CALL $C3F6      ;
+ $D017 LD A,(IX+$3F)   ;
+ $D01A CP $04          ;
+ $D01C JR NZ,$D03A     ;
+*$D01E LD A,($9DF4)    ;
+ $D021 OR A            ;
+ $D022 JR Z,$D03A      ;
+ $D024 CALL $972F      ;
+ $D027 BIT 7,(IX+$41)  ;
+ $D02B CALL NZ,$CC0E   ;
+ $D02E SET 7,(IY+$37)  ;
+ $D032 LD A,$14        ;
+ $D034 CALL $93ED      ;
+ $D037 JP $98E1        ;
+*$D03A RES 7,(IY+$37)  ;
+ $D03E CALL $D044      ;
+ $D041 JP $98E1        ;
+; This entry point is used by the routines at #R$C3F6, #R$CD80 and #R$D4F9.
+*$D044 PUSH AF         ;
+ $D045 PUSH BC         ;
+ $D046 PUSH DE         ;
+ $D047 PUSH HL         ;
+ $D048 RES 7,(IY+$42)  ;
+ $D04C CALL $94A4      ;
+ $D04F SET 7,(IY+$0F)  ;
+ $D053 LD HL,$D05F     ;
+ $D056 SUB A           ;
+ $D057 CALL $C46F      ;
+ $D05A POP HL          ;
+ $D05B POP DE          ;
+ $D05C POP BC          ;
+ $D05D POP AF          ;
+ $D05E RET             ;
+; This entry point is used by the routines at #R$C3F6 and #R$CD80.
+*$D05F EXX             ;
+ $D060 CALL $C3A5      ;
+ $D063 EXX             ;
+ $D064 CALL $D085      ;
+ $D067 SET 7,(IY+$1B)  ;
+ $D06B LD HL,$D0AF     ;
+ $D06E CALL $778B      ;
+ $D071 SUB A           ;
+ $D072 EX AF,AF'       ;
+ $D073 LD HL,$D13A     ;
+ $D076 CALL $78EA      ;
+ $D079 EX AF,AF'       ;
+ $D07A OR A            ;
+ $D07B RET Z           ;
+ $D07C DEC A           ;
+ $D07D CALL $860E      ;
+ $D080 LD (BC),A       ;
+ $D081 LD D,B          ;
+ $D082 JP $C883        ;
+*$D085 BIT 7,(IY+$1E)  ;
+ $D089 RET Z           ;
+ $D08A LD A,($9DDE)    ;
+ $D08D EXX             ;
+ $D08E CP E            ;
+ $D08F EXX             ;
+ $D090 RET NZ          ;
+ $D091 LD A,($9DDF)    ;
+ $D094 EXX             ;
+ $D095 CP D            ;
+ $D096 EXX             ;
+ $D097 RET NZ          ;
+ $D098 CALL $829C      ;
+ $D09B LD BC,$00B0     ;
+ $D09E LD DE,$0090     ;
+ $D0A1 LD HL,($A7B2)   ;
+ $D0A4 CALL $84A8      ;
+ $D0A7 LD HL,($A7B0)   ;
+ $D0AA CALL $9B84      ;
+ $D0AD JR $D102        ;
+ $D0AF BIT 7,(IX+$08)  ;
+ $D0B3 RET NZ          ;
+ $D0B4 BIT 7,(IX+$0E)  ;
+ $D0B8 RET Z           ;
+ $D0B9 LD A,(IX+$00)   ;
+ $D0BC EXX             ;
+ $D0BD CP E            ;
+ $D0BE EXX             ;
+ $D0BF RET NZ          ;
+ $D0C0 LD A,(IX+$01)   ;
+ $D0C3 EXX             ;
+ $D0C4 CP D            ;
+ $D0C5 EXX             ;
+ $D0C6 RET NZ          ;
+ $D0C7 LD A,(IX+$08)   ;
+ $D0CA CALL $829C      ;
+ $D0CD LD A,(IX+$08)   ;
+ $D0D0 LD HL,$C842     ;
+ $D0D3 CALL $9552      ;
+ $D0D6 LD BC,$00B0     ;
+ $D0D9 LD DE,$0090     ;
+ $D0DC CALL $84A8      ;
+ $D0DF LD A,(IX+$08)   ;
+ $D0E2 OR A            ;
+ $D0E3 LD A,(IX+$0B)   ;
+ $D0E6 LD DE,$0E17     ;
+ $D0E9 CALL NZ,$9316   ;
+ $D0EC LD A,(IX+$02)   ;
+ $D0EF PUSH AF         ;
+ $D0F0 LD (IX+$02),$04 ;
+ $D0F4 LD A,(IX+$0A)   ;
+ $D0F7 CALL $9B8D      ;
+ $D0FA CALL $D102      ;
+ $D0FD POP AF          ;
+ $D0FE LD (IX+$02),A   ;
+ $D101 RET             ;
+*$D102 LD BC,$00B0     ;
+ $D105 LD DE,$0050     ;
+ $D108 LD HL,$A4FD     ;
+ $D10B CALL $D127      ;
+ $D10E PUSH BC         ;
+ $D10F LD B,$28        ;
+*$D111 HALT            ;
+ $D112 DJNZ $D111      ;
+ $D114 POP BC          ;
+*$D115 BIT 7,(IY+$04)  ;
+ $D119 JR NZ,$D115     ;
+ $D11B CALL $829C      ;
+ $D11E SET 7,(IY+$08)  ;
+ $D122 SET 7,(IY+$4A)  ;
+ $D126 RET             ;
+; This entry point is used by the routine at #R$C3F6.
+*$D127 CALL $D12A      ;
+*$D12A LD (IY+$56),$03 ;
+ $D12E CALL $8788      ;
+ $D131 HALT            ;
+ $D132 HALT            ;
+ $D133 LD (IY+$56),$02 ;
+ $D137 JP $8788        ;
+ $D13A BIT 7,(IX+$41)  ;
+ $D13E RET Z           ;
+ $D13F LD A,(IX+$3C)   ;
+ $D142 EXX             ;
+ $D143 CP E            ;
+ $D144 EXX             ;
+ $D145 RET NZ          ;
+ $D146 LD A,(IX+$3D)   ;
+ $D149 EXX             ;
+ $D14A CP D            ;
+ $D14B EXX             ;
+ $D14C RET NZ          ;
+ $D14D LD A,($9E0A)    ;
+ $D150 EX AF,AF'       ;
+ $D151 RET             ;
+ $D152 SET 7,(IY+$06)  ;
+ $D156 BIT 7,(IY+$3A)  ;
+ $D15A JP NZ,$D1E8     ;
+ $D15D LD A,($9E0A)    ;
+ $D160 OR A            ;
+ $D161 JP Z,$C9D9      ;
+ $D164 BIT 7,(IX+$41)  ;
+ $D168 RET Z           ;
+ $D169 CALL $D044      ;
+ $D16C CALL $C388      ;
+ $D16F LD B,$04        ;
+*$D171 PUSH DE         ;
+ $D172 LD A,B          ;
+ $D173 CALL $C326      ;
+ $D176 CALL $9B9E      ;
+ $D179 JR NC,$D17D     ;
+ $D17B SET 7,(HL)      ;
+*$D17D POP DE          ;
+ $D17E DJNZ $D171      ;
+ $D180 LD HL,$C0FB     ;
+ $D183 CALL $C0A1      ;
+ $D186 CALL $94A4      ;
+ $D189 BIT 7,(IY+$3D)  ;
+ $D18D JP Z,$98F0      ;
+
+; datos o codigo no cubierto
+b$D190 DEFB $CD,$99,$D1,$CD,$A4,$94,$C3,$E1
+ $D198 DEFB $98,$FD,$CB,$08,$FE,$CD,$A4,$94
+ $D1A0 DEFB $21,$28,$C2,$CD,$8B,$77,$21,$F4
+ $D1A8 DEFB $C2,$CD,$BD,$78,$FD,$CB,$3E,$7E
+ $D1B0 DEFB $28,$1C,$21,$4A,$C1,$CD,$A1,$C0
+ $D1B8 DEFB $21,$B7,$94,$CD,$BD,$78,$21,$9A
+ $D1C0 DEFB $C2,$CD,$8B,$77,$CD,$A4,$94,$FD
+ $D1C8 DEFB $36,$50,$0F,$C3,$F0,$98,$21,$4A
+ $D1D0 DEFB $C1,$CD,$A1,$C0,$21,$88,$C1,$CD
+ $D1D8 DEFB $A1,$C0,$FD,$CB,$2D,$FE,$FD,$36
+ $D1E0 DEFB $50,$0F,$CD,$85,$D2,$C3,$6E,$94
+*$D1E8 DEFB $CD,$13,$79,$B7,$C8,$3A,$E0,$9D
+ $D1F0 DEFB $FE,$06,$CA,$90,$CC,$3E,$0C,$CD
+ $D1F8 DEFB $ED,$93,$21,$08,$D2,$3E,$06,$CD
+ $D200 DEFB $6F,$C4,$CD,$A4,$94,$C3,$02,$98
+ $D208 DEFB $CD,$A4,$94,$CD,$A5,$C3,$CD,$9E
+ $D210 DEFB $9B,$CB,$FE,$CD,$80,$D1,$C3,$44
+ $D218 DEFB $D0,$D5,$1E,$15,$CD,$E9,$89,$D1
+ $D220 DEFB $CD,$9E,$9B,$3A,$F4,$9D,$F6,$80
+ $D228 DEFB $77,$06,$08,$D5,$78,$CD,$26,$C3
+ $D230 DEFB $CD,$9E,$9B,$30,$0B,$CD,$71,$C3
+ $D238 DEFB $38,$06,$3A,$F5,$9D,$F6,$80,$77
+ $D240 DEFB $D1,$10,$E8,$C9,$D5,$1E,$06,$CD
+ $D248 DEFB $E9,$89,$D1,$EB,$59,$50,$7D,$93
+ $D250 DEFB $28,$03,$9F,$87,$3C,$4F,$7C,$92
+ $D258 DEFB $28,$03,$9F,$87,$3C,$47,$7B,$81
+ $D260 DEFB $5F,$7A,$80,$57,$CD,$9E,$9B,$D0
+ $D268 DEFB $CD,$71,$C3,$D8,$3A,$F4,$9D,$F6
+ $D270 DEFB $80,$77,$18,$EA,$D5,$1E,$07,$CD
+ $D278 DEFB $E9,$89,$D1,$CD,$9E,$9B,$3A,$F4
+ $D280 DEFB $9D,$F6,$80,$77,$C9,$CD,$BE,$D2
+ $D288 DEFB $FD,$CB,$54,$7E,$C8,$CD,$EC,$98
+ $D290 DEFB $FD,$CB,$34,$BE,$CD,$D4,$95,$21
+ $D298 DEFB $F4,$C2,$CD,$BD,$78,$21,$28,$C2
+ $D2A0 DEFB $CD,$8B,$77,$11,$DA,$C5,$CD,$97
+ $D2A8 DEFB $C1,$CD,$A4,$94,$CD,$88,$C3,$ED
+ $D2B0 DEFB $5B,$DE,$9D,$CD,$20,$D2,$FD,$CB
+ $D2B8 DEFB $2D,$BE,$FD,$36,$50,$0A,$FD,$CB
+ $D2C0 DEFB $10,$FE,$21,$35,$9E,$11,$36,$9E
+ $D2C8 DEFB $01,$09,$00,$36,$00,$ED,$B0,$FD
+ $D2D0 DEFB $36,$40,$00,$21,$70,$D3,$CD,$BD
+ $D2D8 DEFB $78,$FD,$CB,$1B,$FE,$21,$2C,$D4
+ $D2E0 DEFB $CD,$8B,$77,$ED,$5B,$DE,$9D,$CD
+ $D2E8 DEFB $9E,$9B,$FD,$CB,$1E,$7E,$28,$05
+ $D2F0 DEFB $CB,$7E,$C4,$32,$D3,$11,$D4,$C5
+ $D2F8 DEFB $CD,$97,$C1,$FD,$CB,$42,$BE,$FD
+ $D300 DEFB $CB,$54,$BE,$21,$BC,$D3,$CD,$BD
+ $D308 DEFB $78,$21,$77,$D4,$CD,$8B,$77,$FD
+ $D310 DEFB $CB,$10,$BE,$FD,$CB,$08,$FE,$CD
+ $D318 DEFB $C3,$82,$DD,$7E,$00,$B7,$C8,$DD
+ $D320 DEFB $CB,$41,$7E,$C0,$FD,$CB,$4A,$FE
+ $D328 DEFB $21,$FF,$FF,$22,$43,$9E,$97,$C3
+ $D330 DEFB $CD,$C3,$7E,$E6,$7F,$21,$7A,$A7
+ $D338 DEFB $BE,$C8,$D8,$3A,$F4,$9D,$96,$32
+ $D340 DEFB $F4,$9D,$FD,$CB,$1E,$BE,$2A,$DE
+ $D348 DEFB $9D,$22,$CC,$9D,$CD,$F0,$98,$ED
+ $D350 DEFB $5B,$DE,$9D,$CD,$9E,$9B,$FD,$36
+ $D358 DEFB $50,$09,$11,$6D,$D3,$CD,$EA,$D4
+ $D360 DEFB $3A,$7B,$A7,$32,$3C,$9E,$2A,$A8
+ $D368 DEFB $A7,$7D,$B4,$C8,$E9,$27,$00,$FF
+ $D370 DEFB $DD,$CB,$0C,$7E,$C8,$DD,$CB,$41
+ $D378 DEFB $7E,$C8,$FD,$CB,$4A,$FE,$CD,$9B
+ $D380 DEFB $9B,$97,$FD,$CB,$2D,$7E,$20,$03
+ $D388 DEFB $DD,$7E,$40,$4E,$CB,$79,$C8,$CB
+ $D390 DEFB $B9,$91,$F0,$DD,$86,$42,$FE,$01
+ $D398 DEFB $F2,$AB,$D3,$ED,$44,$32,$F4,$9D
+ $D3A0 DEFB $DD,$36,$42,$00,$DD,$CB,$43,$FE
+ $D3A8 DEFB $C3,$F6,$C3,$DD,$77,$42,$D5,$1E
+ $D3B0 DEFB $10,$CD,$E9,$89,$D1,$97,$32,$F4
+ $D3B8 DEFB $9D,$C3,$F6,$C3,$DD,$CB,$0C,$7E
+ $D3C0 DEFB $C8,$DD,$CB,$43,$7E,$C8,$2A,$CC
+ $D3C8 DEFB $9D,$E5,$CD,$88,$C3,$ED,$53,$CC
+ $D3D0 DEFB $9D,$CD,$F0,$98,$CD,$06,$C3,$CD
+ $D3D8 DEFB $F4,$C2,$3A,$7D,$A7,$21,$3E,$9E
+ $D3E0 DEFB $86,$77,$DD,$CB,$41,$BE,$DD,$CB
+ $D3E8 DEFB $43,$BE,$DD,$CB,$4C,$7E,$CD,$F6
+ $D3F0 DEFB $C3,$C4,$1A,$D4,$D5,$1E,$10,$CD
+ $D3F8 DEFB $E9,$89,$D1,$FD,$36,$50,$09,$CD
+ $D400 DEFB $9B,$9B,$11,$15,$D4,$CD,$EA,$D4
+ $D408 DEFB $E1,$22,$CC,$9D,$FD,$CB,$08,$FE
+ $D410 DEFB $FD,$CB,$06,$FE,$C9,$28,$29,$27
+ $D418 DEFB $00,$FF,$CD,$88,$C3,$ED,$53,$DE
+ $D420 DEFB $9D,$FD,$CB,$1E,$FE,$2A,$A8,$A7
+ $D428 DEFB $7D,$B4,$C8,$E9,$DD,$CB,$08,$7E
+ $D430 DEFB $C0,$CD,$96,$9B,$DD,$56,$08,$1E
+ $D438 DEFB $04,$E5,$21,$FF,$E0,$CD,$94,$95
+ $D440 DEFB $97,$FD,$CB,$2D,$7E,$20,$01,$7E
+ $D448 DEFB $E1,$4E,$CB,$79,$C8,$CB,$B9,$91
+ $D450 DEFB $FD,$36,$50,$12,$F0,$FD,$36,$50
+ $D458 DEFB $08,$DD,$86,$04,$FE,$01,$F2,$6F
+ $D460 DEFB $D4,$ED,$44,$32,$F4,$9D,$DD,$36
+ $D468 DEFB $04,$00,$DD,$CB,$0C,$FE,$C9,$DD
+ $D470 DEFB $77,$04,$97,$32,$F4,$9D,$C9,$DD
+ $D478 DEFB $CB,$08,$7E,$C0,$DD,$CB,$0C,$7E
+ $D480 DEFB $C8,$DD,$CB,$0C,$BE,$DD,$7E,$09
+ $D488 DEFB $FE,$08,$28,$1B,$5F,$1D,$CB,$03
+ $D490 DEFB $CB,$03,$16,$00,$21,$4E,$A7,$19
+ $D498 DEFB $7E,$FD,$34,$40,$DD,$4E,$09,$06
+ $D4A0 DEFB $00,$21,$34,$9E,$09,$86,$77,$2A
+ $D4A8 DEFB $CC,$9D,$E5,$CD,$8F,$C3,$ED,$53
+ $D4B0 DEFB $CC,$9D,$CD,$F0,$98,$CD,$4F,$C2
+ $D4B8 DEFB $CD,$28,$C2,$DD,$36,$04,$00,$DD
+ $D4C0 DEFB $36,$08,$FF,$FD,$CB,$08,$FE,$FD
+ $D4C8 DEFB $36,$50,$09,$DD,$7E,$09,$FE,$07
+ $D4D0 DEFB $20,$04,$FD,$36,$50,$0A,$CD,$96
+ $D4D8 DEFB $9B,$11,$E4,$D4,$CD,$EA,$D4,$E1
+ $D4E0 DEFB $22,$CC,$9D,$C9,$27,$28,$29,$27
+ $D4E8 DEFB $00,$FF,$1A,$3C,$C8,$3D,$E5,$D5
+ $D4F0 DEFB $77,$CD,$14,$99,$D1,$E1,$13,$18
+ $D4F8 DEFB $F1
+
+; codigo cubierto (auto)
+c$D4F9 SET 7,(IY+$06)  ;
+ $D4FD CALL $7913      ;
+ $D500 OR A            ;
+ $D501 JP Z,$9802      ;
+ $D504 LD A,(IX+$20)   ;
+ $D507 OR (IX+$22)     ;
+ $D50A OR (IX+$2B)     ;
+ $D50D RLA             ;
+ $D50E JP NC,$9802     ;
+ $D511 CALL $829C      ;
+ $D514 SET 7,(IY+$08)  ;
+ $D518 LD HL,$DE12     ;
+ $D51B CALL $C425      ;
+ $D51E CALL $D601      ;
+ $D521 LD A,$01        ;
+ $D523 CALL $C449      ;
+ $D526 INC A           ;
+ $D527 CALL $C449      ;
+ $D52A INC A           ;
+ $D52B CALL $C449      ;
+ $D52E SUB A           ;
+ $D52F BIT 7,(IX+$20)  ;
+ $D533 CALL NZ,$D5DD   ;
+ $D536 LD A,$01        ;
+ $D538 BIT 7,(IX+$22)  ;
+ $D53C CALL NZ,$D5DD   ;
+ $D53F LD A,$02        ;
+ $D541 BIT 7,(IX+$2B)  ;
+ $D545 CALL NZ,$D5DD   ;
+ $D548 LD HL,($9E47)   ;
+ $D54B PUSH HL         ;
+ $D54C LD HL,($9E49)   ;
+ $D54F PUSH HL         ;
+ $D550 CALL $860E      ;
+ $D553 LD L,B          ;
+ $D554 CCF             ;
+ $D555 RES 7,(IY+$39)  ;
+*$D559 CALL $862D      ;
+ $D55C BIT 7,(IY+$39)  ;
+ $D560 JR Z,$D559      ;
+ $D562 CALL $8587      ;
+ $D565 CALL $829C      ;
+ $D568 CALL $9802      ;
+ $D56B LD HL,$DD43     ;
+ $D56E CALL $C425      ;
+ $D571 POP HL          ;
+ $D572 LD ($9E49),HL   ;
+ $D575 POP HL          ;
+ $D576 LD ($9E47),HL   ;
+ $D579 RET             ;
+ $D57A BIT 7,(IX+$20)  ;
+ $D57E RET Z           ;
+ $D57F SET 7,(IY+$39)  ;
+ $D583 SET 7,(IX+$2C)  ;
+ $D587 RES 7,(IX+$20)  ;
+ $D58B DEC (IX+$1D)    ;
+ $D58E SUB A           ;
+ $D58F JR $D5E2        ;
+ $D591 BIT 7,(IX+$22)  ;
+ $D595 RET Z           ;
+ $D596 SET 7,(IY+$39)  ;
+ $D59A LD A,$01        ;
+ $D59C CALL $D5E2      ;
+ $D59F LD A,($9E0A)    ;
+ $D5A2 OR A            ;
+ $D5A3 JP Z,$C9D9      ;
+ $D5A6 SET 7,(IX+$49)  ;
+ $D5AA RES 7,(IX+$22)  ;
+ $D5AE DEC (IX+$1D)    ;
+ $D5B1 JP $C3F6        ;
+ $D5B4 BIT 7,(IX+$2B)  ;
+ $D5B8 RET Z           ;
+ $D5B9 LD A,(IX+$53)   ;
+ $D5BC OR A            ;
+ $D5BD RET Z           ;
+ $D5BE SET 7,(IY+$39)  ;
+ $D5C2 LD (IX+$53),$06 ;
+ $D5C6 LD A,($9E0A)    ;
+ $D5C9 CP $01          ;
+ $D5CB CALL Z,$C3CD    ;
+ $D5CE RES 7,(IX+$2B)  ;
+ $D5D2 DEC (IX+$1D)    ;
+ $D5D5 SET 7,(IY+$4A)  ;
+ $D5D9 LD A,$02        ;
+ $D5DB JR $D5E2        ;
+*$D5DD INC A           ;
+ $D5DE CALL $C45C      ;
+ $D5E1 DEC A           ;
+*$D5E2 PUSH DE         ;
+ $D5E3 PUSH HL         ;
+ $D5E4 LD HL,$D5F8     ;
+ $D5E7 CALL $955B      ;
+ $D5EA LD D,$0B        ;
+ $D5EC LD E,(HL)       ;
+ $D5ED INC HL          ;
+ $D5EE CALL $8F34      ;
+ $D5F1 CALL $D60E      ;
+ $D5F4 POP HL          ;
+ $D5F5 POP DE          ;
+ $D5F6 RET             ;
+ $D5F7 INC BC          ;
+ $D5F8 LD D,$5B        ;
+ $D5FA JP Z,$B619      ;
+ $D5FD JP Z,$611C      ;
+ $D600 CALL Z,$87CD    ;
+ $D603 ADD A,L         ;
+ $D604 LD DE,$1016     ;
+ $D607 LD HL,$C888     ;
+ $D60A SET 7,(IY+$39)  ;
+*$D60E PUSH AF         ;
+ $D60F LD (IY+$56),$47 ;
+ $D613 HALT            ;
+ $D614 CALL $8745      ;
+ $D617 LD (IY+$56),$05 ;
+ $D61B POP AF          ;
+ $D61C HALT            ;
+ $D61D HALT            ;
+ $D61E JP $8745        ;
+; This entry point is used by the routine at #R$C3F6.
+*$D621 SET 7,(IY+$06)  ;
+ $D625 CALL $829C      ;
+ $D628 SET 7,(IY+$08)  ;
+ $D62C LD DE,$0B18     ;
+ $D62F LD HL,$C432     ;
+ $D632 CALL $8745      ;
+ $D635 LD D,$0F        ;
+ $D637 LD HL,$C264     ;
+ $D63A CALL $8745      ;
+ $D63D LD HL,($9E47)   ;
+ $D640 PUSH HL         ;
+ $D641 LD HL,($9E49)   ;
+ $D644 PUSH HL         ;
+ $D645 CALL $860E      ;
+ $D648 LD L,B          ;
+ $D649 JR C,$D66C      ;
+ $D64B DEC B           ;
+ $D64C SBC A,$CD       ;
+ $D64E DEC H           ;
+ $D64F CALL NZ,$CBFD   ;
+ $D652 ADD HL,SP       ;
+ $D653 CP (HL)         ;
+*$D654 CALL $862D      ;
+ $D657 BIT 7,(IY+$39)  ;
+ $D65B JR Z,$D654      ;
+ $D65D LD HL,$DD43     ;
+ $D660 CALL $C425      ;
+ $D663 CALL $8587      ;
+ $D666 POP HL          ;
+ $D667 LD ($9E49),HL   ;
+ $D66A POP HL          ;
+ $D66B LD ($9E47),HL   ;
+ $D66E JP $829C        ;
+ $D671 LD A,($9E49)    ;
+ $D674 SRL A           ;
+ $D676 SRL A           ;
+ $D678 SRL A           ;
+ $D67A SUB $0B         ;
+ $D67C CP $02          ;
+ $D67E JR C,$D69B      ;
+ $D680 CP $04          ;
+ $D682 RET C           ;
+ $D683 LD DE,$E0B4     ;
+ $D686 LD HL,$E0D2     ;
+ $D689 LD BC,$0006     ;
+ $D68C LDIR            ;
+ $D68E LD HL,$C264     ;
+ $D691 LD ($E179),HL   ;
+ $D694 SET 7,(IY+$39)  ;
+ $D698 JP $9250        ;
+*$D69B CALL $D6A5      ;
+ $D69E SET 7,(IY+$39)  ;
+ $D6A2 JP $9250        ;
+*$D6A5 LD DE,$E0B4     ;
+ $D6A8 LD HL,$E0F8     ;
+ $D6AB LD BC,$0006     ;
+ $D6AE LDIR            ;
+ $D6B0 LD HL,$C432     ;
+ $D6B3 LD ($E179),HL   ;
+ $D6B6 RET             ;
+ $D6B7 LD A,($9DF7)    ;
+ $D6BA OR A            ;
+ $D6BB JR Z,$D6CC      ;
+ $D6BD CALL $C3A5      ;
+ $D6C0 EXX             ;
+ $D6C1 LD HL,$D6D8     ;
+ $D6C4 CALL $778B      ;
+ $D6C7 LD A,($9DF7)    ;
+ $D6CA OR A            ;
+ $D6CB RET NZ          ;
+*$D6CC LD DE,$041A     ;
+ $D6CF LD BC,$0302     ;
+ $D6D2 CALL $8881      ;
+ $D6D5 JP $D044        ;
+ $D6D8 LD A,(IX+$08)   ;
+ $D6DB OR A            ;
+ $D6DC RET NZ          ;
+ $D6DD BIT 7,(IX+$0E)  ;
+ $D6E1 RET Z           ;
+ $D6E2 EXX             ;
+ $D6E3 LD A,E          ;
+ $D6E4 EXX             ;
+ $D6E5 CP (IX+$00)     ;
+ $D6E8 RET NZ          ;
+ $D6E9 EXX             ;
+ $D6EA LD A,D          ;
+ $D6EB EXX             ;
+ $D6EC CP (IX+$01)     ;
+ $D6EF RET NZ          ;
+ $D6F0 LD A,(IX+$09)   ;
+ $D6F3 CP $08          ;
+ $D6F5 JR Z,$D703      ;
+ $D6F7 CALL $C2C1      ;
+*$D6FA DEC (IY+$38)    ;
+ $D6FD CALL $98F0      ;
+ $D700 JP $9802        ;
+*$D703 CALL $C2B8      ;
+ $D706 JR $D6FA        ;
+ $D708 SET 7,(IY+$06)  ;
+ $D70C BIT 7,(IY+$4D)  ;
+ $D710 JP NZ,$9802     ;
+ $D713 LD A,(IX+$16)   ;
+ $D716 OR A            ;
+ $D717 JP Z,$9802      ;
+ $D71A CALL $7913      ;
+ $D71D OR A            ;
+ $D71E JP Z,$9802      ;
+ $D721 BIT 7,(IX+$2E)  ;
+ $D725 JP NZ,$D782     ;
+ $D728 CALL $829C      ;
+ $D72B SET 7,(IY+$08)  ;
+ $D72F LD B,(IX+$16)   ;
+ $D732 LD DE,$0B16     ;
+ $D735 LD A,$FF        ;
+*$D737 CALL $D78E      ;
+ $D73A CALL $D7E8      ;
+ $D73D INC E           ;
+ $D73E INC E           ;
+ $D73F DJNZ $D737      ;
+ $D741 LD HL,($9E47)   ;
+ $D744 PUSH HL         ;
+ $D745 LD HL,($9E49)   ;
+ $D748 PUSH HL         ;
+ $D749 CALL $860E      ;
+ $D74C LD L,B          ;
+ $D74D CCF             ;
+ $D74E LD HL,$DE3D     ;
+ $D751 CALL $C425      ;
+ $D754 CALL $D601      ;
+ $D757 RES 7,(IY+$39)  ;
+*$D75B CALL $862D      ;
+ $D75E BIT 7,(IY+$39)  ;
+ $D762 JR NZ,$D76A     ;
+ $D764 BIT 7,(IY+$4D)  ;
+ $D768 JR Z,$D75B      ;
+*$D76A CALL $8587      ;
+ $D76D LD HL,$DD43     ;
+ $D770 CALL $C425      ;
+ $D773 CALL $829C      ;
+ $D776 CALL $9802      ;
+ $D779 POP HL          ;
+ $D77A LD ($9E49),HL   ;
+ $D77D POP HL          ;
+ $D77E LD ($9E47),HL   ;
+ $D781 RET             ;
+*$D782 PUSH DE         ;
+ $D783 LD E,$01        ;
+ $D785 CALL $89E9      ;
+ $D788 POP DE          ;
+ $D789 LD A,$04        ;
+ $D78B JP $93ED        ;
+*$D78E PUSH DE         ;
+ $D78F PUSH IX         ;
+ $D791 POP HL          ;
+ $D792 LD DE,$0017     ;
+ $D795 ADD HL,DE       ;
+*$D796 PUSH HL         ;
+ $D797 INC A           ;
+ $D798 LD E,A          ;
+ $D799 LD D,$00        ;
+ $D79B ADD HL,DE       ;
+ $D79C BIT 7,(HL)      ;
+ $D79E POP HL          ;
+ $D79F JR Z,$D796      ;
+ $D7A1 POP DE          ;
+ $D7A2 RET             ;
+ $D7A3 LD HL,($9E47)   ;
+ $D7A6 LD DE,$00B0     ;
+ $D7A9 OR A            ;
+ $D7AA SBC HL,DE       ;
+ $D7AC LD A,L          ;
+ $D7AD SRL A           ;
+ $D7AF SRL A           ;
+ $D7B1 SRL A           ;
+ $D7B3 SRL A           ;
+ $D7B5 CP (IX+$16)     ;
+ $D7B8 RET NC          ;
+ $D7B9 INC A           ;
+ $D7BA LD B,A          ;
+ $D7BB LD DE,$0B14     ;
+ $D7BE LD A,$FF        ;
+*$D7C0 INC E           ;
+ $D7C1 INC E           ;
+ $D7C2 CALL $D78E      ;
+ $D7C5 DJNZ $D7C0      ;
+ $D7C7 CALL $D7E8      ;
+ $D7CA DEC (IX+$16)    ;
+ $D7CD SET 7,(IY+$4D)  ;
+ $D7D1 LD HL,$D7DC     ;
+ $D7D4 RLCA            ;
+ $D7D5 CALL $9548      ;
+ $D7D8 CALL $8F34      ;
+ $D7DB JP (HL)         ;
+ $D7DC INC BC          ;
+ $D7DD RET C           ;
+ $D7DE ADD HL,DE       ;
+ $D7DF RET C           ;
+ $D7E0 CPL             ;
+ $D7E1 RET C           ;
+ $D7E2 DEC A           ;
+ $D7E3 RET C           ;
+ $D7E4 LD E,C          ;
+ $D7E5 RET C           ;
+ $D7E6 ADC A,L         ;
+ $D7E7 RET C           ;
+*$D7E8 LD HL,$D7F7     ;
+ $D7EB PUSH AF         ;
+ $D7EC RLCA            ;
+ $D7ED CALL $9548      ;
+ $D7F0 CALL $8F34      ;
+ $D7F3 POP AF          ;
+ $D7F4 JP $D60E        ;
+ $D7F7 DEFB $FD        ;
+ $D7F8 RET Z           ;
+ $D7F9 CPL             ;
+ $D7FA RET             ;
+ $D7FB LD H,C          ;
+ $D7FC RET             ;
+ $D7FD SUB E           ;
+ $D7FE RET             ;
+ $D7FF PUSH BC         ;
+ $D800 RET             ;
+ $D801 RST $30         ;
+ $D802 RET             ;
+ $D803 BIT 7,(IX+$17)  ;
+ $D807 RET Z           ;
+ $D808 RES 7,(IX+$17)  ;
+ $D80C LD HL,$D812     ;
+ $D80F JP $78EA        ;
+ $D812 LD (IX+$46),$02 ;
+ $D816 JP $C3F6        ;
+
+; datos o codigo no cubierto
+b$D819 DEFB $DD,$CB,$18,$7E,$C8,$DD,$CB,$18
+ $D821 DEFB $BE,$21,$28,$D8,$C3,$EA,$78,$DD
+ $D829 DEFB $36,$47,$02,$C3,$F6,$C3,$DD,$CB
+ $D831 DEFB $19,$7E,$C8,$FD,$CB,$4F,$FE,$DD
+ $D839 DEFB $CB,$19,$BE,$C9,$DD,$CB,$1A,$7E
+ $D841 DEFB $C8,$DD,$CB,$1A,$BE,$21,$4C,$D8
+ $D849 DEFB $C3,$BD,$78,$DD,$7E,$3F,$FE,$07
+ $D851 DEFB $D8,$DD,$CB,$45,$FE,$C3,$F6,$C3
+ $D859 DEFB $DD,$CB,$1B,$7E,$C8,$DD,$CB,$1B
+ $D861 DEFB $BE,$21,$68,$D8,$C3,$EA,$78,$DD
+ $D869 DEFB $CB,$44,$FE,$C3,$F6,$C3,$DD,$CB
+ $D871 DEFB $44,$BE,$DD,$36,$47,$02,$DD,$36
+ $D879 DEFB $46,$00,$C3,$F6,$C3,$DD,$CB,$44
+ $D881 DEFB $BE,$DD,$36,$47,$00,$DD,$36,$46
+ $D889 DEFB $02,$C3,$F6,$C3,$3A,$0A,$9E,$B7
+ $D891 DEFB $CA,$B7,$D8,$DD,$56,$3F,$1E,$09
+ $D899 DEFB $21,$94,$E0,$CD,$94,$95,$CB,$7E
+ $D8A1 DEFB $CA,$BA,$D8,$DD,$CB,$1C,$BE,$FD
+ $D8A9 DEFB $CB,$4D,$FE,$DD,$36,$46,$02,$DD
+ $D8B1 DEFB $36,$47,$02,$C3,$F6,$C3,$97,$18
+ $D8B9 DEFB $02,$3E,$02,$CD,$ED,$93,$FD,$CB
+ $D8C1 DEFB $4D,$BE,$FD,$CB,$39,$FE,$DD,$34
+ $D8C9 DEFB $16,$C9,$CD,$57,$88,$11,$00,$00
+ $D8D1 DEFB $21,$D6,$C0,$CD,$BC,$84,$CD,$F0
+ $D8D9 DEFB $97,$C5,$D5,$E5,$DD,$E5,$FD,$E5
+ $D8E1 DEFB $F3,$3E,$00,$16,$02,$DD,$21,$00
+ $D8E9 DEFB $AE,$DD,$36,$00,$01,$CD,$20,$D9
+ $D8F1 DEFB $CD,$32,$D9,$21,$00,$AE,$7E,$FE
+ $D8F9 DEFB $70,$20,$0C,$23,$7E,$FE,$48,$F5
+ $D901 DEFB $3A,$E3,$9D,$CC,$02,$AE,$F1,$FD
+ $D909 DEFB $E1,$DD,$E1,$E1,$D1,$C1,$FB,$C8
+ $D911 DEFB $CD,$6F,$88,$11,$00,$00,$21,$FE
+ $D919 DEFB $C0,$CD,$BC,$84,$C3,$F0,$97,$11
+ $D921 DEFB $03,$00,$AF,$37,$DD,$E5,$CD,$4B
+ $D929 DEFB $D9,$DD,$E1,$30,$F2,$DD,$7E,$02
+ $D931 DEFB $C9,$DD,$56,$00,$DD,$5E,$01,$7A
+ $D939 DEFB $2F,$57,$7B,$2F,$5F,$DD,$E5,$D5
+ $D941 DEFB $AF,$2F,$37,$CD,$4B,$D9,$D1,$DD
+ $D949 DEFB $E1,$C9,$F3,$14,$08,$15,$DB,$FE
+ $D951 DEFB $E6,$40,$F6,$00,$4F,$BF,$CD,$D1
+ $D959 DEFB $D9,$30,$FB,$21,$15,$04,$10,$FE
+ $D961 DEFB $2B,$7C,$B5,$20,$F9,$CD,$CD,$D9
+ $D969 DEFB $30,$EC,$06,$9C,$CD,$CD,$D9,$30
+ $D971 DEFB $E5,$3E,$C6,$B8,$30,$E0,$24,$20
+ $D979 DEFB $F1,$06,$C9,$CD,$D1,$D9,$30,$D6
+ $D981 DEFB $78,$FE,$D4,$30,$F4,$CD,$D1,$D9
+ $D989 DEFB $D0,$79,$EE,$07,$4F,$26,$00,$06
+ $D991 DEFB $B0,$18,$1F,$08,$20,$07,$30,$0F
+ $D999 DEFB $DD,$75,$00,$18,$0F,$CB,$11,$AD
+ $D9A1 DEFB $C0,$79,$1F,$4F,$13,$18,$07,$DD
+ $D9A9 DEFB $7E,$00,$AD,$C0,$DD,$23,$1B,$08
+ $D9B1 DEFB $06,$B2,$2E,$01,$CD,$CD,$D9,$D0
+ $D9B9 DEFB $3E,$C4,$B8,$CB,$15,$06,$B0,$30
+ $D9C1 DEFB $F3,$7C,$AD,$67,$7A,$B3,$20,$CB
+ $D9C9 DEFB $7C,$FE,$01,$C9,$CD,$D1,$D9,$D0
+ $D9D1 DEFB $3E,$16,$3D,$20,$FD,$A7,$04,$C8
+ $D9D9 DEFB $3E,$7F,$DB,$FE,$A9,$E6,$40,$28
+ $D9E1 DEFB $F5,$79,$2F,$4F,$E6,$05,$F6,$08
+ $D9E9 DEFB $D3,$FE,$37,$C9
+
+; codigo cubierto (auto)
+c$D9ED LD HL,$AE00   ;
+
+; disolucion_pantalla
+c$D9F0 LD DE,$AE01    ;
+ $D9F3 LD BC,$11FF    ;
+ $D9F6 LD (HL),$00    ;
+ $D9F8 LDIR           ;
+ $D9FA LD HL,$4000    ;
+ $D9FD LD DE,$AF00    ;
+ $DA00 LD B,$20       ;
+*$DA02 PUSH BC        ;
+ $DA03 PUSH HL        ;
+ $DA04 LD BC,$0020    ;
+ $DA07 LDIR           ;
+ $DA09 POP HL         ;
+ $DA0A CALL $8968     ;
+ $DA0D POP BC         ;
+ $DA0E DJNZ $DA02     ;
+ $DA10 RET            ;
+*$DA11 PUSH IY        ;
+ $DA13 CALL $DA1F     ;
+ $DA16 POP IY         ;
+ $DA18 BIT 7,(IY+$04) ;
+ $DA1C JR Z,$DA11     ;
+ $DA1E RET            ;
+*$DA1F CALL $95A3     ;
+ $DA22 AND $1F        ;
+ $DA24 LD D,A         ;
+ $DA25 CALL $95A3     ;
+ $DA28 LD E,A         ;
+ $DA29 PUSH DE        ;
+ $DA2A POP IY         ;
+ $DA2C LD IX,$AE00    ;
+ $DA30 LD C,$00       ;
+ $DA32 LD HL,$4000    ;
+ $DA35 LD E,L         ;
+ $DA36 LD D,H         ;
+*$DA37 PUSH HL        ;
+ $DA38 LD B,$20       ;
+*$DA3A XOR (IY+$00)   ;
+ $DA3D OR (IY+$01)    ;
+ $DA40 AND (HL)       ;
+ $DA41 OR (IX+$00)    ;
+ $DA44 LD (DE),A      ;
+ $DA45 INC L          ;
+ $DA46 INC E          ;
+ $DA47 INC IY         ;
+ $DA49 INC IX         ;
+ $DA4B DJNZ $DA3A     ;
+ $DA4D POP HL         ;
+ $DA4E LD E,L         ;
+ $DA4F LD D,H         ;
+ $DA50 CALL $8968     ;
+ $DA53 INC C          ;
+ $DA54 LD A,C         ;
+ $DA55 CP $30         ;
+ $DA57 JR NZ,$DA37    ;
+ $DA59 RET            ;
+
+; datos o codigo no cubierto
+b$DA5A DEFB $DD,$6E,$36,$26,$00,$C9,$DD,$6E
+ $DA62 DEFB $35,$26,$00,$C9,$DD,$6E,$39,$11
+ $DA6A DEFB $00,$00,$63,$DD,$5E,$33,$19,$DD
+ $DA72 DEFB $5E,$34,$19,$C9,$DD,$6E,$38,$26
+ $DA7A DEFB $00,$C9,$21,$00,$00,$D9,$21,$88
+ $DA82 DEFB $DA,$CD,$EA,$78,$D9,$C9,$DD,$CB
+ $DA8A DEFB $4C,$7E,$C8,$D9,$21,$14,$00,$D9
+ $DA92 DEFB $C9,$DD,$6E,$37,$26,$00,$C9,$DD
+ $DA9A DEFB $7E,$0E,$E6,$80,$6F,$26,$00,$C9
+ $DAA2 DEFB $DD,$6E,$32,$26,$00,$C9,$21,$00
+ $DAAA DEFB $00,$DD,$7E,$33,$DD,$86,$34,$FE
+ $DAB2 DEFB $0A,$C0,$21,$14,$00,$C9,$26,$00
+ $DABA DEFB $DD,$6E,$36,$54,$DD,$5E,$35,$19
+ $DAC2 DEFB $C9,$CD,$21,$94,$CD,$05,$67,$FE
+ $DACA DEFB $01,$C0,$11,$1E,$00,$B7,$ED,$52
+ $DAD2 DEFB $19,$D0,$21,$00,$00,$C9,$DD,$6E
+ $DADA DEFB $38,$26,$00,$CD,$05,$67,$FE,$01
+ $DAE2 DEFB $C0,$7D,$FE,$0C,$C8,$21,$00,$00
+ $DAEA DEFB $C9,$DD,$6E,$32,$26,$00,$CD,$05
+ $DAF2 DEFB $67,$FE,$01,$C0,$7D,$FE,$1E,$D0
+ $DAFA DEFB $21,$00,$00,$C9,$21,$00,$00,$DD
+ $DB02 DEFB $7E,$35,$FE,$06,$C0,$21,$14,$00
+ $DB0A DEFB $C9,$DD,$CB,$0E,$7E,$C8,$CD,$08
+ $DB12 DEFB $79,$C8,$DD,$7E,$08,$B7,$C8,$F8
+ $DB1A DEFB $FE,$08,$D0,$DD,$7E,$07,$B7,$C8
+ $DB22 DEFB $1E,$02,$DD,$56,$08,$21,$FF,$E0
+ $DB2A DEFB $CD,$94,$95,$5E,$23,$56,$23,$ED
+ $DB32 DEFB $53,$F1,$9D,$DD,$7E,$0B,$B7,$C4
+ $DB3A DEFB $1E,$DC,$7B,$82,$C8,$CD,$A4,$94
+ $DB42 DEFB $21,$4A,$C1,$CD,$A1,$C0,$21,$D6
+ $DB4A DEFB $C2,$CD,$BD,$78,$21,$B8,$C1,$CD
+ $DB52 DEFB $8B,$77,$CD,$28,$C2,$21,$C4,$94
+ $DB5A DEFB $DD,$7E,$0B,$B7,$28,$1A,$57,$1E
+ $DB62 DEFB $02,$21,$94,$E0,$CD,$94,$95,$CD
+ $DB6A DEFB $34,$8F,$22,$F1,$9D,$1E,$04,$21
+ $DB72 DEFB $94,$E0,$CD,$94,$95,$CD,$34,$8F
+ $DB7A DEFB $CD,$96,$C3,$CD,$4F,$95,$21,$B0
+ $DB82 DEFB $C1,$CD,$00,$C0,$DD,$E5,$CD,$2C
+ $DB8A DEFB $DC,$DD,$E1,$FD,$CB,$39,$7E,$C0
+ $DB92 DEFB $DD,$35,$07,$D5,$D5,$D5,$DD,$7E
+ $DB9A DEFB $0B,$11,$15,$04,$CD,$16,$93,$CD
+ $DBA2 DEFB $96,$C3,$ED,$53,$CC,$9D,$ED,$53
+ $DBAA DEFB $43,$9E,$CD,$DE,$99,$CD,$A4,$94
+ $DBB2 DEFB $CD,$F0,$98,$D1,$ED,$53,$43,$9E
+ $DBBA DEFB $CD,$F6,$77,$CD,$F0,$98,$D1,$EB
+ $DBC2 DEFB $CD,$29,$C9,$FD,$CB,$34,$BE,$CD
+ $DBCA DEFB $D4,$95,$21,$F4,$C2,$CD,$BD,$78
+ $DBD2 DEFB $21,$28,$C2,$CD,$8B,$77,$11,$DA
+ $DBDA DEFB $C5,$CD,$97,$C1,$CD,$A4,$94,$1E
+ $DBE2 DEFB $06,$DD,$7E,$0B,$16,$07,$B7,$28
+ $DBEA DEFB $01,$57,$21,$94,$E0,$CD,$94,$95
+ $DBF2 DEFB $CD,$34,$8F,$CD,$96,$C3,$4B,$42
+ $DBFA DEFB $D1,$CD,$4F,$95,$FD,$CB,$2D,$BE
+ $DC02 DEFB $CD,$85,$D2,$CD,$0E,$78,$11,$15
+ $DC0A DEFB $04,$01,$07,$03,$CD,$81,$88,$21
+ $DC12 DEFB $A7,$C6,$11,$1C,$01,$FD,$36,$56
+ $DC1A DEFB $04,$C3,$45,$87,$1E,$02,$57,$21
+ $DC22 DEFB $94,$E0,$CD,$94,$95,$5E,$23,$56
+ $DC2A DEFB $23,$C9,$FD,$CB,$39,$BE,$06,$0A
+ $DC32 DEFB $C5,$CD,$F5,$8E,$C1,$28,$07,$CD
+ $DC3A DEFB $9B,$9B,$CB,$7E,$20,$07,$10,$F0
+ $DC42 DEFB $FD,$CB,$39,$FE,$C9,$C3,$88,$C3
+ $DC4A DEFB $DD,$CB,$0E,$7E,$C8,$CD,$08,$79
+ $DC52 DEFB $C8,$DD,$7E,$08,$B7,$C8,$F8,$DD
+ $DC5A DEFB $7E,$07,$B7,$C8,$DD,$7E,$08,$21
+ $DC62 DEFB $FF,$E0,$CD,$5B,$95,$5E,$23,$56
+ $DC6A DEFB $23,$ED,$53,$F1,$9D,$7B,$82,$C8
+ $DC72 DEFB $CD,$A4,$94,$21,$4A,$C1,$CD,$A1
+ $DC7A DEFB $C0,$21,$D6,$C2,$CD,$BD,$78,$21
+ $DC82 DEFB $B3,$C1,$CD,$8B,$77,$CD,$28,$C2
+ $DC8A DEFB $CD,$96,$C3,$06,$04,$D5,$78,$CD
+ $DC92 DEFB $26,$C3,$CD,$9E,$9B,$CB,$FE,$D1
+ $DC9A DEFB $10,$F3,$DD,$E5,$21,$B0,$C1,$CD
+ $DCA2 DEFB $00,$C0,$CD,$2C,$DC,$DD,$22,$40
+ $DCAA DEFB $DD,$DD,$E1,$FD,$CB,$39,$7E,$C0
+ $DCB2 DEFB $DD,$35,$07,$D5,$D5,$CD,$A4,$94
+ $DCBA DEFB $21,$28,$C2,$CD,$8B,$77,$21,$F4
+ $DCC2 DEFB $C2,$CD,$BD,$78,$CD,$96,$C3,$ED
+ $DCCA DEFB $53,$CC,$9D,$ED,$53,$43,$9E,$D1
+ $DCD2 DEFB $CD,$9E,$9B,$CB,$FE,$CD,$FA,$77
+ $DCDA DEFB $FD,$CB,$42,$FE,$CD,$F0,$98,$FD
+ $DCE2 DEFB $CB,$34,$BE,$CD,$D4,$95,$D9,$D1
+ $DCEA DEFB $DD,$6E,$00,$DD,$66,$01,$D9,$FD
+ $DCF2 DEFB $CB,$30,$BE,$FD,$CB,$31,$BE,$21
+ $DCFA DEFB $F4,$C2,$CD,$BD,$78,$21,$28,$C2
+ $DD02 DEFB $CD,$8B,$77,$21,$4A,$C1,$CD,$A1
+ $DD0A DEFB $C0,$11,$DA,$C5,$CD,$97,$C1,$CD
+ $DD12 DEFB $C3,$82,$21,$AE,$CE,$CD,$BD,$78
+ $DD1A DEFB $CD,$90,$82,$CD,$11,$DC,$FD,$CB
+ $DD22 DEFB $2D,$FE,$CD,$85,$D2,$CD,$0E,$78
+ $DD2A DEFB $DD,$E5,$DD,$2A,$40,$DD,$DD,$7E
+ $DD32 DEFB $00,$32,$0B,$9E,$CD,$6E,$94,$FD
+ $DD3A DEFB $36,$4C,$00,$DD,$E1,$C9,$00,$00
+ $DD42 DEFB $0A,$8B,$C7,$00,$00,$00,$00,$01
+ $DD4A DEFB $00,$12,$01,$90,$C7,$00,$00,$00
+ $DD52 DEFB $00,$01,$13,$12,$01,$95,$C7,$00
+ $DD5A DEFB $00,$00,$00,$00,$01,$01,$12,$9A
+ $DD62 DEFB $C7,$00,$00,$00,$00,$13,$01,$01
+ $DD6A DEFB $12,$44,$D0,$00,$00,$00,$00,$01
+ $DD72 DEFB $01,$12,$12,$42,$C7,$4F,$00,$85
+ $DD7A DEFB $C6,$1C,$16,$02,$02,$71,$C8,$00
+ $DD82 DEFB $00,$00,$00,$12,$14,$0A,$03,$79
+ $DD8A DEFB $CF,$00,$00,$00,$00,$15,$09,$0A
+ $DD92 DEFB $0A,$AB,$C7,$00,$00,$74,$C4,$1D
+ $DD9A DEFB $14,$02,$02,$73,$C9,$57,$00,$00
+ $DDA2 DEFB $00,$01,$14,$02,$03,$C0,$CB,$57
+ $DDAA DEFB $00,$00,$00,$03,$14,$02,$03,$B8
+ $DDB2 DEFB $CC,$57,$00,$00,$00,$05,$14,$02
+ $DDBA DEFB $03,$08,$D7,$57,$00,$00,$00,$07
+ $DDC2 DEFB $14,$02,$03,$F9,$D4,$57,$00,$00
+ $DDCA DEFB $00,$09,$14,$02,$03,$52,$D1,$57
+ $DDD2 DEFB $00,$00,$00,$0B,$14,$02,$03,$C2
+ $DDDA DEFB $C7,$57,$00,$00,$00,$0D,$14,$02
+ $DDE2 DEFB $03,$64,$CF,$57,$00,$00,$00,$0F
+ $DDEA DEFB $14,$02,$03,$AF,$6D,$00,$00,$00
+ $DDF2 DEFB $00,$1E,$00,$01,$01,$FF,$FF,$43
+ $DDFA DEFB $97,$00,$00,$00,$00,$16,$0A,$08
+ $DE02 DEFB $08,$FF,$FF,$71,$D6,$00,$00,$00
+ $DE0A DEFB $00,$15,$0B,$0A,$07,$FF,$FF,$0A
+ $DE12 DEFB $7A,$D5,$00,$00,$00,$00,$16,$0B
+ $DE1A DEFB $02,$03,$91,$D5,$00,$00,$00,$00
+ $DE22 DEFB $19,$0B,$02,$03,$B4,$D5,$00,$00
+ $DE2A DEFB $00,$00,$1C,$0B,$02,$03,$01,$D6
+ $DE32 DEFB $00,$00,$00,$00,$16,$10,$08,$02
+ $DE3A DEFB $FF,$FF,$0A,$A3,$D7,$00,$00,$00
+ $DE42 DEFB $00,$16,$0B,$08,$03,$01,$D6,$00
+ $DE4A DEFB $00,$00,$00,$16,$10,$08,$02,$FF
+ $DE52 DEFB $FF,$0A,$7E,$79,$00,$00,$00,$00
+ $DE5A DEFB $06,$00,$14,$05,$1C,$67,$00,$00
+ $DE62 DEFB $00,$00,$06,$05,$14,$05,$4F,$68
+ $DE6A DEFB $00,$00,$00,$00,$06,$0A,$14,$05
+ $DE72 DEFB $EB,$66,$00,$00,$00,$00,$0E,$11
+ $DE7A DEFB $05,$02,$FF,$FF,$0A,$72,$67,$00
+ $DE82 DEFB $00,$00,$00,$03,$05,$22,$0C,$64
+ $DE8A DEFB $CF,$17,$00,$FF,$C6,$1D,$14,$02
+ $DE92 DEFB $03,$FF,$FF,$0A,$39,$7F,$00,$00
+ $DE9A DEFB $00,$00,$02,$07,$07,$03,$39,$7F
+ $DEA2 DEFB $00,$00,$00,$00,$0B,$07,$07,$03
+ $DEAA DEFB $39,$7F,$00,$00,$00,$00,$02,$0D
+ $DEB2 DEFB $07,$03,$39,$7F,$00,$00,$00,$00
+ $DEBA DEFB $0B,$0D,$07,$03,$39,$7F,$00,$00
+ $DEC2 DEFB $00,$00,$02,$13,$07,$03,$39,$7F
+ $DECA DEFB $00,$00,$00,$00,$0B,$13,$07,$03
+ $DED2 DEFB $19,$7F,$00,$00,$00,$00,$15,$04
+ $DEDA DEFB $09,$10,$64,$CF,$17,$00,$FF,$C6
+ $DEE2 DEFB $1D,$14,$02,$03,$FF,$FF,$0A,$2E
+ $DEEA DEFB $7D,$00,$00,$00,$00,$17,$0E,$02
+ $DEF2 DEFB $03,$2E,$7D,$00,$00,$00,$00,$1A
+ $DEFA DEFB $0E,$02,$03,$2E,$7D,$00,$00,$00
+ $DF02 DEFB $00,$17,$13,$02,$03,$2E,$7D,$00
+ $DF0A DEFB $00,$00,$00,$1A,$13,$02,$03,$64
+ $DF12 DEFB $7D,$00,$00,$00,$00,$09,$0E,$02
+ $DF1A DEFB $03,$64,$7D,$00,$00,$00,$00,$09
+ $DF22 DEFB $13,$02,$03,$64,$7D,$00,$00,$00
+ $DF2A DEFB $00,$0C,$0E,$02,$03,$64,$7D,$00
+ $DF32 DEFB $00,$00,$00,$0F,$0E,$02,$03,$64
+ $DF3A DEFB $7D,$00,$00,$00,$00,$12,$0E,$02
+ $DF42 DEFB $03,$64,$7D,$00,$00,$00,$00,$0C
+ $DF4A DEFB $13,$02,$03,$64,$7D,$00,$00,$00
+ $DF52 DEFB $00,$0F,$13,$02,$03,$64,$7D,$00
+ $DF5A DEFB $00,$00,$00,$12,$13,$02,$03,$0A
+ $DF62 DEFB $7D,$00,$00,$00,$00,$04,$04,$07
+ $DF6A DEFB $03,$0A,$7D,$00,$00,$00,$00,$0D
+ $DF72 DEFB $04,$07,$03,$0A,$7D,$00,$00,$00
+ $DF7A DEFB $00,$17,$04,$04,$02,$9F,$7D,$00
+ $DF82 DEFB $00,$00,$00,$02,$0E,$07,$03,$B6
+ $DF8A DEFB $7D,$00,$00,$00,$00,$02,$13,$07
+ $DF92 DEFB $03,$64,$CF,$17,$00,$FF,$C6,$1D
+ $DF9A DEFB $14,$02,$03,$FF,$FF,$0A,$B9,$79
+ $DFA2 DEFB $00,$00,$00,$00,$04,$03,$05,$04
+ $DFAA DEFB $C2,$79,$00,$00,$00,$00,$0E,$03
+ $DFB2 DEFB $05,$04,$CB,$79,$00,$00,$00,$00
+ $DFBA DEFB $18,$03,$05,$04,$64,$CF,$07,$00
+ $DFC2 DEFB $00,$00,$0C,$15,$09,$03,$FF,$FF
+ $DFCA DEFB $0A,$D8,$7A,$00,$00,$96,$C4,$04
+ $DFD2 DEFB $0C,$05,$02,$C0,$9B,$00,$00,$AF
+ $DFDA DEFB $C5,$04,$0F,$05,$02,$12,$8A,$00
+ $DFE2 DEFB $00,$E8,$C4,$04,$12,$05,$02,$FF
+ $DFEA DEFB $FF,$0A,$D8,$7A,$00,$00,$96,$C4
+ $DFF2 DEFB $0E,$0C,$05,$02,$C0,$9B,$00,$00
+ $DFFA DEFB $AF,$C5,$0E,$0F,$05,$02,$12,$8A
+ $E002 DEFB $00,$00,$E8,$C4,$0E,$12,$05,$02
+ $E00A DEFB $FF,$FF,$0A,$D8,$7A,$00,$00,$96
+ $E012 DEFB $C4,$18,$0C,$05,$02,$C0,$9B,$00
+ $E01A DEFB $00,$AF,$C5,$18,$0F,$05,$02,$12
+ $E022 DEFB $8A,$00,$00,$E8,$C4,$18,$12,$05
+ $E02A DEFB $02,$FF,$FF,$0A,$4B,$8A,$00,$00
+ $E032 DEFB $00,$00,$11,$12,$07,$03,$64,$CF
+ $E03A DEFB $17,$00,$FF,$C6,$1D,$14,$02,$03
+ $E042 DEFB $FF,$FF,$0A,$4B,$8A,$00,$00,$00
+ $E04A DEFB $00,$11,$12,$07,$03,$11,$6D,$00
+ $E052 DEFB $00,$29,$C7,$01,$14,$02,$03,$64
+ $E05A DEFB $CF,$17,$00,$FF,$C6,$1D,$14,$02
+ $E062 DEFB $03,$FF,$FF,$0A,$64,$CF,$17,$00
+ $E06A DEFB $FF,$C6,$1D,$14,$02,$03,$FF,$FF
+ $E072 DEFB $0A,$58,$9C,$00,$00,$00,$00,$07
+ $E07A DEFB $04,$10,$10,$9E,$9C,$00,$00,$33
+ $E082 DEFB $C5,$15,$16,$03,$02,$64,$CF,$17
+ $E08A DEFB $00,$FF,$C6,$1D,$14,$02,$03,$FF
+ $E092 DEFB $FF,$0A
+
+; tabla de armas (stride 10)
+b$E094 DEFB $00,$02,$00,$00,$A4,$94,$66,$95
+ $E09C DEFB $06,$00,$02,$00,$00,$02,$C4,$94
+ $E0A4 DEFB $74,$D2,$06,$00,$02,$02,$00,$00
+ $E0AC DEFB $A4,$94,$66,$95,$06,$00,$00,$02
+ $E0B4 DEFB $02,$00,$C4,$94,$74,$D2,$06,$FF
+ $E0BC DEFB $00,$02,$02,$00,$C4,$94,$74,$D2
+ $E0C4 DEFB $04,$FF,$00,$02,$02,$00,$C4,$94
+ $E0CC DEFB $19,$D2,$04,$FF,$00,$02,$02,$00
+ $E0D4 DEFB $E5,$94,$44,$D2,$04,$FF,$00,$02
+ $E0DC DEFB $00,$02,$C4,$94,$74,$D2,$06,$00
+ $E0E4 DEFB $00,$02,$00,$02,$C4,$94,$74,$D2
+ $E0EC DEFB $06,$00,$00,$02,$00,$02,$C4,$94
+ $E0F4 DEFB $74,$D2,$06,$00,$02,$00,$C4,$94
+ $E0FC DEFB $74,$D2,$06
+
+; tabla de tipos de alien (stride 6)
+b$E0FF DEFB $00,$00,$00,$00,$00,$05,$00,$01
+ $E107 DEFB $00,$02,$00,$08,$00,$02,$00,$02
+ $E10F DEFB $01,$06,$02,$00,$00,$00,$03,$08
+ $E117 DEFB $00,$02,$00,$02,$02,$06,$00,$02
+ $E11F DEFB $02,$00,$02,$06,$02,$00,$00,$03
+ $E127 DEFB $02,$04,$02,$02,$02,$00,$04,$04
+
+; (parte de la tabla de aliens / orientaciones)
+b$E12F DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $E137 DEFB $00,$00,$01,$00
+
+; codigo cubierto (auto)
+c$E13B CALL $E153    ;
+ $E13E LD A,(IX+$00) ;
+ $E141 DEC A         ;
+ $E142 LD HL,$E14D   ;
+ $E145 RLCA          ;
+ $E146 CALL $9548    ;
+ $E149 CALL $8F34    ;
+ $E14C RET           ;
+ $E14D LD D,C        ;
+ $E14E RST $00       ;
+ $E14F OR L          ;
+ $E150 RST $00       ;
+ $E151 ADD A,E       ;
+ $E152 RST $00       ;
+*$E153 PUSH AF       ;
+ $E154 PUSH HL       ;
+ $E155 LD A,(IX+$00) ;
+ $E158 DEC A         ;
+ $E159 LD HL,$E166   ;
+ $E15C CALL $9548    ;
+ $E15F LD A,(HL)     ;
+ $E160 LD ($9E15),A  ;
+ $E163 POP HL        ;
+ $E164 POP AF        ;
+ $E165 RET           ;
+
+; datos o codigo no cubierto
+b$E166 DEFB $42,$06,$05,$DD,$7E,$00,$3D,$21
+ $E16E DEFB $9B,$C7,$C3,$52,$95,$00,$00,$EC
+ $E176 DEFB $C2,$96,$C3,$32,$C4,$82,$C1,$D2
+ $E17E DEFB $C1,$64,$C2,$A2,$C2,$A2,$C2,$A2
+ $E186 DEFB $C2,$00,$00,$03,$03,$00,$00,$03
+ $E18E DEFB $03,$02,$01,$02,$01,$02,$01,$02
+ $E196 DEFB $01,$01,$02,$03,$03,$00,$00,$00
+ $E19E DEFB $00,$01,$00,$01,$00,$01,$00,$01
+ $E1A6 DEFB $00,$02
+
+; tabla de 12 punteros a registros de mision
+w$E1A8 DEFW $E98D
+ $E1AA DEFW $EA67
+ $E1AC DEFW $EB79
+ $E1AE DEFW $EC4B
+ $E1B0 DEFW $ECFA
+ $E1B2 DEFW $EDBA
+ $E1B4 DEFW $EE57
+ $E1B6 DEFW $EF14
+ $E1B8 DEFW $EFE6
+ $E1BA DEFW $F0AC
+ $E1BC DEFW $F155
+ $E1BE DEFW $F214
+
+; mapas comprimidos (flujo LZ de 4800 bytes -> 12 x 400)
+b$E1C0 DEFB $06,$00,$0A,$AA,$AA,$80,$02,$82
+ $E1C8 DEFB $06,$A0,$00,$00,$09,$55,$55,$88
+ $E1D0 DEFB $82,$01,$60,$D8,$00,$A7,$02,$6A
+ $E1D8 DEFB $A5,$88,$02,$5A,$A9,$A7,$03,$09
+ $E1E0 DEFB $65,$65,$88,$02,$59,$59,$D8,$00
+ $E1E8 DEFB $88,$02,$AA,$A9,$88,$02,$AA,$AA
+ $E1F0 DEFB $88,$04,$6A,$AA,$95,$55,$88,$02
+ $E1F8 DEFB $55,$55,$88,$02,$55,$56,$D8,$00
+ $E200 DEFB $98,$01,$A5,$97,$03,$AA,$A9,$5A
+ $E208 DEFB $82,$92,$90,$01,$56,$41,$55,$BB
+ $E210 DEFB $D0,$02,$47,$AA,$92,$01,$65,$41
+ $E218 DEFB $55,$C8,$36,$41,$55,$C8,$40,$41
+ $E220 DEFB $AA,$C8,$4A,$04,$95,$65,$59,$56
+ $E228 DEFB $D8,$00,$FC,$01,$A7,$C4,$4B,$02
+ $E230 DEFB $A5,$5A,$41,$AA,$B1,$03,$56,$55
+ $E238 DEFB $55,$84,$01,$95,$BB,$D8,$00,$FC
+ $E240 DEFB $01,$FC,$15,$D8,$32,$47,$AA,$C0
+ $E248 DEFB $BA,$42,$55,$C4,$B9,$42,$55,$BB
+ $E250 DEFB $01,$A5,$81,$02,$A9,$6A,$40,$AA
+ $E258 DEFB $C0,$9C,$03,$55,$59,$65,$C8,$68
+ $E260 DEFB $D8,$00,$FC,$01,$FC,$15,$D4,$33
+ $E268 DEFB $4F,$AA,$02,$A0,$00,$D0,$70,$01
+ $E270 DEFB $60,$D8,$00,$02,$00,$96,$43,$AA
+ $E278 DEFB $04,$A9,$6A,$AA,$96,$8D,$01,$95
+ $E280 DEFB $B5,$03,$59,$65,$56,$D8,$00,$A7
+ $E288 DEFB $01,$95,$BF,$D0,$02,$02,$55,$56
+ $E290 DEFB $D8,$00,$A7,$B7,$C4,$0F,$C4,$37
+ $E298 DEFB $A1,$88,$02,$55,$96,$A7,$02,$95
+ $E2A0 DEFB $56,$D8,$00,$C1,$B1,$A7,$8C,$01
+ $E2A8 DEFB $AA,$40,$55,$01,$65,$88,$AB,$41
+ $E2B0 DEFB $55,$88,$01,$95,$B1,$41,$55,$D8
+ $E2B8 DEFB $00,$88,$9B,$01,$A5,$A7,$02,$55
+ $E2C0 DEFB $6A,$84,$01,$02,$AB,$40,$55,$01
+ $E2C8 DEFB $65,$98,$D8,$00,$D0,$0C,$01,$AA
+ $E2D0 DEFB $D4,$15,$C0,$97,$C4,$2D,$A7,$C0
+ $E2D8 DEFB $4C,$02,$AA,$A9,$CC,$03,$81,$01
+ $E2E0 DEFB $5A,$97,$88,$BC,$C5,$66,$A7,$83
+ $E2E8 DEFB $8A,$40,$55,$C4,$05,$C5,$86,$C8
+ $E2F0 DEFB $04,$C2,$25,$D8,$00,$D0,$0C,$CC
+ $E2F8 DEFB $35,$80,$86,$01,$65,$A7,$C0,$CD
+ $E300 DEFB $86,$D8,$00,$FC,$01,$C4,$23,$41
+ $E308 DEFB $AA,$01,$A5,$80,$01,$AA,$C0,$D8
+ $E310 DEFB $40,$55,$02,$80,$25,$D1,$D8,$A7
+ $E318 DEFB $CE,$97,$02,$80,$2A,$82,$41,$00
+ $E320 DEFB $01,$0A,$42,$AA,$41,$00,$01,$09
+ $E328 DEFB $41,$55,$01,$56,$41,$00,$C8,$04
+ $E330 DEFB $01,$02,$40,$AA,$C6,$02,$02,$96
+ $E338 DEFB $02,$40,$55,$04,$59,$65,$59,$56
+ $E340 DEFB $C1,$00,$D4,$01,$01,$5A,$BB,$C8
+ $E348 DEFB $0E,$01,$59,$D4,$15,$A7,$03,$59
+ $E350 DEFB $6A,$A9,$D4,$0B,$01,$55,$D8,$00
+ $E358 DEFB $E4,$07,$46,$AA,$CC,$99,$40,$55
+ $E360 DEFB $D8,$00,$C8,$EA,$41,$AA,$C0,$EC
+ $E368 DEFB $03,$65,$56,$55,$C0,$74,$D8,$00
+ $E370 DEFB $FC,$01,$C8,$22,$01,$AA,$C0,$74
+ $E378 DEFB $DC,$27,$41,$AA,$D0,$34,$01,$56
+ $E380 DEFB $85,$01,$5A,$C8,$4A,$A7,$C1,$C8
+ $E388 DEFB $D8,$00,$C2,$72,$D0,$0C,$01,$65
+ $E390 DEFB $D4,$15,$D8,$00,$C0,$55,$02,$55
+ $E398 DEFB $6A,$C2,$36,$C0,$87,$B1,$01,$56
+ $E3A0 DEFB $88,$8D,$C1,$D2,$A7,$CC,$0D,$C2
+ $E3A8 DEFB $47,$C8,$18,$01,$95,$D4,$0B,$D8
+ $E3B0 DEFB $00,$A7,$43,$AA,$01,$A5,$C3,$B2
+ $E3B8 DEFB $43,$55,$D8,$00,$FF,$0D,$40,$AA
+ $E3C0 DEFB $02,$95,$65,$44,$55,$01,$56,$D8
+ $E3C8 DEFB $00,$88,$42,$AA,$C2,$E7,$01,$65
+ $E3D0 DEFB $80,$C1,$8A,$B1,$D8,$00,$D4,$0B
+ $E3D8 DEFB $C2,$28,$D8,$14,$C0,$F4,$C0,$4C
+ $E3E0 DEFB $94,$02,$59,$55,$92,$01,$56,$C8
+ $E3E8 DEFB $2C,$D8,$00,$FC,$01,$C8,$22,$02
+ $E3F0 DEFB $AA,$A5,$42,$AA,$A7,$CF,$A5,$40
+ $E3F8 DEFB $56,$D0,$02,$43,$AA,$C7,$A4,$92
+ $E400 DEFB $02,$65,$59,$C3,$F7,$D8,$00,$FC
+ $E408 DEFB $01,$C4,$91,$40,$AA,$01,$A9,$A7
+ $E410 DEFB $C3,$05,$92,$C3,$4C,$BB,$D8,$00
+ $E418 DEFB $C2,$34,$01,$6A,$9A,$C4,$0F,$01
+ $E420 DEFB $65,$C6,$35,$D8,$00,$01,$56,$95
+ $E428 DEFB $CC,$0D,$02,$AA,$02,$D0,$16,$04
+ $E430 DEFB $80,$02,$AA,$A9,$C0,$D8,$80,$88
+ $E438 DEFB $02,$55,$55,$C0,$CE,$80,$D8,$00
+ $E440 DEFB $BB,$03,$AA,$A5,$59,$C2,$B8,$B1
+ $E448 DEFB $01,$95,$C0,$4C,$80,$02,$80,$AA
+ $E450 DEFB $D0,$02,$02,$AA,$95,$A7,$99,$A7
+ $E458 DEFB $01,$56,$A7,$03,$65,$80,$02,$D8
+ $E460 DEFB $00,$A7,$C7,$1B,$C0,$3D,$CB,$1A
+ $E468 DEFB $54,$00,$9B,$01,$A8,$44,$00,$03
+ $E470 DEFB $95,$55,$58,$44,$00,$D8,$00,$03
+ $E478 DEFB $96,$AA,$58,$BD,$41,$AA,$04,$96
+ $E480 DEFB $56,$58,$95,$94,$02,$95,$59,$C1
+ $E488 DEFB $3C,$D8,$00,$88,$01,$5A,$C1,$C4
+ $E490 DEFB $80,$A7,$AD,$01,$55,$83,$01,$59
+ $E498 DEFB $D8,$00,$C4,$19,$01,$AA,$CC,$0D
+ $E4A0 DEFB $01,$59,$B1,$41,$AA,$02,$58,$AA
+ $E4A8 DEFB $A7,$92,$A2,$02,$58,$02,$D8,$00
+ $E4B0 DEFB $C8,$0E,$01,$6A,$9C,$03,$02,$5A
+ $E4B8 DEFB $A9,$A7,$02,$59,$65,$B1,$01,$59
+ $E4C0 DEFB $C1,$12,$01,$A9,$C4,$05,$42,$55
+ $E4C8 DEFB $D8,$00,$A7,$01,$AA,$D4,$15,$02
+ $E4D0 DEFB $95,$5A,$84,$90,$C0,$2E,$01,$95
+ $E4D8 DEFB $C2,$D2,$C4,$05,$02,$96,$A9,$C4
+ $E4E0 DEFB $05,$02,$6A,$AA,$88,$C3,$22,$88
+ $E4E8 DEFB $01,$55,$B1,$88,$8E,$01,$A5,$C4
+ $E4F0 DEFB $05,$01,$AA,$86,$92,$01,$5A,$84
+ $E4F8 DEFB $C0,$B0,$CC,$17,$D8,$00,$9C,$C1
+ $E500 DEFB $BC,$01,$A9,$A7,$03,$96,$00,$09
+ $E508 DEFB $94,$01,$56,$C4,$37,$D4,$01,$03
+ $E510 DEFB $AA,$00,$0A,$40,$AA,$A7,$C9,$26
+ $E518 DEFB $C0,$BF,$CC,$03,$C0,$4C,$42,$00
+ $E520 DEFB $01,$02,$40,$55,$D8,$00,$CC,$21
+ $E528 DEFB $40,$AA,$D1,$60,$41,$00,$01,$0A
+ $E530 DEFB $AC,$04,$00,$2A,$AA,$A0,$88,$01
+ $E538 DEFB $09,$C0,$29,$03,$25,$55,$60,$D8
+ $E540 DEFB $00,$BB,$02,$A5,$AA,$C3,$93,$A7
+ $E548 DEFB $8E,$01,$96,$41,$55,$D8,$00,$C8
+ $E550 DEFB $0E,$40,$AA,$02,$5A,$A0,$40,$00
+ $E558 DEFB $01,$25,$C3,$3B,$C5,$B1,$D8,$00
+ $E560 DEFB $88,$02,$69,$69,$C4,$99,$02,$0A
+ $E568 DEFB $A5,$C5,$43,$40,$00,$01,$09,$C9
+ $E570 DEFB $4C,$40,$00,$C8,$04,$C0,$38,$02
+ $E578 DEFB $09,$6A,$C1,$58,$C4,$73,$01,$65
+ $E580 DEFB $C1,$3A,$D0,$02,$B4,$D0,$0C,$02
+ $E588 DEFB $55,$59,$D8,$00,$D4,$0B,$C4,$37
+ $E590 DEFB $E4,$11,$CC,$2B,$A4,$8A,$C8,$2C
+ $E598 DEFB $C2,$F6,$A7,$03,$2A,$AA,$A5,$CC
+ $E5A0 DEFB $03,$02,$25,$55,$D0,$0C,$D8,$00
+ $E5A8 DEFB $01,$25,$40,$AA,$03,$A9,$6A,$A9
+ $E5B0 DEFB $A7,$03,$25,$95,$55,$80,$94,$D8
+ $E5B8 DEFB $00,$03,$59,$6A,$A0,$A7,$01,$96
+ $E5C0 DEFB $9E,$88,$02,$55,$60,$A7,$05,$96
+ $E5C8 DEFB $55,$56,$5A,$A9,$D0,$02,$01,$59
+ $E5D0 DEFB $89,$D0,$02,$02,$55,$59,$D8,$00
+ $E5D8 DEFB $E0,$08,$44,$AA,$01,$A9,$88,$45
+ $E5E0 DEFB $55,$D8,$00,$02,$60,$2A,$45,$AA
+ $E5E8 DEFB $C1,$3D,$60,$01,$00,$47,$AA,$01
+ $E5F0 DEFB $95,$45,$55,$01,$56,$D8,$00,$01
+ $E5F8 DEFB $96,$95,$01,$5A,$A0,$81,$06,$96
+ $E600 DEFB $96,$56,$56,$59,$59,$A0,$01,$55
+ $E608 DEFB $D8,$00,$EC,$05,$01,$5A,$C0,$CE
+ $E610 DEFB $A7,$03,$56,$5A,$A9,$A0,$02,$6A
+ $E618 DEFB $AA,$A7,$C3,$05,$03,$09,$60,$00
+ $E620 DEFB $D8,$00,$40,$AA,$C2,$97,$A7,$CE
+ $E628 DEFB $44,$D8,$00,$C8,$0E,$04,$AA,$A5
+ $E630 DEFB $AA,$A8,$CC,$17,$02,$65,$95,$D0
+ $E638 DEFB $20,$D8,$00,$FC,$01,$FC,$15,$F8
+ $E640 DEFB $2A,$41,$AA,$C8,$54,$C8,$E0,$B1
+ $E648 DEFB $D8,$00,$02,$00,$96,$B9,$9E,$C4
+ $E650 DEFB $AF,$05,$55,$65,$95,$65,$56,$40
+ $E658 DEFB $55,$01,$56,$D8,$00,$BB,$A7,$C3
+ $E660 DEFB $AC,$C8,$18,$01,$59,$84,$CC,$17
+ $E668 DEFB $D8,$00,$C4,$0F,$C8,$40,$40,$AA
+ $E670 DEFB $FD,$37,$01,$56,$4A,$AA,$01,$A8
+ $E678 DEFB $CB,$2F,$04,$95,$65,$95,$58,$A7
+ $E680 DEFB $03,$59,$56,$56,$D8,$00,$FC,$01
+ $E688 DEFB $03,$56,$AA,$A5,$CC,$21,$FC,$1F
+ $E690 DEFB $FC,$29,$C4,$2D,$42,$AA,$01,$5A
+ $E698 DEFB $FD,$C3,$C4,$87,$C9,$D2,$85,$CA
+ $E6A0 DEFB $6F,$01,$56,$92,$D8,$00,$FC,$01
+ $E6A8 DEFB $E0,$12,$DC,$31,$01,$95,$C6,$2D
+ $E6B0 DEFB $93,$D8,$00,$A7,$BB,$B9,$C4,$05
+ $E6B8 DEFB $02,$55,$65,$AF,$D8,$00,$D8,$0A
+ $E6C0 DEFB $C0,$38,$FC,$0B,$D4,$33,$CE,$85
+ $E6C8 DEFB $B3,$C7,$38,$CC,$03,$B4,$01,$AA
+ $E6D0 DEFB $C2,$53,$A7,$8E,$03,$55,$59,$65
+ $E6D8 DEFB $C4,$AF,$D8,$00,$F4,$03,$02,$AA
+ $E6E0 DEFB $AA,$C4,$23,$C4,$2D,$02,$56,$56
+ $E6E8 DEFB $8C,$01,$A9,$C6,$D5,$88,$03,$00
+ $E6F0 DEFB $00,$09,$CD,$89,$88,$01,$0A,$44
+ $E6F8 DEFB $AA,$01,$A0,$C4,$04,$C2,$FE,$01
+ $E700 DEFB $60,$BA,$CA,$FC,$C8,$04,$01,$96
+ $E708 DEFB $C7,$C4,$01,$6A,$C2,$FE,$04,$55
+ $E710 DEFB $95,$59,$65,$80,$C2,$FE,$D8,$00
+ $E718 DEFB $FC,$01,$02,$96,$AA,$E0,$1C,$02
+ $E720 DEFB $6A,$A9,$D0,$2A,$02,$55,$55,$D8
+ $E728 DEFB $00,$C8,$40,$44,$AA,$A7,$02,$95
+ $E730 DEFB $65,$40,$55,$82,$D8,$00,$C0,$42
+ $E738 DEFB $01,$65,$99,$01,$A9,$CC,$0D,$01
+ $E740 DEFB $95,$C4,$C3,$CC,$03,$9E,$D8,$00
+ $E748 DEFB $A7,$02,$95,$A5,$88,$03,$5A,$AA
+ $E750 DEFB $A5,$A7,$40,$95,$40,$55,$01,$65
+ $E758 DEFB $88,$02,$AA,$AA,$CC,$03,$A3,$A1
+ $E760 DEFB $D0,$02,$41,$55,$88,$9B,$01,$A5
+ $E768 DEFB $CC,$03,$01,$02,$A1,$41,$55,$D8
+ $E770 DEFB $00,$D0,$0C,$03,$56,$AA,$A5,$D0
+ $E778 DEFB $02,$C5,$EF,$8C,$02,$AA,$A9,$CA
+ $E780 DEFB $20,$01,$55,$81,$01,$59,$C2,$3D
+ $E788 DEFB $CC,$03,$C9,$1C,$80,$C8,$04,$40
+ $E790 DEFB $55,$02,$56,$5A,$C3,$DE,$C4,$05
+ $E798 DEFB $80,$03,$59,$55,$80,$D8,$00,$C6
+ $E7A0 DEFB $15,$C1,$83,$01,$80,$CF,$19,$B1
+ $E7A8 DEFB $D8,$00,$46,$AA,$A7,$01,$AA,$40
+ $E7B0 DEFB $00,$01,$2A,$40,$AA,$9C,$C3,$33
+ $E7B8 DEFB $01,$A5,$C9,$B2,$40,$55,$01,$65
+ $E7C0 DEFB $C1,$82,$C4,$57,$01,$65,$8F,$88
+ $E7C8 DEFB $C0,$CD,$9C,$D0,$02,$C2,$27,$D8
+ $E7D0 DEFB $00,$C8,$18,$C2,$89,$C0,$2E,$A3
+ $E7D8 DEFB $C8,$18,$83,$02,$55,$56,$D8,$00
+ $E7E0 DEFB $C8,$2C,$42,$AA,$C4,$4B,$01,$65
+ $E7E8 DEFB $AF,$AC,$D0,$02,$B1,$03,$96,$AA
+ $E7F0 DEFB $A5,$D0,$02,$D8,$0A,$D8,$14,$A7
+ $E7F8 DEFB $40,$AA,$D4,$33,$C3,$44,$C8,$2C
+ $E800 DEFB $C4,$05,$D8,$0A,$02,$55,$6A,$C1
+ $E808 DEFB $3E,$C8,$54,$C1,$70,$C8,$68,$D8
+ $E810 DEFB $00,$FC,$01,$D4,$1F,$C3,$A4,$40
+ $E818 DEFB $AA,$01,$A5,$88,$01,$59,$43,$55
+ $E820 DEFB $96,$D8,$00,$88,$01,$6A,$41,$AA
+ $E828 DEFB $01,$A9,$A7,$01,$59,$C2,$3F,$01
+ $E830 DEFB $55,$84,$D8,$00,$FC,$01,$E4,$1B
+ $E838 DEFB $C2,$D2,$C3,$4F,$04,$96,$95,$55
+ $E840 DEFB $60,$41,$00,$01,$09,$C3,$1C,$D0
+ $E848 DEFB $02,$97,$01,$A0,$41,$00,$CF,$1A
+ $E850 DEFB $02,$80,$02,$41,$AA,$C2,$78,$88
+ $E858 DEFB $02,$59,$56,$C3,$44,$D8,$00,$88
+ $E860 DEFB $C5,$FA,$02,$56,$AA,$A7,$02,$59
+ $E868 DEFB $65,$A7,$02,$AA,$02,$D0,$02,$C4
+ $E870 DEFB $32,$03,$A9,$65,$5A,$C0,$3D,$41
+ $E878 DEFB $55,$92,$82,$D8,$00,$C8,$4F,$03
+ $E880 DEFB $A5,$59,$6A,$BB,$C2,$53,$92,$01
+ $E888 DEFB $65,$92,$01,$AA,$D0,$02,$01,$AA
+ $E890 DEFB $C3,$F8,$C4,$0F,$01,$56,$D8,$00
+ $E898 DEFB $C1,$9B,$03,$A9,$6A,$A9,$C4,$0F
+ $E8A0 DEFB $01,$96,$C3,$06,$D8,$00,$A7,$C2
+ $E8A8 DEFB $74,$C9,$0B,$C4,$19,$90,$02,$65
+ $E8B0 DEFB $59,$C8,$22,$D8,$00,$F8,$02,$01
+ $E8B8 DEFB $AA,$C9,$01,$CB,$F8,$40,$55,$92
+ $E8C0 DEFB $C7,$41,$40,$55,$A7,$CA,$AE,$01
+ $E8C8 DEFB $5A,$9A,$88,$C3,$BB,$01,$56,$80
+ $E8D0 DEFB $D8,$00,$FC,$01,$CC,$17,$02,$5A
+ $E8D8 DEFB $AA,$C7,$1E,$C0,$D8,$B1,$C0,$A6
+ $E8E0 DEFB $01,$95,$BB,$94,$D0,$02,$D8,$0A
+ $E8E8 DEFB $D8,$14,$CC,$2B,$40,$AA,$B1,$44
+ $E8F0 DEFB $55,$D8,$00,$BB,$49,$AA,$41,$00
+ $E8F8 DEFB $40,$AA,$9C,$01,$96,$41,$00,$01
+ $E900 DEFB $96,$C5,$09,$41,$00,$C8,$04,$41
+ $E908 DEFB $AA,$C4,$0F,$C7,$63,$01,$56,$C3
+ $E910 DEFB $44,$C8,$04,$C5,$3B,$01,$A9,$87
+ $E918 DEFB $02,$6A,$AA,$C5,$4F,$04,$59,$6A
+ $E920 DEFB $A9,$65,$C5,$C7,$88,$01,$65,$80
+ $E928 DEFB $A7,$02,$AA,$AA,$C8,$04,$C4,$2D
+ $E930 DEFB $CC,$0D,$D8,$14,$E8,$24,$01,$55
+ $E938 DEFB $C3,$2A,$D8,$00,$C8,$9A,$C6,$A7
+ $E940 DEFB $02,$95,$65,$92,$01,$56,$94,$C1
+ $E948 DEFB $78,$D8,$00,$FC,$01,$88,$40,$AA
+ $E950 DEFB $A7,$01,$5A,$84,$01,$A5,$B1,$85
+ $E958 DEFB $02,$A9,$55,$D0,$2A,$80,$D8,$00
+ $E960 DEFB $FC,$01,$CC,$67,$C8,$22,$01,$55
+ $E968 DEFB $80,$CC,$2B,$A7,$01,$56,$C8,$7C
+ $E970 DEFB $C3,$D0,$C4,$9D,$A9,$C0,$88,$A7
+ $E978 DEFB $BB,$D8,$00,$E8,$06,$01,$6A,$D4
+ $E980 DEFB $29,$CE,$65,$B1,$D8,$00,$FC,$01
+ $E988 DEFB $CA,$66,$45,$AA,$00,$0F,$04,$00
+ $E990 DEFB $14,$28,$14,$0E,$0E,$0E,$02,$08
+ $E998 DEFB $08,$08,$02,$01,$01,$01,$06,$04
+ $E9A0 DEFB $04,$04,$03,$01,$01,$01,$04,$01
+ $E9A8 DEFB $01,$01,$06,$01,$01,$01,$0F,$00
+ $E9B0 DEFB $00,$00,$00,$00,$00,$00,$04,$00
+ $E9B8 DEFB $11,$22,$00,$00,$00,$00,$00,$00
+ $E9C0 DEFB $00,$00,$00,$00,$02,$00,$03,$03
+ $E9C8 DEFB $02,$04,$02,$04,$05,$03,$03,$13
+ $E9D0 DEFB $03,$02,$04,$02,$13,$05,$13,$03
+ $E9D8 DEFB $21,$02,$04,$02,$03,$22,$02,$23
+ $E9E0 DEFB $02,$22,$02,$03,$22,$12,$03,$21
+ $E9E8 DEFB $21,$01,$39,$EA,$4C,$CA,$04,$EA
+ $E9F0 DEFB $00,$00,$5A,$DA,$60,$DA,$00,$00
+ $E9F8 DEFB $00,$00,$00,$00,$4A,$DC,$0E,$E4
+ $EA00 DEFB $0A,$C7,$50,$00
+
+; codigo cubierto (auto)
+c$EA04 LD IX,$A9A2     ;
+ $EA08 LD HL,$EA20     ;
+ $EA0B LD C,$09        ;
+*$EA0D LD E,(HL)       ;
+ $EA0E INC HL          ;
+ $EA0F LD D,(HL)       ;
+ $EA10 INC HL          ;
+ $EA11 BIT 7,E         ;
+ $EA13 RET NZ          ;
+ $EA14 CALL $7860      ;
+ $EA17 LD (IX+$02),$02 ;
+ $EA1B CALL $78B5      ;
+ $EA1E JR $EA0D        ;
+
+; datos o codigo no cubierto
+b$EA20 DEFB $07,$0A,$07,$0B,$08,$0B,$1F,$0A
+ $EA28 DEFB $20,$0A,$20,$0B,$07,$1D,$08,$1D
+ $EA30 DEFB $07,$1E,$20,$1D,$1F,$1E,$20,$1E
+ $EA38 DEFB $FF,$04,$0C,$23,$0C,$13,$0F,$04
+ $EA40 DEFB $14,$04,$1C,$23,$1C,$04,$1F,$1C
+ $EA48 DEFB $1F,$FF,$09,$05,$0D,$05,$1A,$06
+ $EA50 DEFB $1E,$06,$1E,$0E,$09,$0F,$11,$11
+ $EA58 DEFB $16,$11,$0F,$18,$18,$18,$20,$18
+ $EA60 DEFB $0C,$22,$16,$22,$20,$23,$FF,$0F
+ $EA68 DEFB $06,$0A,$05,$14,$14,$0E,$0E,$0E
+ $EA70 DEFB $01,$08,$08,$08,$01,$01,$01,$01
+ $EA78 DEFB $02,$00,$00,$00,$05,$00,$00,$00
+ $EA80 DEFB $05,$04,$04,$04,$02,$01,$01,$01
+ $EA88 DEFB $04,$00,$00,$00,$00,$00,$00,$00
+ $EA90 DEFB $01,$00,$18,$0D,$00,$00,$00,$00
+ $EA98 DEFB $00,$00,$00,$00,$00,$00,$02,$00
+ $EAA0 DEFB $00,$13,$04,$02,$04,$03,$13,$01
+ $EAA8 DEFB $13,$23,$00,$02,$04,$02,$23,$03
+ $EAB0 DEFB $23,$01,$1A,$24,$02,$04,$01,$1A
+ $EAB8 DEFB $24,$1A,$25,$21,$00,$12,$22,$22
+ $EAC0 DEFB $00,$22,$19,$24,$53,$EB,$77,$CA
+ $EAC8 DEFB $DE,$EA,$00,$00,$66,$DA,$5A,$DA
+ $EAD0 DEFB $00,$00,$00,$00,$00,$00,$4A,$DC
+ $EAD8 DEFB $0E,$E4,$0A,$C7,$50,$00
+
+; codigo cubierto (auto)
+c$EADE LD IX,$A9A2     ;
+ $EAE2 CALL $EB18      ;
+ $EAE5 CALL $6705      ;
+ $EAE8 CP $01          ;
+ $EAEA RET NZ          ;
+ $EAEB LD DE,$1305     ;
+ $EAEE LD A,($A7C8)    ;
+ $EAF1 RLA             ;
+ $EAF2 JR NC,$EAF7     ;
+ $EAF4 LD DE,$2019     ;
+*$EAF7 LD C,$05        ;
+ $EAF9 CALL $EB0B      ;
+ $EAFC INC E           ;
+ $EAFD LD C,$04        ;
+ $EAFF CALL $EB0B      ;
+ $EB02 INC E           ;
+ $EB03 CALL $EB0B      ;
+ $EB06 INC D           ;
+ $EB07 CALL $EB0B      ;
+ $EB0A DEC E           ;
+*$EB0B CALL $7860      ;
+ $EB0E LD (IX+$08),C   ;
+ $EB11 SET 7,(IX+$0E)  ;
+ $EB15 JP $78B5        ;
+*$EB18 LD HL,$EB30     ;
+ $EB1B LD C,$09        ;
+*$EB1D LD E,(HL)       ;
+ $EB1E INC HL          ;
+ $EB1F LD D,(HL)       ;
+ $EB20 INC HL          ;
+ $EB21 BIT 7,E         ;
+ $EB23 RET NZ          ;
+ $EB24 CALL $7860      ;
+ $EB27 LD (IX+$02),$02 ;
+ $EB2B CALL $78B5      ;
+ $EB2E JR $EB1D        ;
+
+; datos o codigo no cubierto
+b$EB30 DEFB $15,$09,$16,$0A,$16,$0B,$13,$0F
+ $EB38 DEFB $14,$0F,$14,$10,$14,$11,$12,$13
+ $EB40 DEFB $11,$14,$18,$12,$19,$11,$1B,$0D
+ $EB48 DEFB $1B,$0E,$1B,$0F,$1C,$0D,$1E,$0F
+ $EB50 DEFB $1E,$10,$FF,$09,$03,$08,$09,$17
+ $EB58 DEFB $06,$19,$18,$0F,$1A,$1A,$1E,$05
+ $EB60 DEFB $1F,$12,$1F,$FF,$0C,$06,$10,$06
+ $EB68 DEFB $21,$05,$0F,$10,$09,$13,$20,$16
+ $EB70 DEFB $24,$20,$03,$21,$08,$21,$0F,$21
+ $EB78 DEFB $FF,$0F,$06,$14,$14,$14,$14,$1C
+ $EB80 DEFB $1C,$1C,$01,$10,$10,$10,$01,$01
+ $EB88 DEFB $01,$01,$02,$04,$04,$04,$01,$01
+ $EB90 DEFB $01,$01,$01,$04,$04,$04,$01,$01
+ $EB98 DEFB $01,$01,$0A,$00,$00,$00,$00,$00
+ $EBA0 DEFB $00,$00,$0A,$00,$1E,$1E,$21,$21
+ $EBA8 DEFB $06,$06,$00,$00,$00,$00,$00,$00
+ $EBB0 DEFB $01,$00,$00,$08,$04,$02,$04,$03
+ $EBB8 DEFB $08,$01,$08,$06,$00,$02,$04,$02
+ $EBC0 DEFB $06,$03,$06,$01,$0F,$00,$02,$04
+ $EBC8 DEFB $02,$0F,$03,$0F,$01,$21,$00,$07
+ $EBD0 DEFB $22,$05,$00,$22,$0E,$00,$09,$EC
+ $EBD8 DEFB $77,$CA,$F0,$EB,$00,$00,$76,$DA
+ $EBE0 DEFB $5A,$DA,$00,$00,$00,$00,$00,$00
+ $EBE8 DEFB $D2,$DC,$5A,$E5,$6A,$C7,$50,$00
+
+; codigo cubierto (auto)
+c$EBF0 LD IX,$A9A2     ;
+ $EBF4 LD C,$09        ;
+ $EBF6 LD DE,$2323     ;
+ $EBF9 CALL $7860      ;
+ $EBFC LD (IX+$08),$09 ;
+ $EC00 SET 7,(IX+$0E)  ;
+ $EC04 LD (IX+$02),$02 ;
+ $EC08 RET             ;
+
+; datos o codigo no cubierto
+b$EC09 DEFB $0B,$06,$17,$08,$0B,$0C,$1C,$0C
+ $EC11 DEFB $0F,$0F,$16,$14,$05,$16,$0A,$16
+ $EC19 DEFB $21,$17,$0B,$1A,$19,$1F,$23,$20
+ $EC21 DEFB $05,$24,$FF,$15,$05,$1F,$05,$1F
+ $EC29 DEFB $09,$24,$07,$06,$08,$12,$08,$13
+ $EC31 DEFB $11,$1A,$11,$1F,$11,$24,$1A,$08
+ $EC39 DEFB $12,$0D,$12,$13,$19,$1D,$1A,$09
+ $EC41 DEFB $1C,$09,$21,$0F,$21,$16,$21,$20
+ $EC49 DEFB $23,$FF,$0F,$05,$0A,$04,$14,$14
+ $EC51 DEFB $1C,$1C,$1C,$01,$10,$10,$10,$01
+ $EC59 DEFB $01,$01,$01,$02,$04,$04,$04,$02
+ $EC61 DEFB $01,$01,$01,$02,$04,$04,$04,$02
+ $EC69 DEFB $01,$01,$01,$03,$00,$00,$00,$00
+ $EC71 DEFB $00,$00,$00,$00,$00,$14,$05,$00
+ $EC79 DEFB $00,$00,$00,$0F,$08,$FF,$FF,$00
+ $EC81 DEFB $00,$01,$00,$00,$1F,$04,$02,$04
+ $EC89 DEFB $03,$1F,$01,$1F,$13,$24,$02,$04
+ $EC91 DEFB $01,$13,$24,$13,$25,$24,$1F,$04
+ $EC99 DEFB $02,$03,$24,$1F,$25,$1F,$21,$00
+ $ECA1 DEFB $1E,$22,$12,$24,$21,$24,$1E,$C2
+ $ECA9 DEFB $EC,$96,$CA,$00,$00,$00,$00,$7C
+ $ECB1 DEFB $DA,$A8,$DA,$3A,$DB,$91,$E4,$2A
+ $ECB9 DEFB $C7,$00,$00,$00,$00,$00,$00,$50
+ $ECC1 DEFB $00,$0F,$03,$0A,$0E,$16,$0E,$02
+ $ECC9 DEFB $11,$07,$11,$0E,$11,$07,$16,$22
+ $ECD1 DEFB $16,$0F,$19,$05,$21,$0A,$21,$19
+ $ECD9 DEFB $1E,$21,$1E,$19,$21,$21,$21,$FF
+ $ECE1 DEFB $05,$03,$05,$0A,$08,$06,$12,$05
+ $ECE9 DEFB $12,$0A,$1C,$05,$1F,$05,$1F,$0C
+ $ECF1 DEFB $23,$0B,$1C,$14,$1F,$12,$12,$20
+ $ECF9 DEFB $FF,$0F,$05,$14,$05,$14,$1E,$1C
+ $ED01 DEFB $1C,$1C,$01,$10,$10,$10,$01,$01
+ $ED09 DEFB $01,$01,$02,$04,$07,$07,$01,$01
+ $ED11 DEFB $03,$03,$02,$04,$04,$04,$02,$01
+ $ED19 DEFB $01,$01,$04,$00,$00,$00,$00,$00
+ $ED21 DEFB $00,$00,$0A,$00,$1F,$12,$1B,$1C
+ $ED29 DEFB $08,$07,$21,$14,$FF,$FF,$00,$0A
+ $ED31 DEFB $01,$00,$09,$06,$02,$04,$02,$09
+ $ED39 DEFB $09,$09,$07,$00,$11,$04,$02,$04
+ $ED41 DEFB $03,$11,$01,$11,$06,$1E,$02,$04
+ $ED49 DEFB $01,$06,$1E,$06,$1F,$22,$08,$06
+ $ED51 DEFB $21,$00,$10,$22,$05,$1E,$94,$ED
+ $ED59 DEFB $FA,$CA,$71,$ED,$00,$00,$7C,$DA
+ $ED61 DEFB $76,$DA,$C2,$DB,$9D,$E5,$4A,$C7
+ $ED69 DEFB $D2,$DC,$5A,$E5,$6A,$C7,$50,$00
+
+; codigo cubierto (auto)
+c$ED71 LD IX,$A9A2     ;
+ $ED75 LD DE,$1E1B     ;
+ $ED78 LD C,$09        ;
+ $ED7A CALL $ED80      ;
+ $ED7D CALL $ED80      ;
+*$ED80 CALL $7860      ;
+ $ED83 LD (IX+$02),$02 ;
+ $ED87 SET 7,(IX+$0E)  ;
+ $ED8B LD (IX+$08),$09 ;
+ $ED8F CALL $78B5      ;
+ $ED92 INC D           ;
+ $ED93 RET             ;
+
+; datos o codigo no cubierto
+b$ED94 DEFB $16,$0D,$20,$0D,$0C,$12,$1F,$10
+ $ED9C DEFB $12,$15,$1F,$18,$09,$1B,$11,$1A
+ $EDA4 DEFB $1E,$1B,$20,$02,$20,$26,$FF,$06
+ $EDAC DEFB $0E,$0F,$0F,$14,$0F,$23,$14,$0D
+ $EDB4 DEFB $17,$15,$17,$26,$14,$FF,$0F,$05
+ $EDBC DEFB $0A,$1E,$14,$09,$1C,$1C,$1C,$01
+ $EDC4 DEFB $10,$10,$10,$01,$01,$01,$01,$02
+ $EDCC DEFB $04,$07,$07,$01,$01,$03,$03,$01
+ $EDD4 DEFB $04,$04,$04,$01,$01,$01,$01,$04
+ $EDDC DEFB $00,$00,$00,$00,$00,$00,$00,$08
+ $EDE4 DEFB $00,$12,$1F,$00,$00,$00,$00,$00
+ $EDEC DEFB $00,$00,$00,$00,$00,$02,$00,$06
+ $EDF4 DEFB $06,$04,$02,$04,$09,$06,$07,$06
+ $EDFC DEFB $15,$00,$02,$04,$02,$16,$03,$15
+ $EE04 DEFB $01,$1E,$09,$04,$02,$03,$1E,$09
+ $EE0C DEFB $1F,$09,$21,$06,$05,$22,$14,$00
+ $EE14 DEFB $21,$1E,$08,$31,$EE,$42,$CB,$00
+ $EE1C DEFB $00,$00,$00,$99,$DA,$B8,$DA,$00
+ $EE24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $EE2C DEFB $00,$00,$00,$50,$00,$18,$06,$17
+ $EE34 DEFB $0F,$17,$14,$12,$23,$0F,$0D,$0F
+ $EE3C DEFB $15,$12,$26,$FF,$1A,$16,$1A,$20
+ $EE44 DEFB $15,$0C,$17,$1F,$12,$12,$0F,$1F
+ $EE4C DEFB $0C,$09,$0D,$11,$0C,$1E,$25,$20
+ $EE54 DEFB $01,$20,$FF,$0F,$05,$00,$1E,$28
+ $EE5C DEFB $09,$1C,$1C,$1C,$02,$10,$10,$10
+ $EE64 DEFB $02,$01,$01,$01,$02,$04,$07,$07
+ $EE6C DEFB $02,$01,$03,$03,$02,$04,$07,$07
+ $EE74 DEFB $02,$01,$01,$01,$02,$64,$64,$64
+ $EE7C DEFB $00,$00,$00,$00,$08,$00,$12,$25
+ $EE84 DEFB $00,$00,$00,$00,$14,$20,$FF,$00
+ $EE8C DEFB $01,$0F,$00,$00,$06,$00,$02,$04
+ $EE94 DEFB $02,$07,$03,$06,$01,$12,$00,$02
+ $EE9C DEFB $04,$02,$12,$03,$12,$01,$1F,$00
+ $EEA4 DEFB $02,$04,$03,$1F,$03,$1F,$01,$22
+ $EEAC DEFB $05,$00,$22,$11,$00,$22,$1E,$00
+ $EEB4 DEFB $CE,$EE,$6F,$CB,$00,$00,$FC,$EE
+ $EEBC DEFB $C3,$DA,$93,$DA,$06,$DC,$E0,$E5
+ $EEC4 DEFB $3A,$C7,$00,$00,$00,$00,$00,$00
+ $EECC DEFB $64,$00,$14,$06,$21,$06,$14,$0A
+ $EED4 DEFB $12,$0E,$16,$1A,$06,$1D,$0E,$1D
+ $EEDC DEFB $06,$24,$1D,$24,$23,$20,$FF,$03
+ $EEE4 DEFB $09,$07,$09,$0E,$08,$1E,$08,$1A
+ $EEEC DEFB $0D,$21,$0F,$0B,$15,$11,$14,$14
+ $EEF4 DEFB $14,$0C,$20,$11,$20,$17,$20,$FF
+ $EEFC DEFB $97,$32,$52,$A7,$21,$06,$EF,$C3
+ $EF04 DEFB $8B,$77,$DD,$7E,$09,$FE,$08,$C0
+ $EF0C DEFB $CD,$28,$C2,$DD,$CB,$08,$FE,$C9
+ $EF14 DEFB $0F,$05,$00,$16,$28,$12,$0E,$0E
+ $EF1C DEFB $0E,$01,$08,$08,$08,$01,$20,$20
+ $EF24 DEFB $20,$04,$03,$03,$03,$01,$02,$02
+ $EF2C DEFB $02,$01,$03,$03,$03,$01,$00,$00
+ $EF34 DEFB $00,$04,$00,$00,$00,$00,$00,$00
+ $EF3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $EF44 DEFB $00,$0D,$23,$FF,$00,$00,$14,$02
+ $EF4C DEFB $00,$0E,$06,$04,$02,$03,$0E,$07
+ $EF54 DEFB $0F,$06,$14,$07,$02,$04,$02,$14
+ $EF5C DEFB $0A,$14,$08,$18,$06,$04,$02,$04
+ $EF64 DEFB $1B,$07,$19,$06,$21,$0E,$05,$22
+ $EF6C DEFB $13,$07,$21,$18,$05,$A4,$EF,$D2
+ $EF74 DEFB $CB,$8B,$EF,$00,$00,$A2,$DA,$93
+ $EF7C DEFB $DA,$06,$DC,$E0,$E5,$8A,$C7,$8E
+ $EF84 DEFB $DC,$D4,$E4,$1A,$C7,$64,$00
+
+; codigo cubierto (auto)
+c$EF8B LD IX,$A9A2     ;
+ $EF8F LD DE,$2212     ;
+ $EF92 LD BC,$0409     ;
+*$EF95 CALL $7860      ;
+ $EF98 LD (IX+$02),$02 ;
+ $EF9C INC E           ;
+ $EF9D INC E           ;
+ $EF9E CALL $78B5      ;
+ $EFA1 DJNZ $EF95      ;
+ $EFA3 RET             ;
+
+; datos o codigo no cubierto
+b$EFA4 DEFB $02,$05,$02,$0A,$20,$0A,$04,$0D
+ $EFAC DEFB $0F,$0D,$1E,$0D,$18,$13,$21,$13
+ $EFB4 DEFB $0E,$16,$19,$1C,$12,$1F,$21,$1F
+ $EFBC DEFB $1F,$24,$14,$25,$FF,$05,$07,$08
+ $EFC4 DEFB $07,$1E,$05,$23,$02,$23,$07,$08
+ $EFCC DEFB $0F,$1B,$0F,$24,$0F,$04,$18,$08
+ $EFD4 DEFB $17,$11,$19,$17,$18,$1F,$15,$24
+ $EFDC DEFB $1B,$08,$20,$0B,$22,$0F,$21,$1A
+ $EFE4 DEFB $21,$FF,$14,$05,$0F,$0F,$14,$0F
+ $EFEC DEFB $0E,$0E,$0E,$01,$00,$00,$00,$00
+ $EFF4 DEFB $20,$20,$20,$03,$03,$06,$06,$01
+ $EFFC DEFB $02,$04,$04,$01,$00,$03,$03,$01
+ $F004 DEFB $01,$01,$01,$04,$00,$00,$00,$00
+ $F00C DEFB $00,$00,$00,$02,$00,$18,$16,$00
+ $F014 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F01C DEFB $00,$01,$00,$13,$00,$02,$04,$02
+ $F024 DEFB $13,$03,$13,$01,$00,$1A,$04,$02
+ $F02C DEFB $04,$03,$1A,$01,$1A,$24,$23,$04
+ $F034 DEFB $02,$03,$24,$23,$25,$23,$22,$12
+ $F03C DEFB $00,$21,$00,$19,$21,$24,$22,$86
+ $F044 DEFB $F0,$2E,$CC,$5D,$F0,$00,$00,$D8
+ $F04C DEFB $DA,$EB,$DA,$00,$00,$00,$00,$00
+ $F054 DEFB $00,$8E,$DC,$D4,$E4,$1A,$C7,$64
+ $F05C DEFB $00
+
+; codigo cubierto (auto)
+c$F05D LD IX,$A9A2     ;
+ $F061 LD HL,$F079     ;
+ $F064 LD C,$09        ;
+*$F066 LD E,(HL)       ;
+ $F067 INC HL          ;
+ $F068 LD D,(HL)       ;
+ $F069 INC HL          ;
+ $F06A BIT 7,E         ;
+ $F06C RET NZ          ;
+ $F06D CALL $7860      ;
+ $F070 LD (IX+$02),$02 ;
+ $F074 CALL $78B5      ;
+ $F077 JR $F066        ;
+
+; datos o codigo no cubierto
+b$F079 DEFB $13,$14,$14,$1C,$19,$1F,$1B,$18
+ $F081 DEFB $17,$19,$1F,$16,$FF,$05,$03,$05
+ $F089 DEFB $08,$13,$09,$20,$0C,$20,$10,$05
+ $F091 DEFB $0F,$16,$0F,$10,$20,$21,$21,$06
+ $F099 DEFB $24,$FF,$08,$05,$1E,$07,$24,$08
+ $F0A1 DEFB $0D,$0F,$08,$12,$0F,$19,$09,$1A
+ $F0A9 DEFB $21,$17,$FF,$14,$05,$05,$00,$1E
+ $F0B1 DEFB $0F,$0E,$0E,$0E,$01,$08,$08,$08
+ $F0B9 DEFB $01,$03,$03,$03,$02,$07,$0A,$0A
+ $F0C1 DEFB $01,$03,$05,$05,$01,$03,$06,$06
+ $F0C9 DEFB $01,$01,$01,$01,$05,$00,$00,$00
+ $F0D1 DEFB $00,$00,$00,$00,$00,$00,$0F,$04
+ $F0D9 DEFB $00,$00,$00,$00,$0F,$01,$FF,$00
+ $F0E1 DEFB $02,$0F,$02,$00,$0C,$24,$02,$04
+ $F0E9 DEFB $01,$0C,$24,$0C,$25,$13,$24,$02
+ $F0F1 DEFB $04,$01,$13,$24,$13,$25,$1A,$24
+ $F0F9 DEFB $02,$04,$01,$1A,$24,$1A,$25,$22
+ $F101 DEFB $0B,$24,$22,$12,$24,$22,$19,$24
+ $F109 DEFB $23,$F1,$77,$CA,$00,$00,$00,$00
+ $F111 DEFB $93,$DA,$5A,$DA,$F6,$DA,$CE,$C8
+ $F119 DEFB $7A,$C7,$00,$00,$00,$00,$00,$00
+ $F121 DEFB $64,$00,$16,$04,$20,$07,$05,$08
+ $F129 DEFB $0B,$0B,$11,$0B,$19,$0B,$20,$0C
+ $F131 DEFB $05,$0E,$0B,$15,$20,$15,$0E,$1B
+ $F139 DEFB $19,$1B,$13,$1E,$FF,$08,$05,$14
+ $F141 DEFB $0D,$1C,$0E,$09,$10,$11,$17,$17
+ $F149 DEFB $17,$1E,$17,$03,$20,$09,$20,$1E
+ $F151 DEFB $20,$24,$20,$FF,$14,$05,$00,$19
+ $F159 DEFB $28,$0F,$1C,$1C,$1C,$01,$10,$10
+ $F161 DEFB $10,$01,$00,$00,$00,$02,$04,$04
+ $F169 DEFB $07,$01,$01,$01,$03,$01,$03,$03
+ $F171 DEFB $03,$02,$01,$01,$01,$05,$00,$00
+ $F179 DEFB $00,$00,$00,$00,$00,$00,$00,$0F
+ $F181 DEFB $1C,$16,$1A,$04,$0A,$19,$1F,$FF
+ $F189 DEFB $00,$01,$0F,$02,$00,$00,$07,$04
+ $F191 DEFB $02,$04,$03,$07,$01,$07,$13,$00
+ $F199 DEFB $02,$04,$02,$13,$03,$13,$01,$24
+ $F1A1 DEFB $07,$04,$02,$03,$24,$08,$25,$07
+ $F1A9 DEFB $21,$00,$06,$22,$12,$00,$21,$24
+ $F1B1 DEFB $06,$DA,$F1,$C0,$CC,$00,$00,$CC
+ $F1B9 DEFB $F1,$93,$DA,$FE,$DA,$16,$DD,$23
+ $F1C1 DEFB $E6,$6A,$C7,$00,$00,$00,$00,$00
+ $F1C9 DEFB $00,$64,$00,$ED,$5B,$DE,$9D,$CD
+ $F1D1 DEFB $9E,$9B,$36,$20,$FD,$36,$53,$04
+ $F1D9 DEFB $C9,$05,$06,$0D,$06,$1C,$06,$21
+ $F1E1 DEFB $06,$05,$09,$0D,$09,$17,$0E,$04
+ $F1E9 DEFB $11,$1F,$11,$18,$16,$1F,$16,$24
+ $F1F1 DEFB $16,$10,$19,$17,$19,$1C,$19,$17
+ $F1F9 DEFB $24,$FF,$15,$06,$0B,$12,$08,$14
+ $F201 DEFB $04,$1B,$08,$1A,$08,$21,$0B,$21
+ $F209 DEFB $15,$1C,$15,$21,$1F,$20,$22,$1C
+ $F211 DEFB $22,$23,$FF,$14,$05,$00,$16,$28
+ $F219 DEFB $12,$1C,$1C,$1C,$01,$10,$10,$10
+ $F221 DEFB $01,$20,$20,$20,$04,$04,$07,$07
+ $F229 DEFB $01,$01,$03,$03,$01,$03,$03,$06
+ $F231 DEFB $01,$01,$01,$01,$04,$00,$00,$00
+ $F239 DEFB $00,$00,$00,$00,$0A,$01,$19,$1E
+ $F241 DEFB $01,$1F,$07,$08,$23,$24,$FF,$FF
+ $F249 DEFB $02,$0F,$01,$00,$0D,$00,$02,$04
+ $F251 DEFB $02,$0E,$03,$0D,$01,$13,$00,$02
+ $F259 DEFB $04,$02,$13,$03,$13,$01,$19,$00
+ $F261 DEFB $02,$04,$02,$19,$03,$19,$01,$22
+ $F269 DEFB $0C,$00,$22,$12,$00,$22,$18,$00
+ $F271 DEFB $9C,$F2,$4E,$CD,$8B,$F2,$00,$00
+ $F279 DEFB $93,$DA,$76,$DA,$7E,$DB,$17,$E5
+ $F281 DEFB $5A,$C7,$16,$DD,$23,$E6,$6A,$C7
+ $F289 DEFB $64,$00
+
+; codigo cubierto (auto)
+c$F28B LD IX,$A9A2     ;
+ $F28F LD DE,$2301     ;
+ $F292 LD C,$09        ;
+ $F294 CALL $7860      ;
+ $F297 LD (IX+$02),$02 ;
+ $F29B RET             ;
+
+; datos o codigo no cubierto
+b$F29C DEFB $03,$09,$0A,$06,$1B,$06,$22,$04
+ $F2A4 DEFB $22,$09,$13,$07,$13,$0C,$02,$0F
+ $F2AC DEFB $0A,$0F,$24,$0F,$0A,$14,$19,$15
+ $F2B4 DEFB $24,$14,$02,$1A,$0A,$1A,$23,$1C
+ $F2BC DEFB $10,$1D,$0B,$22,$10,$22,$FF,$08
+ $F2C4 DEFB $0B,$0E,$09,$11,$09,$16,$09,$19
+ $F2CC DEFB $09,$1F,$0B,$05,$11,$0E,$11,$1D
+ $F2D4 DEFB $11,$05,$17,$08,$16,$0E,$16,$1E
+ $F2DC DEFB $18,$0E,$1F,$21,$1E,$08,$24,$13
+ $F2E4 DEFB $24,$1D,$23,$FF,$00,$00,$00,$00
+ $F2EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F2F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F2FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F304 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F30C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F314 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F31C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F324 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F32C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F334 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F33C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F344 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F34C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F354 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F35C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F364 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F36C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F374 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F37C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F384 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F38C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F394 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F39C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F3FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F404 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F40C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F414 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F41C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F424 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F42C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F434 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F43C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F444 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F44C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F454 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F45C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F464 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F46C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F474 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F47C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F484 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F48C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F494 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F49C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F4FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F504 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F50C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F514 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F51C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F524 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F52C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F534 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F53C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F544 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F54C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F554 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F55C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F564 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F56C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F574 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F57C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F584 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F58C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F594 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F59C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F5FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F604 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F60C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F614 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F61C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F624 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F62C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F634 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F63C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F644 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F64C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F654 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F65C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F664 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F66C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F674 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F67C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F684 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F68C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F694 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F69C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F6FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F704 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F70C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F714 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F71C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F724 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F72C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F734 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F73C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F744 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F74C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F754 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F75C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F764 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F76C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F774 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F77C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F784 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F78C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F794 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F79C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F7FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F804 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F80C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F814 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F81C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F824 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F82C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F834 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F83C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F844 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F84C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F854 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F85C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F864 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F86C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F874 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F87C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F884 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F88C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F894 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F89C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F8FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F904 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F90C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F914 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F91C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F924 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F92C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F934 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F93C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F944 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F94C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F954 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F95C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F964 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F96C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F974 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F97C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F984 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F98C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F994 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F99C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9A4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9AC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9B4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9BC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9C4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9CC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9D4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9DC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9E4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9EC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9F4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $F9FC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FA9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FABC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FACC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAD4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FADC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FAFC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FB9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBBC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBCC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBD4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBDC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FBFC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FC9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCBC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCCC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCD4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCDC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FCFC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FD9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDBC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDCC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDD4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDDC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FDFC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FE9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEBC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FECC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FED4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEDC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FEFC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF04 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF0C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF14 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF1C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF24 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF2C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF34 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF3C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF44 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF4C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF5C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF64 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF6C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF74 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF7C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF84 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF8C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF94 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FF9C DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFA4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFAC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFB4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFBC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFC4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFCC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFD4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFDC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFE4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFEC DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFF4 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $FFFC DEFB $00,$00,$00,$00

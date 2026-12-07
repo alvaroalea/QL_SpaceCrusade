@@ -1,0 +1,90 @@
+# Space Crusade QL - mision 4. Formato y leyenda: doc/campanas.md
+# Se compila con: python3 -I tools/campana.py build campanas/clasica_es build/final
+
+[mision]
+numero = 4
+titulo = Localizar y Rescatar
+objeto = RECIP. CEREBRO
+entidad9 = 
+
+[briefing]
+Localiza el recipiente que
+protege el cerebro de los
+mejores científicos del
+Imperio y devuélvelo al dique.
+
+[secundaria]
+El enemigo ha
+desplegado cinco
+Marinos del Caos,
+un equipo de
+marinos debe
+buscarlos y
+destruirlos.
+
+[reglas]
+# ranuras: entidades iniciales; aparicion: x y ancho alto de la zona donde aparecen aliens; puntos_muerte: tipos 1..7
+# umbral: dano minimo contra el objeto; puntos_*: ver doc/campanas.md
+ranuras = 15
+refuerzos = 5
+aparicion = 10 4 20 20
+puntos_muerte = 1 1 2 2 2 2 3
+umbral = 0
+puntos_objetivo = 0
+puntos_superviviente = 1
+puntos_baja = 0
+puntos_minimos = 80
+puntos_tipo9 = 0
+armadura_tipo9 = 0
+
+[aliens]
+# aliens de cada tipo (1 Gretchin, 2 Orco, 3 Robagenes, 4 Marino Caos, 5 Comandante Caos, 6 Androide, 7 Acorazado, 8 -)
+# segun el numero de grupos de marinos (g1..g3); g0 guarda en el Spectrum los puntos por muerte (informativo)
+g0 = 20  1  1  2  2  2  2  3
+g1 = 28 16  1  4  1  4  1  0
+g2 = 28 16  1  4  1  4  1  0
+g3 = 28 16  1  4  1  4  1  0
+
+[mapa]
+#0         1         2         3         
+#0123456789012345678901234567890123456789
++----+---------------------------------+
+|....|.................................|
+|....|.................................|
+|....d..+----+-dd-+----+----+..+-------+
+|....d..|....|....|....|....|..|.......|
+|....|..|....|....d.1..|....d..d.......|
+|....|..d....|....d....|....d..d.......|
++----+..d....|....|....|....|..|.......|
+|....|..|....|.3..+----+----+..+---+---+
+|....|..+----+....|.........|..|...|...|
+|....d..|....|....d.........|..|...|...|
+|....d..|....|....d.........|..|...d...|
+|....|..|....|....|.........|..d...d...|
+|....|..|....|....|.........|..d...|...|
++----+..+-dd-+----+---dd----+..|...|...|
+|..............................|...|...|
+|..............................+---+---+
++-dd-+-dd-+---dd--+..+------+..|.......|
+|....|....|.......|..|......|..d.......|
+|....|....|.......|..|......|..d.......|
+|....|....|.......|..|......d..|.......|
+|....|....|.......|..|......d..|.......|
++----+-dd-+-------+..|......|..+--dd---+
+|.........|..........|......|..|.......|
+|.........|..........|......|..|.......|
+|.........|..+-dd-+..+------+--+.......|
+|.........|..|....|..|.........|.......|
+|.........|..|....|..|.........|.......|
++--+......|..|....|..|.........|....+--+
+   |......|..|....|..|.........|....|
+   |------+..|....+--+---dd----+-dd-+
+rrrR.........|....|.................Bbbb
+rrrR.........|....d.................Bbbb
+   |-dd-+-dd-+....d..+---dd--+---dd-+
+   |....|....|....|..|.......|......|
++--+....|....|....|..|.......|......+--+
+|.......|....|..+-+YY+-+.....|.........|
+|.......|....|..|  yy  |.....|.........|
+|.......|....|..|  yy  |.....|.........|
++-------+----+--+  yy  +-----+---------+

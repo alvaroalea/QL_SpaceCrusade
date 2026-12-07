@@ -1,0 +1,14227 @@
+  ORG $C000
+
+; reproductor y datos (sin separar)
+  OR A
+  JP Z,$C0D9
+  DEC A
+  JP Z,$C14C
+  DEC A
+  JP Z,$C020
+  DEC A
+  JR Z,$C019
+  DEC A
+  RET Z
+  LD A,$FF
+  LD ($C934),A
+  JP $C138
+  LD HL,$0F02
+  LD ($C936),HL
+  RET
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$CA49
+  ADD HL,DE
+  LD A,(HL)
+  INC HL
+  LD H,(HL)
+  LD L,A
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  LD ($C993),DE
+  EX DE,HL
+  LD C,(HL)
+  INC HL
+  LD B,(HL)
+  INC HL
+  LD ($C985),BC
+  EX DE,HL
+  LD ($C995),DE
+  LD DE,$C997
+  CALL $C0D1
+  XOR A
+  LD ($C9A8),A
+  LD ($C9C4),A
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  LD ($C9D5),DE
+  EX DE,HL
+  LD C,(HL)
+  INC HL
+  LD B,(HL)
+  INC HL
+  LD ($C9C7),BC
+  EX DE,HL
+  LD ($C9D7),DE
+  LD DE,$C9D9
+  CALL $C0D1
+  XOR A
+  LD ($C9EA),A
+  LD ($CA06),A
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  LD ($CA17),DE
+  EX DE,HL
+  LD C,(HL)
+  INC HL
+  LD B,(HL)
+  INC HL
+  LD ($CA09),BC
+  EX DE,HL
+  LD ($CA19),DE
+  LD DE,$CA1B
+  CALL $C0D1
+  XOR A
+  LD ($CA2C),A
+  LD ($CA48),A
+  XOR A
+  LD ($C936),A
+  LD ($C93E),A
+  LD ($C938),A
+  LD ($C934),A
+  LD ($C93A),A
+  LD HL,$C955
+  LD ($C983),HL
+  LD HL,$C96B
+  LD ($C9C5),HL
+  LD HL,$C981
+  LD ($CA07),HL
+  LD HL,$073F
+  CALL $C35A
+  LD HL,$0800
+  CALL $C35A
+  INC H
+  CALL $C35A
+  INC H
+  CALL $C35A
+  LD A,$3F
+  LD ($C933),A
+  RET
+  XOR A
+  LD B,$07
+  LD (DE),A
+  INC DE
+  DJNZ $C0D4
+  RET
+  LD A,($C934)
+  OR A
+  JP M,$C137
+  LD A,($C93A)
+  OR A
+  JP NZ,$C102
+  LD IX,$C983
+  CALL $C365
+  LD IX,$C9C5
+  CALL $C365
+  LD IX,$CA07
+  CALL $C365
+  LD A,($C939)
+  LD ($C93A),A
+  LD IX,$C983
+  CALL $C1D1
+  LD A,($645A)
+  CP $01
+  CALL Z,$C236
+  LD IX,$C9C5
+  CALL $C1D1
+  LD A,($645A)
+  CP $01
+  CALL Z,$C236
+  LD IX,$CA07
+  CALL $C1D1
+  LD A,($645A)
+  CP $01
+  CALL Z,$C236
+  LD HL,$C93A
+  DEC (HL)
+  CALL $C166
+  RET
+  RET
+  LD HL,$0800
+  CALL $C35A
+  INC H
+  CALL $C35A
+  INC H
+  CALL $C35A
+  LD HL,$073F
+  JP $C35A
+  LD A,($C934)
+  OR A
+  RET M
+  LD IX,$C983
+  CALL $C236
+  LD IX,$C9C5
+  CALL $C236
+  LD IX,$CA07
+  CALL $C236
+  LD A,($C933)
+  LD E,A
+  LD A,E
+  LD ($C933),A
+  LD A,($C933)
+  LD H,$07
+  CALL $C35B
+  LD IX,$C983
+  CALL $C188
+  LD IX,$C9C5
+  CALL $C188
+  LD IX,$CA07
+  LD A,(IX+$41)
+  OR A
+  JP Z,$C197
+  LD H,(IX+$1D)
+  XOR A
+  LD ($C93F),A
+  RET
+  LD A,(IX+$3D)
+  LD H,(IX+$1B)
+  CALL $C35B
+  LD A,(IX+$3E)
+  INC H
+  CALL $C35B
+  LD H,(IX+$1D)
+  LD A,(IX+$40)
+  CALL $C35B
+  LD A,(IX+$19)
+  OR A
+  JP Z,$C1BA
+  JP $C1C4
+  LD A,(IX+$1A)
+  OR A
+  RET Z
+  LD A,(IX+$3A)
+  OR A
+  RET Z
+  LD A,(IX+$40)
+  LD ($C93F),A
+  LD A,(IX+$38)
+  LD ($C940),A
+  RET
+  BIT 0,(IX+$17)
+  JP Z,$C1ED
+  LD A,(IX+$2E)
+  OR A
+  JP NZ,$C1EA
+  RES 0,(IX+$17)
+  SET 1,(IX+$17)
+  JP $C1ED
+  DEC (IX+$2E)
+  BIT 0,(IX+$15)
+  JP Z,$C236
+  LD A,(IX+$26)
+  OR A
+  JP Z,$C201
+  DEC (IX+$26)
+  JP $C236
+  LD L,(IX+$29)
+  LD H,(IX+$2A)
+  LD E,(IX+$2B)
+  LD D,(IX+$2C)
+  LD C,(IX+$27)
+  LD B,(IX+$28)
+  ADD HL,BC
+  PUSH HL
+  AND A
+  SBC HL,DE
+  POP HL
+  BIT 1,(IX+$15)
+  JP Z,$C226
+  JP NC,$C229
+  JP $C22A
+  JP NC,$C22A
+  EX DE,HL
+  LD (IX+$29),L
+  LD (IX+$2A),H
+  LD (IX+$3D),L
+  LD (IX+$3E),H
+  LD A,(IX+$1A)
+  OR A
+  JP Z,$C24F
+  LD A,(IX+$3A)
+  OR A
+  JP NZ,$C24C
+  LD HL,$C933
+  LD A,(IX+$22)
+  OR (HL)
+  LD (HL),A
+  DEC (IX+$3A)
+  LD A,(IX+$18)
+  OR A
+  JP Z,$C29E
+  LD L,(IX+$06)
+  LD H,(IX+$07)
+  LD A,(HL)
+  INC HL
+  CP $80
+  JP Z,$C29E
+  CP $81
+  JP NZ,$C27B
+  LD E,(HL)
+  LD D,$00
+  LD L,(IX+$0C)
+  LD H,(IX+$0D)
+  ADD HL,DE
+  LD (IX+$06),L
+  LD (IX+$07),H
+  JP $C25C
+  LD (IX+$06),L
+  LD (IX+$07),H
+  ADD A,(IX+$37)
+  LD (IX+$37),A
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$C7B3
+  ADD HL,DE
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  LD (IX+$29),E
+  LD (IX+$2A),D
+  LD (IX+$3D),E
+  LD (IX+$3E),D
+  LD A,(IX+$19)
+  OR A
+  JP Z,$C2E0
+  LD L,(IX+$08)
+  LD H,(IX+$09)
+  LD A,(HL)
+  INC HL
+  CP $80
+  JP Z,$C2E0
+  CP $81
+  JP NZ,$C2C9
+  LD E,(HL)
+  LD D,$00
+  LD L,(IX+$0E)
+  LD H,(IX+$0F)
+  ADD HL,DE
+  LD (IX+$08),L
+  LD (IX+$09),H
+  JR $C2AB
+  LD (IX+$08),L
+  LD (IX+$09),H
+  ADD A,(IX+$38)
+  LD (IX+$38),A
+  LD E,A
+  LD D,$00
+  LD HL,$C873
+  ADD HL,DE
+  LD A,(HL)
+  LD (IX+$3F),A
+  BIT 1,(IX+$17)
+  JP Z,$C327
+  LD A,(IX+$33)
+  OR A
+  JP Z,$C2F4
+  DEC (IX+$33)
+  JP $C327
+  LD A,(IX+$34)
+  XOR (IX+$30)
+  LD (IX+$34),A
+  LD E,A
+  LD D,$00
+  LD L,(IX+$29)
+  LD H,(IX+$2A)
+  LD A,(IX+$15)
+  OR A
+  JP Z,$C318
+  BIT 2,(IX+$15)
+  JP Z,$C318
+  ADD HL,DE
+  JP $C31B
+  AND A
+  SBC HL,DE
+  LD (IX+$3D),L
+  LD (IX+$3E),H
+  LD A,(IX+$32)
+  LD (IX+$33),A
+  LD A,(IX+$14)
+  OR A
+  RET Z
+  LD A,(IX+$36)
+  OR A
+  JP NZ,$C356
+  LD L,(IX+$0A)
+  LD H,(IX+$0B)
+  LD A,(HL)
+  INC HL
+  CP $FF
+  RET Z
+  LD (IX+$36),A
+  LD A,(HL)
+  INC HL
+  CP (IX+$1E)
+  JP C,$C34C
+  LD A,(IX+$1E)
+  LD (IX+$40),A
+  LD (IX+$0A),L
+  LD (IX+$0B),H
+  RET
+  DEC (IX+$36)
+  RET
+  LD A,L
+  LD BC,$FFFD
+  OUT (C),H
+  LD B,$BF
+  OUT (C),A
+  RET
+  LD A,(IX+$25)
+  OR A
+  CALL Z,$C370
+  DEC (IX+$25)
+  RET
+  LD L,(IX+$04)
+  LD H,(IX+$05)
+  LD (IX+$0A),L
+  LD (IX+$0B),H
+  LD L,(IX+$0C)
+  LD H,(IX+$0D)
+  LD (IX+$06),L
+  LD (IX+$07),H
+  LD L,(IX+$0E)
+  LD H,(IX+$0F)
+  LD (IX+$08),L
+  LD (IX+$09),H
+  LD A,(IX+$2D)
+  LD (IX+$2E),A
+  LD A,(IX+$16)
+  LD (IX+$17),A
+  LD A,(IX+$39)
+  LD (IX+$3A),A
+  LD A,(IX+$1A)
+  OR A
+  JP Z,$C3BB
+  LD HL,$C933
+  LD A,(IX+$21)
+  AND (HL)
+  LD (HL),A
+  LD A,(IX+$3B)
+  LD (IX+$3F),A
+  LD (IX+$15),$00
+  LD (IX+$38),$00
+  LD L,(IX+$00)
+  LD H,(IX+$01)
+  PUSH HL
+  POP IY
+  LD L,(IX+$02)
+  LD H,(IX+$03)
+  LD A,(HL)
+  INC HL
+  CP $60
+  JP C,$C6BC
+  CP $FF
+  JP Z,$C43B
+  CP $65
+  JP Z,$C6B4
+  JP NC,$C408
+  CP $64
+  JR NZ,$C3F2
+  LD A,(HL)
+  INC HL
+  LD (IX+$23),A
+  JP $C3D2
+  CP $61
+  JP Z,$C673
+  CP $60
+  JP Z,$C687
+  CP $62
+  JP Z,$C6A2
+  LD A,(HL)
+  INC HL
+  LD H,(HL)
+  LD L,A
+  JP $C3D2
+  CP $C0
+  JP NC,$C415
+  SUB $7F
+  LD (IX+$24),A
+  JP $C3D2
+  CP $E0
+  JP C,$C549
+  JP Z,$C48B
+  CP $F0
+  JP NC,$C433
+  LD B,A
+  LD A,($C93E)
+  OR A
+  JP M,$C3D2
+  LD A,B
+  SUB $E0
+  LD (IX+$1E),A
+  JP $C3D2
+  SUB $EF
+  LD ($C939),A
+  JP $C3D2
+  LD A,(IY+$00)
+  OR (IY+$01)
+  JP Z,$C451
+  LD L,(IY+$00)
+  LD H,(IY+$01)
+  INC IY
+  INC IY
+  JP $C3D2
+  LD L,(IX+$12)
+  LD H,(IX+$13)
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  LD A,D
+  OR E
+  JP Z,$C471
+  LD A,D
+  AND E
+  CP $FF
+  JP Z,$C485
+  LD (IX+$12),L
+  LD (IX+$13),H
+  EX DE,HL
+  JP $C3D2
+  LD L,(IX+$10)
+  LD H,(IX+$11)
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  LD (IX+$12),L
+  LD (IX+$13),H
+  EX DE,HL
+  JP $C3D2
+  LD A,$FF
+  LD ($C934),A
+  RET
+  LD B,(HL)
+  INC HL
+  LD A,(HL)
+  LD ($C4EC),A
+  INC HL
+  LD A,(HL)
+  LD ($C4DB),A
+  PUSH AF
+  INC HL
+  PUSH HL
+  SET 0,(IX+$15)
+  LD A,B
+  LD ($C4B8),A
+  AND $0F
+  LD ($C4CA),A
+  LD E,A
+  LD D,$00
+  LD BC,($C939)
+  LD B,$00
+  LD A,$08
+  CALL $C799
+  LD (IX+$26),C
+  LD A,$00
+  RRCA
+  RRCA
+  RRCA
+  RRCA
+  AND $0F
+  XOR $0F
+  INC A
+  LD C,A
+  LD B,$00
+  PUSH BC
+  LD A,(IX+$24)
+  SUB $00
+  LD E,A
+  LD D,$00
+  LD BC,($C939)
+  LD B,$00
+  LD A,$08
+  CALL $C799
+  PUSH BC
+  LD A,$00
+  ADD A,(IX+$23)
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$C7B3
+  ADD HL,DE
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  PUSH DE
+  LD A,$00
+  ADD A,(IX+$23)
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$C7B3
+  ADD HL,DE
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  LD (IX+$2B),E
+  LD (IX+$2C),D
+  POP HL
+  RES 1,(IX+$15)
+  PUSH HL
+  AND A
+  SBC HL,DE
+  POP HL
+  JP NC,$C513
+  EX DE,HL
+  SET 1,(IX+$15)
+  AND A
+  SBC HL,DE
+  LD B,H
+  LD C,L
+  LD A,B
+  OR C
+  JR NZ,$C51F
+  LD BC,$0001
+  POP DE
+  CALL $C778
+  LD A,B
+  OR C
+  JR NZ,$C52A
+  LD BC,$0001
+  POP DE
+  LD A,$0C
+  CALL $C799
+  BIT 1,(IX+$15)
+  JR NZ,$C53E
+  LD HL,$0000
+  AND A
+  SBC HL,BC
+  LD B,H
+  LD C,L
+  LD (IX+$27),C
+  LD (IX+$28),B
+  POP HL
+  POP AF
+  JP $C6BC
+  PUSH HL
+  PUSH IY
+  EX AF,AF'
+  XOR A
+  LD ($C636),A
+  EX AF,AF'
+  SUB $C0
+  LD (IX+$3C),A
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$CA4B
+  ADD HL,DE
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  PUSH DE
+  POP IY
+  LD HL,$C933
+  LD A,(IY+$06)
+  OR (IY+$07)
+  JP NZ,$C5A7
+  LD A,(IY+$00)
+  OR (IY+$01)
+  JP Z,$C5A7
+  LD (IX+$1A),$FF
+  LD A,(IY+$00)
+  LD (IX+$39),A
+  LD (IX+$3A),A
+  LD E,(IY+$01)
+  LD D,$00
+  LD HL,$C873
+  ADD HL,DE
+  LD C,(HL)
+  LD HL,$C933
+  LD A,(IX+$21)
+  AND (HL)
+  LD (HL),A
+  LD (IX+$3F),C
+  LD (IX+$3B),C
+  LD A,$01
+  LD ($C636),A
+  JP $C5AB
+  LD (IX+$1A),$00
+  LD A,(IY+$02)
+  OR (IY+$03)
+  JP NZ,$C5BB
+  RES 0,(IX+$16)
+  JP $C5E6
+  SET 0,(IX+$16)
+  SET 0,(IX+$17)
+  LD A,(IY+$02)
+  LD C,A
+  AND $0F
+  LD (IX+$32),A
+  LD (IX+$33),A
+  LD A,C
+  RRCA
+  RRCA
+  RRCA
+  RRCA
+  AND $0F
+  LD (IX+$2F),A
+  LD A,(IY+$03)
+  LD (IX+$2D),A
+  LD (IX+$2E),A
+  LD (IX+$34),$00
+  LD E,(IY+$04)
+  LD D,(IY+$05)
+  LD A,D
+  OR E
+  JP Z,$C609
+  LD (IX+$06),E
+  LD (IX+$07),D
+  LD (IX+$0C),E
+  LD (IX+$0D),D
+  LD (IX+$18),$FF
+  LD A,(IX+$1F)
+  AND (HL)
+  LD (HL),A
+  JP $C612
+  LD A,(IX+$20)
+  OR (HL)
+  LD (HL),A
+  LD (IX+$18),$00
+  LD E,(IY+$06)
+  LD D,(IY+$07)
+  LD A,D
+  OR E
+  JP Z,$C635
+  LD (IX+$08),E
+  LD (IX+$09),D
+  LD (IX+$0E),E
+  LD (IX+$0F),D
+  LD (IX+$19),$FF
+  LD A,(IX+$21)
+  AND (HL)
+  LD (HL),A
+  JP $C644
+  LD A,$00
+  OR A
+  JP NZ,$C640
+  LD A,(IX+$22)
+  OR (HL)
+  LD (HL),A
+  LD (IX+$19),$00
+  LD E,(IY+$08)
+  LD D,(IY+$09)
+  LD A,D
+  OR E
+  JP Z,$C665
+  LD (IX+$04),E
+  LD (IX+$05),D
+  LD (IX+$0A),E
+  LD (IX+$0B),D
+  LD (IX+$14),$FF
+  POP IY
+  POP HL
+  JP $C3D2
+  LD (IX+$40),$00
+  LD (IX+$14),$00
+  POP IY
+  POP HL
+  JP $C3D2
+  LD A,(HL)
+  INC HL
+  DEC IY
+  DEC IY
+  DEC IY
+  LD (IY+$00),A
+  LD (IY+$01),L
+  LD (IY+$02),H
+  JP $C3D2
+  DEC (IY+$00)
+  JP Z,$C699
+  JP M,$C699
+  LD L,(IY+$01)
+  LD H,(IY+$02)
+  JP $C3D2
+  INC IY
+  INC IY
+  INC IY
+  JP $C3D2
+  LD E,(HL)
+  INC HL
+  LD D,(HL)
+  INC HL
+  DEC IY
+  DEC IY
+  LD (IY+$00),L
+  LD (IY+$01),H
+  EX DE,HL
+  JP $C3D2
+  LD A,$FF
+  LD ($C938),A
+  JP $C3D2
+  PUSH HL
+  LD (IX+$36),$00
+  ADD A,(IX+$23)
+  LD (IX+$37),A
+  ADD A,A
+  LD E,A
+  LD D,$00
+  LD HL,$C7B3
+  ADD HL,DE
+  SRL E
+  LD A,(HL)
+  INC HL
+  LD H,(HL)
+  LD L,A
+  LD (IX+$29),L
+  LD (IX+$2A),H
+  LD (IX+$3D),L
+  LD (IX+$3E),H
+  LD A,(IX+$19)
+  OR A
+  JP Z,$C6F3
+  LD HL,$C873
+  ADD HL,DE
+  LD A,(HL)
+  LD (IX+$3F),A
+  LD (IX+$38),E
+  LD A,(IX+$24)
+  LD (IX+$25),A
+  LD A,(IX+$16)
+  OR A
+  JP Z,$C73F
+  LD (IX+$34),$00
+  LD C,(IX+$2F)
+  LD A,E
+  CP $3C
+  LD A,$42
+  JP NC,$C718
+  LD HL,$C8D3
+  ADD HL,DE
+  LD A,(HL)
+  OR A
+  JP Z,$C73C
+  LD E,A
+  AND $0F
+  JP Z,$C73C
+  LD B,A
+  LD A,E
+  BIT 7,A
+  JP NZ,$C736
+  BIT 6,A
+  JP NZ,$C730
+  SLA C
+  DJNZ $C72A
+  JR $C73C
+  SRL C
+  DJNZ $C730
+  JR $C73C
+  LD A,C
+  CP B
+  JP C,$C73C
+  LD C,B
+  LD (IX+$30),C
+  POP HL
+  LD (IX+$02),L
+  LD (IX+$03),H
+  PUSH IY
+  POP HL
+  LD (IX+$00),L
+  LD (IX+$01),H
+  RET
+  LD A,($C933)
+  AND (IX+$1F)
+  LD ($C933),A
+  RET
+  LD A,($C933)
+  AND (IX+$21)
+  LD ($C933),A
+  RET
+  LD A,($C933)
+  OR (IX+$20)
+  LD ($C933),A
+  RET
+  LD A,($C933)
+  OR (IX+$22)
+  LD ($C933),A
+  RET
+  PUSH HL
+  LD HL,$0000
+  LD A,$10
+  EX AF,AF'
+  SLA C
+  RL B
+  ADC HL,HL
+  LD A,H
+  CP D
+  JP NZ,$C78C
+  LD A,L
+  CP E
+  JP C,$C792
+  SBC HL,DE
+  INC BC
+  EX AF,AF'
+  DEC A
+  JP NZ,$C77E
+  POP HL
+  RET
+  PUSH DE
+  PUSH HL
+  LD HL,$0000
+  SRL D
+  RR E
+  JP NC,$C7A6
+  ADD HL,BC
+  SLA C
+  RL B
+  DEC A
+  JP NZ,$C79E
+  LD B,H
+  LD C,L
+  POP HL
+  POP DE
+  RET
+  RST $28
+  LD C,$18
+  LD C,$4D
+  DEC C
+  ADC A,(HL)
+  INC C
+  JP C,$2F0B
+  DEC BC
+  ADC A,A
+  LD A,(BC)
+  RST $30
+  ADD HL,BC
+  LD L,B
+  ADD HL,BC
+  POP HL
+  EX AF,AF'
+  LD H,C
+  EX AF,AF'
+  JP (HL)
+  RLCA
+  LD (HL),A
+  RLCA
+  INC C
+  RLCA
+  AND A
+  LD B,$47
+  LD B,$ED
+  DEC B
+  SBC A,B
+  DEC B
+  LD B,A
+  DEC B
+  CALL M,$B404
+  INC B
+  LD (HL),B
+  INC B
+  LD SP,$F404
+  INC BC
+  CP H
+  INC BC
+  ADD A,(HL)
+  INC BC
+  LD D,E
+  INC BC
+  INC H
+  INC BC
+  OR $02
+  CALL Z,$A402
+  LD (BC),A
+  LD A,(HL)
+  LD (BC),A
+  LD E,D
+  LD (BC),A
+  JR C,$C7F9
+  JR $C7FB
+  JP M,$DE01
+  LD BC,$01C3
+  XOR D
+  LD BC,$0192
+  LD A,E
+  LD BC,$0166
+  LD D,D
+  LD BC,$013F
+  DEC L
+  LD BC,$011C
+  INC C
+  LD BC,$00FD
+  RST $28
+  NOP
+  POP HL
+  NOP
+  PUSH DE
+  NOP
+  RET
+  NOP
+  CP (HL)
+  NOP
+  OR E
+  NOP
+  XOR C
+  NOP
+  SBC A,A
+  NOP
+  SUB (HL)
+  NOP
+  ADC A,(HL)
+  NOP
+  ADD A,(HL)
+  NOP
+  LD A,A
+  NOP
+  LD (HL),A
+  NOP
+  LD (HL),C
+  NOP
+  LD L,D
+  NOP
+  LD H,H
+  NOP
+  LD E,A
+  NOP
+  LD E,C
+  NOP
+  LD D,H
+  NOP
+  LD D,B
+  NOP
+  LD C,E
+  NOP
+  LD B,A
+  NOP
+  LD B,E
+  NOP
+  CCF
+  NOP
+  INC A
+  NOP
+  JR C,$C847
+  DEC (HL)
+  NOP
+  LD ($2F00),A
+  NOP
+  DEC L
+  NOP
+  LD HL,($2800)
+  NOP
+  LD H,$00
+  INC H
+  NOP
+  LD ($2000),HL
+  NOP
+  LD E,$00
+  INC E
+  NOP
+  DEC DE
+  NOP
+  ADD HL,DE
+  NOP
+  JR $C865
+  LD D,$00
+  DEC D
+  NOP
+  INC D
+  NOP
+  INC DE
+  NOP
+  LD (DE),A
+  NOP
+  LD DE,$1000
+  NOP
+  RRA
+  RRA
+  RRA
+  LD E,$1E
+  LD E,$1D
+  DEC E
+  DEC E
+  INC E
+  INC E
+  INC E
+  DEC DE
+  DEC DE
+  DEC DE
+  LD A,(DE)
+  LD A,(DE)
+  LD A,(DE)
+  ADD HL,DE
+  ADD HL,DE
+  ADD HL,DE
+  JR $C8A2
+  JR $C8A3
+  RLA
+  RLA
+  LD D,$16
+  LD D,$15
+  DEC D
+  DEC D
+  INC D
+  INC D
+  INC D
+  INC DE
+  INC DE
+  INC DE
+  LD (DE),A
+  LD (DE),A
+  LD (DE),A
+  LD DE,$1111
+  DJNZ $C8B2
+  DJNZ $C8B3
+  RRCA
+  RRCA
+  LD C,$0E
+  LD C,$0D
+  DEC C
+  DEC C
+  INC C
+  INC C
+  INC C
+  DEC BC
+  DEC BC
+  DEC BC
+  LD A,(BC)
+  LD A,(BC)
+  LD A,(BC)
+  ADD HL,BC
+  ADD HL,BC
+  ADD HL,BC
+  EX AF,AF'
+  EX AF,AF'
+  EX AF,AF'
+  RLCA
+  RLCA
+  RLCA
+  LD B,$06
+  LD B,$05
+  DEC B
+  DEC B
+  INC B
+  INC B
+  INC B
+  INC BC
+  INC BC
+  INC BC
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD BC,$0101
+  NOP
+  NOP
+  NOP
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  INC BC
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD (BC),A
+  LD BC,$0101
+  LD BC,$0101
+  LD BC,$0101
+  LD BC,$0101
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  ADC A,(HL)
+  ADC A,(HL)
+  ADC A,H
+  ADC A,H
+  ADC A,E
+  ADC A,E
+  ADC A,D
+  ADC A,D
+  ADC A,C
+  LD B,C
+  LD B,C
+  LD B,C
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  LD B,D
+  CCF
+  LD BC,$0101
+  NOP
+  LD BC,$0106
+  LD BC,$0101
+  LD BC,$0000
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD BC,$0F08
+  CP $01
+  RST $30
+  EX AF,AF'
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD (BC),A
+  INC BC
+  ADD HL,BC
+  RRCA
+  DEFB $FD
+  LD (BC),A
+  RST $28
+  DJNZ $C9E9
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  LD BC,$0100
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  INC B
+  DEC B
+  LD A,(BC)
+  RRCA
+  EI
+  INC B
+  RST $18
+  JR NZ,$CA2B
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  RET NZ
+  CALL Z,$CA6B
+  LD (HL),L
+  JP Z,$CA7F
+  ADC A,C
+  JP Z,$CA93
+  SBC A,L
+  JP Z,$CAA7
+  OR C
+  JP Z,$CABB
+  PUSH BC
+  JP Z,$CACF
+  EXX
+  JP Z,$CAE3
+  DEFB $ED,$CA
+  RST $30
+  JP Z,$CB01
+  NOP
+  NOP
+  NOP
+  NOP
+  LD H,D
+  CALL Z,$0000
+  DEC BC
+  RLC B
+  NOP
+  NOP
+  NOP
+  LD H,D
+  CALL Z,$CCB2
+  DJNZ $CA4A
+  NOP
+  NOP
+  LD B,H
+  RLCA
+  LD L,B
+  CALL Z,$0000
+  CPL
+  RLC B
+  NOP
+  JR Z,$CA8D
+  LD L,L
+  CALL Z,$0000
+  JR C,$CA5E
+  NOP
+  NOP
+  NOP
+  NOP
+  LD (HL),D
+  CALL Z,$0000
+  LD E,C
+  RLC B
+  NOP
+  NOP
+  NOP
+  LD A,B
+  CALL Z,$0000
+  LD A,D
+  RLC B
+  NOP
+  NOP
+  NOP
+  LD A,L
+  CALL Z,$0000
+  SBC A,C
+  RLC B
+  NOP
+  NOP
+  NOP
+  LD A,B
+  CALL Z,$0000
+  CP H
+  RLC B
+  NOP
+  NOP
+  RLCA
+  ADC A,B
+  CALL Z,$0000
+  CP H
+  RLC B
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  OR (HL)
+  CALL Z,$CBFC
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  LD BC,$2848
+  NOP
+  SUB L
+  CALL Z,$0000
+  JR C,$CAAE
+  NOP
+  NOP
+  JR Z,$CAE7
+  SUB L
+  CALL Z,$CCB2
+  JR C,$CAB8
+  LD BC,$2848
+  NOP
+  LD L,L
+  CALL Z,$0000
+  JR C,$CAC2
+  NOP
+  NOP
+  NOP
+  NOP
+  LD A,B
+  CALL Z,$0000
+  LD E,C
+  RLC B
+  NOP
+  NOP
+  NOP
+  XOR C
+  CALL Z,$0000
+  LD B,E
+  CALL Z,$0F06
+  LD BC,$FF00
+  LD (BC),A
+  RRCA
+  LD BC,$010D
+  INC C
+  LD BC,$010B
+  LD A,(BC)
+  LD BC,$0109
+  EX AF,AF'
+  LD BC,$0107
+  LD B,$01
+  DEC B
+  LD BC,$0104
+  INC BC
+  LD BC,$0102
+  LD BC,$0001
+  RST $38
+  INC B
+  RRCA
+  LD A,(BC)
+  LD C,$0A
+  DEC C
+  LD BC,$FF0C
+  LD B,$0F
+  LD B,$0E
+  LD B,$0D
+  LD B,$02
+  LD B,$0B
+  LD B,$0A
+  LD B,$09
+  LD B,$08
+  INC C
+  RLCA
+  INC C
+  LD B,$0C
+  DEC B
+  INC C
+  INC B
+  INC C
+  INC BC
+  INC C
+  LD (BC),A
+  INC C
+  LD BC,$000C
+  RST $38
+  INC HL
+  RRCA
+  INC HL
+  LD C,$23
+  DEC C
+  INC HL
+  INC C
+  INC HL
+  DEC BC
+  INC HL
+  LD A,(BC)
+  ADD HL,DE
+  ADD HL,BC
+  ADD HL,DE
+  EX AF,AF'
+  ADD HL,DE
+  RLCA
+  ADD HL,DE
+  LD B,$19
+  DEC B
+  ADD HL,DE
+  INC B
+  ADD HL,DE
+  INC BC
+  ADD HL,DE
+  LD (BC),A
+  ADD HL,DE
+  LD BC,$0019
+  RST $38
+  LD A,(BC)
+  LD C,$0A
+  DEC C
+  LD A,(BC)
+  INC C
+  DEC B
+  DEC BC
+  DEC B
+  LD A,(BC)
+  DEC B
+  ADD HL,BC
+  DEC B
+  EX AF,AF'
+  DEC B
+  RLCA
+  DEC B
+  LD B,$05
+  DEC B
+  DEC B
+  INC B
+  DEC B
+  INC BC
+  DEC B
+  LD (BC),A
+  DEC B
+  LD BC,$0001
+  RST $38
+  INC D
+  LD A,(BC)
+  INC D
+  DEC BC
+  INC D
+  INC C
+  INC D
+  DEC C
+  INC D
+  LD C,$2D
+  RRCA
+  ADD HL,DE
+  LD C,$19
+  DEC C
+  ADD HL,DE
+  INC C
+  ADD HL,DE
+  DEC BC
+  ADD HL,DE
+  LD A,(BC)
+  ADD HL,DE
+  ADD HL,BC
+  ADD HL,DE
+  EX AF,AF'
+  ADD HL,DE
+  RLCA
+  ADD HL,DE
+  LD B,$19
+  DEC B
+  LD BC,$FF00
+  LD BC,$010F
+  LD C,$01
+  DEC C
+  LD BC,$010C
+  DEC BC
+  LD BC,$010A
+  ADD HL,BC
+  LD BC,$0108
+  RLCA
+  LD BC,$0106
+  DEC B
+  LD BC,$0103
+  LD (BC),A
+  LD BC,$0101
+  NOP
+  RST $38
+  LD BC,$010F
+  LD C,$01
+  DEC C
+  LD BC,$010C
+  DEC BC
+  LD BC,$010A
+  ADD HL,BC
+  LD BC,$0108
+  RLCA
+  LD BC,$0106
+  DEC B
+  LD BC,$0104
+  INC BC
+  LD BC,$0101
+  LD BC,$0001
+  RST $38
+  LD BC,$010D
+  NOP
+  RST $38
+  LD D,B
+  RRCA
+  LD D,B
+  LD C,$50
+  DEC C
+  LD D,B
+  INC C
+  LD D,B
+  DEC BC
+  LD D,B
+  LD A,(BC)
+  LD D,B
+  ADD HL,BC
+  LD D,B
+  EX AF,AF'
+  LD B,(HL)
+  RLCA
+  INC A
+  LD B,$32
+  DEC B
+  JR Z,$CC1D
+  LD E,$03
+  INC D
+  LD (BC),A
+  LD A,(BC)
+  LD BC,$0001
+  RST $38
+  ADD HL,DE
+  RRCA
+  DEC DE
+  LD C,$14
+  DEC C
+  INC D
+  INC C
+  INC D
+  DEC BC
+  INC D
+  LD A,(BC)
+  INC D
+  ADD HL,BC
+  INC D
+  EX AF,AF'
+  INC D
+  RLCA
+  INC D
+  LD B,$14
+  DEC B
+  INC D
+  INC B
+  INC D
+  INC BC
+  INC D
+  LD (BC),A
+  LD A,(BC)
+  LD BC,$0001
+  RST $38
+  DEC B
+  RRCA
+  DEC B
+  LD C,$05
+  DEC C
+  DEC B
+  INC C
+  DEC B
+  LD A,(BC)
+  DEC B
+  ADD HL,BC
+  DEC B
+  EX AF,AF'
+  DEC B
+  RLCA
+  DEC B
+  LD B,$05
+  DEC B
+  DEC B
+  INC B
+  DEC B
+  INC BC
+  DEC B
+  LD (BC),A
+  DEC B
+  LD BC,$0001
+  RST $38
+  CALL M,$0081
+  RST $38
+  ADD A,C
+  NOP
+  CP $01
+  LD BC,$8000
+  RET M
+  CALL M,$8100
+  LD (BC),A
+  INC C
+  NOP
+  INC C
+  CALL P,$0181
+  RRCA
+  INC C
+  CALL P,$0181
+  RRCA
+  INC C
+  ADD A,B
+  INC C
+  NOP
+  INC BC
+  INC B
+  DEC B
+  CALL P,$0181
+  DEC DE
+  RET PE
+  INC C
+  CALL P,$0281
+  NOP
+  INC BC
+  INC B
+  DEC B
+  CALL P,$0081
+  CALL M,$FCFC
+  CALL M,$FCFC
+  CALL M,$FCFC
+  CALL M,$FCFC
+  JR NC,$CC23
+  INC C
+  NOP
+  CALL P,$8100
+  NOP
+  RRCA
+  INC C
+  CALL P,$0181
+  LD B,B
+  RET P
+  ADD A,C
+  LD BC,$F818
+  ADD A,C
+  LD BC,$0001
+  RST $38
+  NOP
+  RST $38
+  NOP
+  LD BC,$8100
+  NOP
+  ADD A,$CC
+  CP $CC
+  LD (HL),$CD
+  LD (HL),D
+  CALL $CD77
+  JP M,$85CD
+  ADC A,$F8
+  ADC A,$A1
+  RST $08
+  ADD A,H
+  RET NC
+  RET M
+  ADC A,$A1
+  RST $08
+  ADD A,H
+  RET NC
+  RET M
+  ADC A,$F8
+  ADC A,$F8
+  ADC A,$39
+  JP NC,$D325
+  EI
+  OUT ($FB),A
+  OUT ($6F),A
+  CALL NC,$D3FB
+  SBC A,$D4
+  RET M
+  ADC A,$F8
+  ADC A,$39
+  JP NC,$D325
+  INC E
+  CALL NC,$D41C
+  LD L,(HL)
+  CALL $0000
+  LD (HL),D
+  CALL $CDBB
+  LD HL,($A6CE)
+  ADC A,$39
+  RST $08
+  JP PO,$EECF
+  RET NC
+  ADD HL,SP
+  RST $08
+  JP PO,$EECF
+  RET NC
+  ADC A,C
+  POP DE
+  ADC A,A
+  POP DE
+  ADC A,A
+  POP DE
+  LD A,D
+  JP NC,$D380
+  INC E
+  CALL NC,$D420
+  SUB B
+  CALL NC,$D4A3
+  CP D
+  CALL NC,$D18F
+  ADC A,A
+  POP DE
+  LD A,D
+  JP NC,$D380
+  SBC A,$D5
+  DEC HL
+  SUB $6E
+  CALL $0000
+  LD (HL),D
+  CALL $CDE4
+  DEC SP
+  ADC A,$60
+  ADC A,$AF
+  ADC A,$58
+  RST $08
+  RST $38
+  RST $08
+  XOR A
+  ADC A,$58
+  RST $08
+  RST $38
+  RST $08
+  INC B
+  POP DE
+  INC B
+  POP DE
+  INC B
+  POP DE
+  OR H
+  POP DE
+  AND B
+  JP NC,$D3B5
+  OR L
+  OUT ($29),A
+  CALL NC,$D3B5
+  RRA
+  PUSH DE
+  INC B
+  POP DE
+  INC B
+  POP DE
+  OR H
+  POP DE
+  AND B
+  JP NC,$D5A4
+  CPL
+  SUB $6E
+  CALL $0000
+  JP Z,$24BF
+  RST $38
+  PUSH AF
+  RST $28
+  LD H,H
+  NOP
+  RST $38
+  POP BC
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  ADD A,C
+  INC H
+  ADD A,E
+  INC H
+  POP BC
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  ADD A,C
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  ADD A,D
+  INC H
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  ADD A,C
+  INC H
+  INC H
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  ADD A,D
+  INC H
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  RST $38
+  CALL NZ,$158B
+  ADD A,E
+  INC DE
+  ADC A,E
+  DEC D
+  ADD A,C
+  INC DE
+  INC DE
+  ADD A,E
+  DEC D
+  ADD A,D
+  LD HL,$1F81
+  ADD A,B
+  LD HL,$1C81
+  ADD A,B
+  LD A,(DE)
+  INC E
+  ADD A,C
+  JR $CD58
+  DEC D
+  ADD A,D
+  LD HL,$1F81
+  ADD A,B
+  LD HL,$1C81
+  ADD A,B
+  LD A,(DE)
+  INC E
+  ADD A,C
+  JR $CDE3
+  JP Z,$249F
+  JP $2181
+  DEC L
+  LD HL,$212D
+  DEC L
+  LD HL,$212D
+  DEC L
+  LD HL,$212D
+  DEC L
+  LD HL,$FF2D
+  LD H,C
+  INC BC
+  RET NZ
+  ADD A,B
+  INC H
+  POP BC
+  INC H
+  INC H
+  INC H
+  RET NZ
+  ADD A,C
+  INC H
+  POP BC
+  INC H
+  LD H,B
+  RET NZ
+  ADD A,B
+  INC H
+  POP BC
+  INC H
+  INC H
+  INC H
+  ADD A,C
+  INC H
+  ADD A,B
+  INC H
+  INC H
+  LD H,C
+  LD B,$C0
+  ADD A,B
+  INC H
+  RET
+  INC A
+  LD B,E
+  INC A
+  LD H,B
+  POP BC
+  ADD A,B
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  INC H
+  RST $38
+  LD H,C
+  LD (BC),A
+  CALL NZ,$1589
+  ADD A,C
+  LD HL,$1F80
+  INC E
+  ADD A,C
+  LD A,(DE)
+  LD H,B
+  CALL NZ,$159F
+  RST $38
+  LD H,C
+  LD (BC),A
+  JP $2181
+  DEC L
+  LD HL,$212D
+  DEC L
+  ADD A,B
+  DEC HL
+  JR Z,$CDCA
+  LD H,$60
+  LD H,C
+  LD (BC),A
+  ADD A,B
+  LD HL,$212D
+  LD HL,$212D
+  LD HL,$212D
+  DEC L
+  DEC L
+  LD HL,$212D
+  DEC L
+  LD HL,$FF60
+  LD H,C
+  INC B
+  RES 0,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  DEC L
+  JP $6021
+  RST $38
+  PUSH BC
+  ADD A,C
+  LD E,$1E
+  INC E
+  ADD HL,DE
+  INC E
+  INC E
+  ADD HL,DE
+  RLA
+  ADD HL,DE
+  ADD HL,DE
+  RLA
+  INC D
+  RLA
+  RLA
+  INC D
+  INC DE
+  LD H,C
+  LD (BC),A
+  ADD A,E
+  LD (DE),A
+  ADD A,D
+  LD (DE),A
+  ADD A,B
+  DJNZ $CE21
+  LD (DE),A
+  LD (DE),A
+  ADD HL,DE
+  INC E
+  LD H,B
+  RST $38
+  JP Z,$249F
+  LD H,H
+  INC C
+  ADD A,$9F
+  LD (DE),A
+  RST $38
+  LD H,C
+  LD (BC),A
+  RES 0,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  DEC L
+  JP $6021
+  LD H,C
+  LD (BC),A
+  RES 0,B
+  RRA
+  JP $CD2B
+  RRA
+  JP $CC1F
+  DEC HL
+  JP $CD1F
+  RRA
+  SRA E
+  JP $CB1F
+  DEC HL
+  CALL $C32B
+  RRA
+  CALL Z,$C32B
+  RRA
+  CALL $C32B
+  RRA
+  LD H,B
+  RST $38
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  DJNZ $CF1B
+  PUSH BC
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  DEC C
+  RST $00
+  DEC C
+  RET Z
+  DJNZ $CEDD
+  DJNZ $CF78
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  DJNZ $CEE5
+  DJNZ $CF30
+  DJNZ $CEEA
+  DJNZ $CEEB
+  DJNZ $CF36
+  RET Z
+  LD C,$10
+  PUSH BC
+  DJNZ $CEF4
+  DJNZ $CEF3
+  DJNZ $CEF8
+  RLA
+  RST $00
+  DEC BC
+  RET Z
+  LD C,$C7
+  LD C,$60
+  RST $38
+  LD H,H
+  INC C
+  ADC A,$85
+  LD (DE),A
+  DEC D
+  ADD A,A
+  LD (DE),A
+  ADD A,E
+  ADD HL,DE
+  ADD A,C
+  JR $CF5D
+  DEC D
+  LD (DE),A
+  ADD A,L
+  DJNZ $CECE
+  LD C,$10
+  ADD A,C
+  LD C,$83
+  DJNZ $CF69
+  ADD A,C
+  DEC D
+  INC D
+  LD (DE),A
+  DJNZ $CF57
+  LD H,C
+  LD (BC),A
+  RES 0,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  DEC L
+  JP $6021
+  LD H,C
+  LD (BC),A
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$CF4D
+  INC E
+  CALL $CB1C
+  JR Z,$CF53
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C328
+  INC E
+  LD H,B
+  RST $38
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  DJNZ $CFC4
+  PUSH BC
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  RET Z
+  INC E
+  RST $00
+  INC E
+  LD H,B
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  RLA
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  INC D
+  RST $00
+  INC D
+  RET Z
+  RLA
+  RST $00
+  RLA
+  LD H,B
+  RST $38
+  ADC A,$85
+  LD (DE),A
+  DEC D
+  ADD A,A
+  LD (DE),A
+  ADD A,E
+  ADD HL,DE
+  ADD A,C
+  JR $D004
+  DEC D
+  LD (DE),A
+  ADD A,L
+  ADD HL,DE
+  ADD A,E
+  RLA
+  INC D
+  ADD A,C
+  RLA
+  ADD A,E
+  ADD HL,DE
+  ADD HL,DE
+  ADD A,C
+  JR NZ,$D01B
+  LD E,$1C
+  RST $38
+  RES 0,B
+  LD A,(DE)
+  JP $CD26
+  LD A,(DE)
+  JP $CC1A
+  LD H,$C3
+  LD A,(DE)
+  CALL $CB1A
+  LD H,$C3
+  LD A,(DE)
+  SLA (HL)
+  CALL $C326
+  LD A,(DE)
+  CALL Z,$C326
+  LD A,(DE)
+  CALL $C326
+  LD A,(DE)
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$CFEF
+  INC E
+  CALL $CB1C
+  JR Z,$CFF5
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C328
+  INC E
+  RES 0,B
+  DEC E
+  JP $CD29
+  DEC E
+  JP $CC1D
+  ADD HL,HL
+  JP $CD1D
+  DEC E
+  SRA C
+  JP $CB1D
+  ADD HL,HL
+  CALL $C329
+  DEC E
+  CALL Z,$C329
+  DEC E
+  CALL $C329
+  DEC E
+  RES 0,B
+  RRA
+  JP $CD2B
+  RRA
+  JP $CC1F
+  DEC HL
+  JP $CD1F
+  RRA
+  SRA E
+  JP $CB1F
+  DEC HL
+  CALL $C32B
+  RRA
+  CALL Z,$C32B
+  RRA
+  CALL $C32B
+  RRA
+  RST $38
+  RET Z
+  ADD A,B
+  RLA
+  RST $00
+  RLA
+  LD (DE),A
+  RLA
+  RET Z
+  RLA
+  RST $00
+  RLA
+  RLA
+  RET Z
+  DEC D
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  LD (DE),A
+  RST $00
+  DEC D
+  RET Z
+  DEC D
+  RST $00
+  DEC D
+  RET Z
+  ADD A,B
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  RLA
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  LD (DE),A
+  RST $00
+  RLA
+  RET Z
+  RLA
+  RST $00
+  RLA
+  RET Z
+  ADD A,B
+  LD A,(DE)
+  RST $00
+  LD A,(DE)
+  LD A,(DE)
+  LD A,(DE)
+  RET Z
+  LD A,(DE)
+  RST $00
+  LD A,(DE)
+  LD A,(DE)
+  RET Z
+  ADD HL,DE
+  LD A,(DE)
+  PUSH BC
+  LD A,(DE)
+  RET Z
+  LD A,(DE)
+  PUSH BC
+  LD A,(DE)
+  RET Z
+  LD A,(DE)
+  RST $00
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  RET Z
+  ADD A,B
+  INC E
+  RST $00
+  INC E
+  INC E
+  INC E
+  RET Z
+  INC E
+  RST $00
+  INC E
+  PUSH BC
+  ADD A,C
+  LD E,$20
+  LD E,$20
+  LD HL,$CEFF
+  ADC A,E
+  RLA
+  ADD A,E
+  DEC DE
+  ADC A,E
+  ADD HL,DE
+  ADD A,E
+  DEC E
+  ADC A,E
+  LD A,(DE)
+  ADD A,E
+  LD E,$85
+  INC E
+  ADD A,C
+  LD E,$20
+  LD E,$20
+  LD HL,$CBFF
+  ADD A,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  RRA
+  JP $CB1F
+  ADD A,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  DEC E
+  JP $CB1D
+  ADD A,B
+  RRA
+  JP $CD2B
+  RRA
+  JP $CC1F
+  DEC HL
+  JP $CD1F
+  RRA
+  SRA E
+  JP $CB1F
+  DEC HL
+  CALL $C32B
+  RRA
+  CALL Z,$C32B
+  RRA
+  CALL $C329
+  DEC E
+  RES 0,B
+  RRA
+  JP $CD2B
+  RRA
+  JP $CC1F
+  DEC HL
+  JP $CD1F
+  RRA
+  SRA E
+  JP $CB1F
+  DEC HL
+  CALL $C32B
+  RRA
+  CALL Z,$C32B
+  RRA
+  CALL $C320
+  JR NZ,$D188
+  ADC A,$9F
+  LD (DE),A
+  JP Z,$FF24
+  RST $08
+  ADD A,C
+  LD E,$19
+  LD E,$83
+  LD HL,$2081
+  LD E,$19
+  LD E,$19
+  LD E,$83
+  LD HL,$2081
+  LD E,$23
+  LD HL,$1C20
+  ADD A,A
+  RLA
+  ADD A,C
+  INC HL
+  LD HL,$1C20
+  ADD A,E
+  RLA
+  ADD A,C
+  INC D
+  RLA
+  ADD HL,DE
+  RST $38
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D183
+  INC E
+  CALL $CB1C
+  JR Z,$D189
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31A
+  LD A,(DE)
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D1A4
+  INC E
+  CALL $CB1C
+  JR Z,$D1AA
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31F
+  RRA
+  RES 0,B
+  LD A,(DE)
+  JP $CD26
+  LD A,(DE)
+  JP $CC1A
+  LD H,$C3
+  LD A,(DE)
+  CALL $CB1A
+  LD H,$C3
+  LD A,(DE)
+  SLA (HL)
+  CALL $C326
+  LD A,(DE)
+  CALL Z,$C326
+  LD A,(DE)
+  CALL $C318
+  JR $D1E3
+  ADD A,B
+  LD A,(DE)
+  JP $CD26
+  LD A,(DE)
+  JP $CC1A
+  LD H,$C3
+  LD A,(DE)
+  CALL $CB1A
+  LD H,$C3
+  LD A,(DE)
+  SLA (HL)
+  CALL $C326
+  LD A,(DE)
+  CALL Z,$C326
+  LD A,(DE)
+  CALL $C31C
+  INC E
+  RST $38
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  RLA
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  JR NZ,$D21A
+  JR NZ,$D21D
+  INC HL
+  RST $00
+  INC HL
+  LD H,B
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  RLA
+  RST $00
+  RLA
+  RLA
+  RLA
+  RET Z
+  RLA
+  RST $00
+  RLA
+  RLA
+  RET Z
+  DEC D
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  RET Z
+  DEC D
+  RST $00
+  DEC D
+  LD H,B
+  RST $38
+  RST $08
+  ADD A,C
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,E
+  INC E
+  ADD A,C
+  DEC DE
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,L
+  INC E
+  ADD A,C
+  ADD HL,DE
+  INC E
+  LD E,$19
+  LD E,$83
+  LD HL,$2081
+  LD E,$19
+  LD E,$19
+  LD E,$83
+  LD HL,$2081
+  LD E,$1C
+  RST $38
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D26F
+  INC E
+  CALL $CB1C
+  JR Z,$D275
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31A
+  LD A,(DE)
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D290
+  INC E
+  CALL $CB1C
+  JR Z,$D296
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31A
+  LD A,(DE)
+  RES 0,B
+  RRA
+  JP $CD2B
+  RRA
+  JP $CC1F
+  DEC HL
+  JP $CD1F
+  RRA
+  SRA E
+  JP $CB1F
+  DEC HL
+  CALL $C32B
+  RRA
+  CALL Z,$C32B
+  RRA
+  CALL $C31F
+  DEC HL
+  RES 0,B
+  LD A,(DE)
+  JP $CD26
+  LD A,(DE)
+  JP $CC1A
+  LD H,$C3
+  LD A,(DE)
+  CALL $CB1A
+  LD H,$C3
+  LD A,(DE)
+  SLA (HL)
+  CALL $C326
+  LD A,(DE)
+  CALL Z,$C326
+  LD A,(DE)
+  CALL $C31A
+  LD H,$FF
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  ADD HL,DE
+  RET Z
+  RLA
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  ADD HL,DE
+  PUSH BC
+  ADD HL,DE
+  RET Z
+  JR NZ,$D306
+  JR NZ,$D309
+  INC HL
+  RST $00
+  INC HL
+  LD H,B
+  RET Z
+  ADD A,B
+  INC E
+  RST $00
+  INC E
+  INC E
+  INC E
+  RET Z
+  INC E
+  RST $00
+  INC E
+  INC E
+  RET Z
+  ADD HL,DE
+  INC E
+  PUSH BC
+  INC E
+  RET Z
+  INC E
+  PUSH BC
+  INC E
+  RET Z
+  LD E,$C7
+  LD E,$C8
+  LD HL,$21C7
+  RET Z
+  ADD A,B
+  RLA
+  RST $00
+  RLA
+  RLA
+  RLA
+  RET Z
+  RLA
+  RST $00
+  RLA
+  RLA
+  RET Z
+  DEC D
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  RET Z
+  DEC D
+  RST $00
+  DEC D
+  RST $38
+  RST $08
+  ADD A,C
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,E
+  INC E
+  ADD A,C
+  DEC DE
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,L
+  INC E
+  ADD A,C
+  ADD HL,DE
+  DEC DE
+  ADD A,B
+  INC E
+  RLA
+  INC D
+  JR NZ,$D3B5
+  RLA
+  INC HL
+  JR NZ,$D3B9
+  JR NZ,$D3BB
+  RLA
+  INC E
+  RLA
+  INC D
+  DJNZ $D3B4
+  LD (DE),A
+  RLA
+  LD (DE),A
+  RLA
+  DEC DE
+  RLA
+  ADD HL,DE
+  LD E,$1B
+  LD E,$23
+  LD E,$23
+  DAA
+  LD HL,($61FF)
+  LD (BC),A
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D386
+  INC E
+  CALL $CB1C
+  JR Z,$D38C
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31A
+  LD A,(DE)
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D3A7
+  INC E
+  CALL $CB1C
+  JR Z,$D3AD
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C321
+  LD HL,$FF60
+  LD H,C
+  INC B
+  RET Z
+  ADD A,B
+  DEC C
+  RST $00
+  DEC C
+  DEC C
+  DEC C
+  RET Z
+  DEC C
+  RST $00
+  DEC C
+  DEC C
+  RET Z
+  DJNZ $D419
+  PUSH BC
+  DEC C
+  RET Z
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  INC D
+  RST $00
+  INC D
+  RET Z
+  DJNZ $D3E0
+  DJNZ $D47B
+  RST $38
+  ADC A,$BF
+  DEC C
+  RST $38
+  ADC A,$8F
+  ADD HL,DE
+  INC D
+  SBC A,E
+  DJNZ $D3AA
+  INC D
+  RST $38
+  LD H,C
+  LD (BC),A
+  RES 0,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  RRA
+  JP $CB1F
+  ADD A,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  LD H,$C3
+  LD H,$60
+  RST $38
+  LD H,C
+  INC B
+  RET Z
+  ADD A,B
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  DEC D
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  RET Z
+  DEC D
+  RST $00
+  DEC D
+  LD H,B
+  RST $38
+  ADC A,$8F
+  LD (DE),A
+  ADD A,L
+  ADD HL,DE
+  ADD A,E
+  INC E
+  ADD A,L
+  ADD HL,DE
+  SUB E
+  LD E,$83
+  LD E,$81
+  INC E
+  LD E,$83
+  INC E
+  RST $38
+  ADC A,$89
+  ADD HL,DE
+  ADD A,C
+  ADD HL,DE
+  ADD A,B
+  RLA
+  ADD HL,DE
+  ADD A,C
+  RLA
+  ADC A,C
+  INC D
+  ADD A,E
+  INC D
+  ADD A,C
+  INC D
+  SBC A,C
+  DJNZ $D437
+  DEC C
+  DEC C
+  DJNZ $D4B9
+  LD H,C
+  LD (BC),A
+  ADC A,$80
+  LD (DE),A
+  ADC A,$12
+  LD (DE),A
+  LD (DE),A
+  ADC A,$12
+  ADC A,$12
+  LD (DE),A
+  ADC A,$15
+  LD (DE),A
+  ADC A,$12
+  ADC A,$17
+  PUSH BC
+  RLA
+  ADC A,$19
+  ADC A,$19
+  ADC A,$15
+  ADC A,$15
+  LD H,B
+  ADC A,$9F
+  DEC C
+  RST $38
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  LD (DE),A
+  RST $00
+  LD (DE),A
+  LD (DE),A
+  RET Z
+  DEC D
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  RLA
+  PUSH BC
+  RLA
+  RET Z
+  ADD HL,DE
+  RST $00
+  ADD HL,DE
+  RET Z
+  DEC D
+  RST $00
+  DEC D
+  LD H,B
+  LD H,C
+  LD (BC),A
+  RET Z
+  ADD A,B
+  DEC C
+  RST $00
+  DEC C
+  DEC C
+  DEC C
+  RET Z
+  DEC C
+  RST $00
+  DEC C
+  DEC C
+  RET Z
+  DJNZ $D51C
+  PUSH BC
+  DEC C
+  RET Z
+  LD (DE),A
+  PUSH BC
+  LD (DE),A
+  RET Z
+  INC D
+  RST $00
+  INC D
+  RET Z
+  DJNZ $D4E3
+  DJNZ $D57E
+  RST $38
+  RES 0,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  RRA
+  JP $CB1F
+  ADD A,B
+  LD HL,$2DC3
+  CALL $C321
+  LD HL,$2DCC
+  JP $CD21
+  LD HL,$2DCB
+  JP $CB21
+  DEC L
+  CALL $C32D
+  LD HL,$2DCC
+  JP $CD21
+  LD H,$C3
+  LD H,$CB
+  ADD A,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D530
+  INC E
+  CALL $CB1C
+  JR Z,$D536
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C31A
+  LD A,(DE)
+  RES 0,B
+  INC E
+  JP $CD28
+  INC E
+  JP $CC1C
+  JR Z,$D551
+  INC E
+  CALL $CB1C
+  JR Z,$D557
+  INC E
+  SRA B
+  CALL $C328
+  INC E
+  CALL Z,$C328
+  INC E
+  CALL $C321
+  LD HL,$61FF
+  LD (BC),A
+  CALL Z,$1C80
+  JP $CC1C
+  INC E
+  INC E
+  INC E
+  JP $CC1C
+  INC E
+  INC E
+  JP $CC1C
+  INC E
+  INC E
+  INC E
+  INC E
+  JP $CC1C
+  LD A,(DE)
+  JP $CC1A
+  ADD A,B
+  INC E
+  JP $CC1C
+  INC E
+  INC E
+  INC E
+  JP $CC1C
+  INC E
+  INC E
+  JP $CC1C
+  INC E
+  INC E
+  INC E
+  INC E
+  JP $CC1C
+  LD HL,$21C3
+  LD H,B
+  RST $38
+  RST $08
+  ADD A,B
+  ADD HL,DE
+  INC D
+  LD (DE),A
+  ADD HL,DE
+  ADD A,C
+  INC D
+  ADD A,B
+  ADD HL,DE
+  ADD A,C
+  ADD HL,DE
+  ADD A,B
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,C
+  LD (DE),A
+  RLA
+  RST $08
+  ADD A,B
+  ADD HL,DE
+  INC D
+  LD (DE),A
+  ADD HL,DE
+  ADD A,C
+  INC D
+  ADD A,B
+  ADD HL,DE
+  ADD A,C
+  ADD HL,DE
+  ADD A,B
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,C
+  LD (DE),A
+  INC E
+  RST $08
+  ADD A,B
+  ADD HL,DE
+  INC D
+  LD (DE),A
+  ADD HL,DE
+  ADD A,C
+  INC D
+  ADD A,B
+  ADD HL,DE
+  ADD A,C
+  ADD HL,DE
+  ADD A,B
+  ADD HL,DE
+  INC D
+  ADD HL,DE
+  ADD A,C
+  LD (DE),A
+  RLA
+  RST $08
+  ADD A,B
+  ADD HL,DE
+  INC D
+  LD (DE),A
+  ADD HL,DE
+  ADD A,C
+  INC D
+  ADD A,B
+  ADD HL,DE
+  ADD A,C
+  ADD HL,DE
+  ADD A,B
+  ADD HL,DE
+  INC D
+  LD (DE),A
+  ADD A,C
+  ADD HL,DE
+  DJNZ $D62A
+  RST $08
+  CP A
+  DEC C
+  RST $38
+  JP $19BF
+  RST $38
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+  NOP
+

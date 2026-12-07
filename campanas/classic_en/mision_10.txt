@@ -1,0 +1,90 @@
+# Space Crusade QL - mision 10. Formato y leyenda: doc/campanas.md
+# Se compila con: python3 -I tools/campana.py build campanas/classic_en build/final
+
+[mision]
+numero = 10
+titulo = Sabotage and Withdraw
+objeto = WEAK SPOT
+entidad9 = 
+
+[briefing]
+Intelligence reports the
+discovery of a weak spot in
+the outer hull. Locate the
+weak spot, blow a hole in the
+outer hull, a weapon hit of
+three or above is required and
+retreat from the vacuum that
+will spread throughout the
+ship.
+
+[secundaria]
+Seek and destroy
+Dreadnought.
+
+[reglas]
+# ranuras: entidades iniciales; aparicion: x y ancho alto de la zona donde aparecen aliens; puntos_muerte: tipos 1..7
+# umbral: dano minimo contra el objeto; puntos_*: ver doc/campanas.md
+ranuras = 20
+refuerzos = 5
+aparicion = 5 0 30 15
+puntos_muerte = 1 1 2 1 1 1 5
+umbral = 2
+puntos_objetivo = 15
+puntos_superviviente = 2
+puntos_baja = 0
+puntos_minimos = 100
+puntos_tipo9 = 0
+armadura_tipo9 = 0
+
+[aliens]
+# aliens de cada tipo (1 Gretchin, 2 Orco, 3 Robagenes, 4 Marino Caos, 5 Comandante Caos, 6 Androide, 7 Acorazado, 8 -)
+# segun el numero de grupos de marinos (g1..g3); g0 guarda en el Spectrum los puntos por muerte (informativo)
+g0 = 15  1  1  2  1  1  1  5
+g1 = 14  8  3  7  3  3  1  0
+g2 = 14  8  3 10  5  6  1  0
+g3 = 14  8  3 10  5  6  1  0
+
+[mapa]
+#0         1         2         3         
+#0123456789012345678901234567890123456789
++----------+             +-------------+
+|..........+---2---------+.............|
+|..........|.............|..+-------+..|
+|..+----+..|.............|..|.......|..|
+|..|....|..|...1....+-dd-+..|.......|..|
+|..|....d..|........|.......|.......|..|
+|..|....d..|........|.......|.......|..|
+|..|....|..|........|..+----+---dd--+..|
+|..+-dd-+..+--------+..|....|.......|..|
+|..|....|..............|....|.......|..|
+|..|....|..............|....|.......|..|
+|..|....++-dd--+-dd-+--+-dd-+.......|..|
+|..|.....|.....|....|.......+---dd--+..|
+|..|.....|.....|....d.......|.......|..|
+|..+-dd--+.....|....d.......d.......|..|
+|..|.....|.....|....|.......d.......|..|
+|..|.....d.....|....|.......|.......|..|
+|..|.....d.....+----+------++.......|..|
+|..|.....|.....|....|......|........|..|
+|..+-----+.....|....|......|........|..|
+|..|.....|.....|....|......|........|..|
+|..|.....+-dd--+-+..|..+---++---dd--+..|
+|..|.....|.......|..|..|....|.......|..|
+|..|.....|.......d..|..d....|.......|..|
+|..|.....|.......d..|..d....|.......|..|
+|..|.....|.......|..|..|....|.......|..|
+|..|.....|.......|..|..|....|.......|..|
+|..|..+--+----dd-+--+--+-dd-+----+..|..|
+|..|..|..........................|..|..|
+|..|..|..........................|..|..|
+|..|..|..+---------dd---------+..|..|..|
+|..|..|..|....................|..|..|..|
+|..d..|..d....................d..|..d..|
+|..d..|..d....................d..|..d..|
+|..|..|..|....................|..|..|..|
+|..|..|..|....................|..|..|..|
+|..+--+..+--RR-----YY-----BB--+..+--+..|
+|........|  rr     yy     bb  |........|
+|........|  rr     yy     bb  |........|
++--------+  rr     yy     bb  +--------+

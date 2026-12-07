@@ -1,0 +1,53 @@
+# Makefile.juego (T006): logica de juego e IA. No toca el Makefile principal.
+#   make -f Makefile.juego vectores   regenera tests/vectores/reglas.txt con herramientas/sc_reglas.py
+#   make -f Makefile.juego pc         compila (gcc c89 pedantic) y ejecuta tests/test_juego.c
+#   make -f Makefile.juego l32        idem con -m32 (long = 32 bits, si hay multilib)
+#   make -f Makefile.juego ql         compila con qcc (source tmp/ql/env.sh antes); no ejecuta
+INC     = -Isrc/logic -Isrc/data
+LOGIC   = src/logic/sc_rng.c src/logic/sc_dados.c src/logic/sc_mapa.c src/logic/sc_grupos.c \
+          src/logic/sc_reglas.c src/logic/sc_juego.c src/logic/sc_ia.c src/logic/sc_codigo.c
+DATA    = src/data/sc_campana.c src/data/sc_tablas.c
+GCCFLAGS = -std=c89 -pedantic -Wall -Wextra -O2 $(INC)
+B = build/test
+
+vectores:
+	python3 -I tests/gen_vectores.py
+campana:
+	python3 -I tools/campana.py build campanas/clasica_es build/final
+	python3 -I tools/campana.py build campanas/classic_en build/final
+	python3 -I tools/campana.py juego assets/game_es.ini build/final
+	python3 -I tools/campana.py juego assets/game_en.ini build/final
+pc: campana $(B)/test_juego_pc
+	$(B)/test_juego_pc
+$(B)/test_juego_pc: $(LOGIC) $(DATA) tests/test_juego.c src/logic/*.h src/data/*.h
+	mkdir -p $(B)
+	gcc $(GCCFLAGS) -o $@ tests/test_juego.c $(LOGIC) $(DATA)
+l32: campana
+	mkdir -p $(B)
+	gcc -m32 $(GCCFLAGS) -o $(B)/test_juego_32 tests/test_juego.c $(LOGIC) $(DATA) && $(B)/test_juego_32
+ql:
+	mkdir -p $(B)/ql
+	cd $(B)/ql && qcc -O -DPLAT_QL -I../../../src/logic -I../../../src/data -o test_juego \
+	  ../../../tests/test_juego.c $(addprefix ../../../,$(LOGIC) $(DATA)) 2>&1 | tee qcc_juego.log
+	ls -l $(B)/ql/test_juego
+# T017: reglas reales (misiones, eventos, cartas, Acorazado 2x2). 'vectores17' necesita SkoolKit (herramientas/zx/instalar.sh skoolkit) y
+# los snapshots de T014 (tmp/sc/t014/snaps, analisis/spacecrusade/herramientas/verificar_t014.sh)
+vectores17:
+	tmp/zx/venv/bin/python -I tests/gen_vectores_t017.py
+t017: $(B)/test_t017_pc
+	$(B)/test_t017_pc
+$(B)/test_t017_pc: $(LOGIC) $(DATA) tests/test_t017.c src/logic/*.h src/data/*.h
+	mkdir -p $(B)
+	gcc $(GCCFLAGS) -o $@ tests/test_t017.c $(LOGIC) $(DATA)
+# con ASan/UBSan (T017)
+t017-san:
+	mkdir -p $(B)
+	gcc $(GCCFLAGS) -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -o $(B)/test_t017_san tests/test_t017.c $(LOGIC) $(DATA) && $(B)/test_t017_san
+	gcc $(GCCFLAGS) -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -o $(B)/test_juego_san tests/test_juego.c $(LOGIC) $(DATA) && $(B)/test_juego_san
+# qcc de test_t017 (completo, o RAPIDO=1 para sQLux; ASM=1 enlaza src/asm/sc_asm.asm con -DSC_ASM). Ejecutar: DONE=fin_txt SPEED=8 BOOT="EXEC_W flp1_test_t017" tests/run_sqlux.sh ...
+ql17:
+	mkdir -p $(B)/ql17
+	cd $(B)/ql17 && qcc -O -DPLAT_QL $(if $(RAPIDO),-DT017_RAPIDO) $(if $(ASM),-DSC_ASM) -I../../../src/logic -I../../../src/data -o test_t017 \
+	  ../../../tests/test_t017.c $(addprefix ../../../,$(LOGIC) $(DATA)) $(if $(ASM),../../../src/asm/sc_asm.asm) 2>&1 | tee qcc_t017.log
+	ls -l $(B)/ql17/test_t017
+.PHONY: vectores pc l32 ql vectores17 t017 t017-san ql17

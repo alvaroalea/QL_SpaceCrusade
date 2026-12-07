@@ -1,0 +1,185 @@
+{
+ "descripcion": "Listas de parche de insignia del comandante en bank1 (D150..D536): [offset en mascara+imagen, longitud, datos]. Clave = direccion bank1.",
+ "parches": {
+  "D183": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D194": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D1A5": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D150": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D161": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D172": {
+   "offset": 96,
+   "longitud": 15
+  },
+  "D1B6": {
+   "offset": 68,
+   "longitud": 12
+  },
+  "D1C4": {
+   "offset": 68,
+   "longitud": 12
+  },
+  "D1D2": {
+   "offset": 68,
+   "longitud": 12
+  },
+  "D1E0": {
+   "offset": 124,
+   "longitud": 20
+  },
+  "D20C": {
+   "offset": 124,
+   "longitud": 20
+  },
+  "D238": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D374": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D38E": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D3A8": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D3FE": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D412": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D426": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D488": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D4C2": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D4FC": {
+   "offset": 128,
+   "longitud": 24
+  },
+  "D26C": {
+   "offset": 136,
+   "longitud": 20
+  },
+  "D29D": {
+   "offset": 136,
+   "longitud": 20
+  },
+  "D2CE": {
+   "offset": 136,
+   "longitud": 20
+  },
+  "D2FF": {
+   "offset": 102,
+   "longitud": 18
+  },
+  "D327": {
+   "offset": 102,
+   "longitud": 18
+  },
+  "D34C": {
+   "offset": 105,
+   "longitud": 18
+  },
+  "D1F6": {
+   "offset": 132,
+   "longitud": 20
+  },
+  "D222": {
+   "offset": 132,
+   "longitud": 20
+  },
+  "D252": {
+   "offset": 136,
+   "longitud": 24
+  },
+  "D3C2": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D3D6": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D3EA": {
+   "offset": 99,
+   "longitud": 18
+  },
+  "D43A": {
+   "offset": 124,
+   "longitud": 24
+  },
+  "D454": {
+   "offset": 124,
+   "longitud": 24
+  },
+  "D46E": {
+   "offset": 124,
+   "longitud": 24
+  },
+  "D4A2": {
+   "offset": 165,
+   "longitud": 30
+  },
+  "D4DC": {
+   "offset": 165,
+   "longitud": 30
+  },
+  "D516": {
+   "offset": 165,
+   "longitud": 30
+  },
+  "D282": {
+   "offset": 165,
+   "longitud": 25
+  },
+  "D2B3": {
+   "offset": 165,
+   "longitud": 25
+  },
+  "D2E4": {
+   "offset": 165,
+   "longitud": 25
+  },
+  "D313": {
+   "offset": 105,
+   "longitud": 18
+  },
+  "D33B": {
+   "offset": 105,
+   "longitud": 15
+  },
+  "D360": {
+   "offset": 105,
+   "longitud": 18
+  }
+ }
+}

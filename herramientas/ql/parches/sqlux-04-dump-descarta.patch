@@ -1,0 +1,13 @@
+--- a/iexl_general.c
++++ b/iexl_general.c
+@@ -506,6 +506,10 @@
+     if (addr == 11 && xc_prof_rel_hi) { xc_prof_lib_lo = xc_prof_base + xc_prof_rel_lo; xc_prof_lib_hi = xc_prof_base + xc_prof_rel_hi; }
+     return;
+   }
++  if (addr == 5 && val == 0) {            /* DUMP 0: descarta el perfil acumulado sin escribirlo (para medir solo un tramo) */
++    for (i = 0; i < 0x80000; i++) xc_prof[i] = 0;
++    xc_prof_t0 = ql_cycles; return;
++  }
+   if (!(f = fopen(path, "a"))) return;
+   if (addr == 4) fprintf(f, "MARK %d %llu\n", val, (unsigned long long)ql_cycles);
+   else if (addr == 5) {

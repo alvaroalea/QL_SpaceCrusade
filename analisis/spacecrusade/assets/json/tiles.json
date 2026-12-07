@@ -1,0 +1,830 @@
+{
+ "descripcion": "Tiles 16x16 del tablero. Indice = valor de celda & 0x7F. Origen: bank4:CD9C (128 punteros u16 LE) -> 36 bytes: attr TL,TR, 16 bytes superiores (2 por linea), 16 inferiores, attr BL,BR. Color por celda 8x8 (attribute clash).",
+ "tiles": [
+  {
+   "id": 0,
+   "bank": 4,
+   "ptr": "CF88",
+   "bytes": 36,
+   "png": "tiles/tile_000.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    69,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 1,
+   "bank": 4,
+   "ptr": "CFAC",
+   "bytes": 36,
+   "png": "tiles/tile_001.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    5,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 2,
+   "bank": 4,
+   "ptr": "CFD0",
+   "bytes": 36,
+   "png": "tiles/tile_002.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    69,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 3,
+   "bank": 4,
+   "ptr": "CFF4",
+   "bytes": 36,
+   "png": "tiles/tile_003.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 4,
+   "bank": 4,
+   "ptr": "D018",
+   "bytes": 36,
+   "png": "tiles/tile_004.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    69,
+    5,
+    69
+   ]
+  },
+  {
+   "id": 5,
+   "bank": 4,
+   "ptr": "D060",
+   "bytes": 36,
+   "png": "tiles/tile_005.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    69
+   ]
+  },
+  {
+   "id": 6,
+   "bank": 4,
+   "ptr": "D03C",
+   "bytes": 36,
+   "png": "tiles/tile_006.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    69,
+    5,
+    69
+   ]
+  },
+  {
+   "id": 7,
+   "bank": 4,
+   "ptr": "D060",
+   "bytes": 36,
+   "png": "tiles/tile_007.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    69
+   ]
+  },
+  {
+   "id": 8,
+   "bank": 4,
+   "ptr": "CF1C",
+   "bytes": 36,
+   "png": "tiles/tile_008.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    66,
+    66,
+    66,
+    66
+   ]
+  },
+  {
+   "id": 9,
+   "bank": 4,
+   "ptr": "CF40",
+   "bytes": 36,
+   "png": "tiles/tile_009.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "id": 10,
+   "bank": 4,
+   "ptr": "CF64",
+   "bytes": 36,
+   "png": "tiles/tile_010.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": 11,
+   "bank": 4,
+   "ptr": "CEF8",
+   "bytes": 36,
+   "png": "tiles/tile_011.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    71,
+    71,
+    71,
+    71
+   ]
+  },
+  {
+   "id": 13,
+   "bank": 4,
+   "ptr": "CED4",
+   "bytes": 36,
+   "png": "tiles/tile_013.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": 14,
+   "bank": 4,
+   "ptr": "D3E0",
+   "bytes": 36,
+   "png": "tiles/tile_014.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": 17,
+   "bank": 4,
+   "ptr": "D2E8",
+   "bytes": 36,
+   "png": "tiles/tile_017.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 18,
+   "bank": 4,
+   "ptr": "D30C",
+   "bytes": 36,
+   "png": "tiles/tile_018.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 19,
+   "bank": 4,
+   "ptr": "D084",
+   "bytes": 36,
+   "png": "tiles/tile_019.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 20,
+   "bank": 4,
+   "ptr": "D330",
+   "bytes": 36,
+   "png": "tiles/tile_020.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 21,
+   "bank": 4,
+   "ptr": "D0A8",
+   "bytes": 36,
+   "png": "tiles/tile_021.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 22,
+   "bank": 4,
+   "ptr": "D0CC",
+   "bytes": 36,
+   "png": "tiles/tile_022.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 23,
+   "bank": 4,
+   "ptr": "D0F0",
+   "bytes": 36,
+   "png": "tiles/tile_023.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 24,
+   "bank": 4,
+   "ptr": "D354",
+   "bytes": 36,
+   "png": "tiles/tile_024.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 25,
+   "bank": 4,
+   "ptr": "D114",
+   "bytes": 36,
+   "png": "tiles/tile_025.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 26,
+   "bank": 4,
+   "ptr": "D138",
+   "bytes": 36,
+   "png": "tiles/tile_026.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 27,
+   "bank": 4,
+   "ptr": "D15C",
+   "bytes": 36,
+   "png": "tiles/tile_027.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 28,
+   "bank": 4,
+   "ptr": "D180",
+   "bytes": 36,
+   "png": "tiles/tile_028.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 29,
+   "bank": 4,
+   "ptr": "D1A4",
+   "bytes": 36,
+   "png": "tiles/tile_029.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 30,
+   "bank": 4,
+   "ptr": "D1C8",
+   "bytes": 36,
+   "png": "tiles/tile_030.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 31,
+   "bank": 4,
+   "ptr": "D1EC",
+   "bytes": 36,
+   "png": "tiles/tile_031.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": 32,
+   "bank": 4,
+   "ptr": "D3BC",
+   "bytes": 36,
+   "png": "tiles/tile_032.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "id": 33,
+   "bank": 4,
+   "ptr": "D2A0",
+   "bytes": 36,
+   "png": "tiles/tile_033.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "id": 34,
+   "bank": 4,
+   "ptr": "D2C4",
+   "bytes": 36,
+   "png": "tiles/tile_034.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "id": 35,
+   "bank": 4,
+   "ptr": "D234",
+   "bytes": 36,
+   "png": "tiles/tile_035.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    69,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 36,
+   "bank": 4,
+   "ptr": "D27C",
+   "bytes": 36,
+   "png": "tiles/tile_036.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    69,
+    5,
+    69
+   ]
+  },
+  {
+   "id": 37,
+   "bank": 4,
+   "ptr": "D258",
+   "bytes": 36,
+   "png": "tiles/tile_037.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    69,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 38,
+   "bank": 4,
+   "ptr": "D210",
+   "bytes": 36,
+   "png": "tiles/tile_038.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    69,
+    5,
+    69,
+    69
+   ]
+  },
+  {
+   "id": 39,
+   "bank": 4,
+   "ptr": "D3BC",
+   "bytes": 36,
+   "png": "tiles/tile_039.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "id": 40,
+   "bank": 4,
+   "ptr": "D3BC",
+   "bytes": 36,
+   "png": "tiles/tile_040.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "id": 41,
+   "bank": 4,
+   "ptr": "D3BC",
+   "bytes": 36,
+   "png": "tiles/tile_041.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "id": 42,
+   "bank": 4,
+   "ptr": "D378",
+   "bytes": 36,
+   "png": "tiles/tile_042.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    5,
+    5,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 43,
+   "bank": 4,
+   "ptr": "D668",
+   "bytes": 36,
+   "png": "tiles/tile_043.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 44,
+   "bank": 4,
+   "ptr": "D404",
+   "bytes": 36,
+   "png": "tiles/tile_044.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 45,
+   "bank": 4,
+   "ptr": "D800",
+   "bytes": 36,
+   "png": "tiles/tile_045.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    68,
+    68,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 46,
+   "bank": 4,
+   "ptr": "D59C",
+   "bytes": 36,
+   "png": "tiles/tile_046.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    6,
+    6,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 47,
+   "bank": 4,
+   "ptr": "D734",
+   "bytes": 36,
+   "png": "tiles/tile_047.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    70,
+    70,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 48,
+   "bank": 4,
+   "ptr": "D4D0",
+   "bytes": 36,
+   "png": "tiles/tile_048.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    71,
+    71,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 49,
+   "bank": 4,
+   "ptr": "D8CC",
+   "bytes": 36,
+   "png": "tiles/tile_049.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 50,
+   "bank": 4,
+   "ptr": "D954",
+   "bytes": 36,
+   "png": "tiles/tile_050.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 51,
+   "bank": 4,
+   "ptr": "D9DC",
+   "bytes": 36,
+   "png": "tiles/tile_051.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    5,
+    174
+   ]
+  },
+  {
+   "id": 52,
+   "bank": 4,
+   "ptr": "DA64",
+   "bytes": 36,
+   "png": "tiles/tile_052.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    235,
+    64
+   ]
+  },
+  {
+   "id": 53,
+   "bank": 4,
+   "ptr": "DC4A",
+   "bytes": 36,
+   "png": "tiles/tile_053.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    7,
+    7,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 73,
+   "bank": 4,
+   "ptr": "E00F",
+   "bytes": 36,
+   "png": "tiles/tile_073.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    224,
+    254,
+    237,
+    160
+   ]
+  },
+  {
+   "id": 76,
+   "bank": 4,
+   "ptr": "DC77",
+   "bytes": 36,
+   "png": "tiles/tile_076.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    120,
+    63,
+    7,
+    192
+   ]
+  },
+  {
+   "id": 77,
+   "bank": 4,
+   "ptr": "DC77",
+   "bytes": 36,
+   "png": "tiles/tile_077.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    120,
+    63,
+    7,
+    192
+   ]
+  },
+  {
+   "id": 90,
+   "bank": 4,
+   "ptr": "CFF8",
+   "bytes": 36,
+   "png": "tiles/tile_090.png",
+   "w": 16,
+   "h": 16,
+   "attrs": [
+    170,
+    170,
+    95,
+    254
+   ]
+  }
+ ]
+}

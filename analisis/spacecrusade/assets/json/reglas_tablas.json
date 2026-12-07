@@ -1,0 +1,1239 @@
+{
+ "_origen": "bank0:E094 (armas), bank0:E0FF (aliens), cabeceras de mision 0xA745 (assets/json/misiones), fija:0x6C81 (informe). Regenerar: sc_reglas.py --json",
+ "armas": [
+  {
+   "arma": 0,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 0,
+   "ptrA": "94A4",
+   "ptrB": "9566",
+   "movimiento": 6,
+   "byte9": "00"
+  },
+  {
+   "arma": 1,
+   "melee_dados_def": 2,
+   "melee_dados_atq": 0,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 6,
+   "byte9": "00"
+  },
+  {
+   "arma": 2,
+   "melee_dados_def": 2,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 0,
+   "ptrA": "94A4",
+   "ptrB": "9566",
+   "movimiento": 6,
+   "byte9": "00"
+  },
+  {
+   "arma": 3,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 6,
+   "byte9": "FF"
+  },
+  {
+   "arma": 4,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 4,
+   "byte9": "FF"
+  },
+  {
+   "arma": 5,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "ptrA": "94C4",
+   "ptrB": "D219",
+   "movimiento": 4,
+   "byte9": "FF"
+  },
+  {
+   "arma": 6,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "ptrA": "94E5",
+   "ptrB": "D244",
+   "movimiento": 4,
+   "byte9": "FF"
+  },
+  {
+   "arma": 7,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 6,
+   "byte9": "00"
+  },
+  {
+   "arma": 8,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 6,
+   "byte9": "00"
+  },
+  {
+   "arma": 9,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "ptrA": "94C4",
+   "ptrB": "D274",
+   "movimiento": 6,
+   "byte9": "00"
+  }
+ ],
+ "aliens": [
+  {
+   "tipo": 0,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 0,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 0,
+   "armadura": 0,
+   "movimiento": 5
+  },
+  {
+   "tipo": 1,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 1,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "armadura": 0,
+   "movimiento": 8
+  },
+  {
+   "tipo": 2,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "armadura": 1,
+   "movimiento": 6
+  },
+  {
+   "tipo": 3,
+   "melee_dados_def": 2,
+   "melee_dados_atq": 0,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 0,
+   "armadura": 3,
+   "movimiento": 8
+  },
+  {
+   "tipo": 4,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 2,
+   "armadura": 2,
+   "movimiento": 6
+  },
+  {
+   "tipo": 5,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "armadura": 2,
+   "movimiento": 6
+  },
+  {
+   "tipo": 6,
+   "melee_dados_def": 2,
+   "melee_dados_atq": 0,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 3,
+   "armadura": 2,
+   "movimiento": 4
+  },
+  {
+   "tipo": 7,
+   "melee_dados_def": 2,
+   "melee_dados_atq": 2,
+   "dist_dados_def": 2,
+   "dist_dados_atq": 0,
+   "armadura": 4,
+   "movimiento": 4
+  },
+  {
+   "tipo": 8,
+   "melee_dados_def": 0,
+   "melee_dados_atq": 0,
+   "dist_dados_def": 0,
+   "dist_dados_atq": 0,
+   "armadura": 0,
+   "movimiento": 0
+  }
+ ],
+ "aliens_nombres": [
+  "NO IDENTIFICADO (blip)",
+  "GRETCHIN",
+  "ORK",
+  "ROBAGENES",
+  "MARINO DEL CAOS",
+  "COMANDANTE CAOS",
+  "ANDROIDE",
+  "ACORAZADO",
+  "NO IDENTIFICADO (falso/objeto)"
+ ],
+ "aliens_vida_inicial": [
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1
+ ],
+ "marino": {
+  "registro_bytes": 17,
+  "armadura": 2,
+  "armadura_comandante_con_item_0x25": 3,
+  "vida": 1,
+  "vida_comandante": 6,
+  "movimiento": "arma.movimiento (6; 4 para armas 4,5,6); 6 si el grupo tiene el item +0x27",
+  "acciones_por_turno": {
+   "mover": 1,
+   "disparar": 1
+  }
+ },
+ "dados": {
+  "ataque": {
+   "0": 0.6666666666666666,
+   "1": 0.16666666666666666,
+   "2": 0.16666666666666666
+  },
+  "defensa": {
+   "0": 0.5,
+   "1": 0.16666666666666666,
+   "2": 0.16666666666666666,
+   "3": 0.16666666666666666
+  },
+  "total": "suma de todos los dados (ataque y defensa); max_def = maximo de dados de defensa"
+ },
+ "informe_tramos": [
+  {
+   "puntos_min": 81,
+   "texto_informe": 5,
+   "insignias": "+3"
+  },
+  {
+   "puntos_min": 61,
+   "texto_informe": 4,
+   "insignias": "+2"
+  },
+  {
+   "puntos_min": 51,
+   "texto_informe": 3,
+   "insignias": "+1"
+  },
+  {
+   "puntos_min": 31,
+   "texto_informe": 2,
+   "insignias": "+1"
+  },
+  {
+   "puntos_min": 20,
+   "texto_informe": 1,
+   "insignias": "reset"
+  },
+  {
+   "puntos_min": 0,
+   "texto_informe": 0,
+   "insignias": "reset"
+  }
+ ],
+ "turnos_maximos": 40,
+ "mision_distinta_si_fallo_texto_por_puntos": [
+  {
+   "puntos_min": 61,
+   "texto": 8
+  },
+  {
+   "puntos_min": 20,
+   "texto": 7
+  },
+  {
+   "puntos_min": 0,
+   "texto": 6
+  }
+ ],
+ "rangos": [
+  "Sargento",
+  "Teniente Junior",
+  "Teniente Senior",
+  "Capitan Junior",
+  "Capitan Senior",
+  "Capitan Supremo"
+ ],
+ "misiones": [
+  {
+   "mision": 1,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 4,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    0,
+    20,
+    40,
+    20
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 20,
+     "g1": 14,
+     "g2": 14,
+     "g3": 14
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 8,
+     "g2": 8,
+     "g3": 8
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 6,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 3,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 6,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 15,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    2,
+    2,
+    6,
+    3,
+    4,
+    6,
+    15
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA5A",
+   "rutina_bonus_cab67": "DA60",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 2,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 6,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    10,
+    5,
+    20,
+    20
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 20,
+     "g1": 14,
+     "g2": 14,
+     "g3": 14
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 8,
+     "g2": 8,
+     "g3": 8
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 5,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 5,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    5,
+    5,
+    2,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA66",
+   "rutina_bonus_cab67": "DA5A",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 3,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 6,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 20,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 10,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    10
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 1,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA76",
+   "rutina_bonus_cab67": "DA5A",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 4,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    10,
+    4,
+    20,
+    20
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 20,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 3,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 1,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA7C",
+   "rutina_bonus_cab67": "DAA8",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 5,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    20,
+    5,
+    20,
+    30
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 30,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 7,
+     "g3": 7
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 3,
+     "g3": 3
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 10,
+   "puntos_por_superviviente_cab37": 1,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA7C",
+   "rutina_bonus_cab67": "DA76",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 6,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    10,
+    30,
+    20,
+    9
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 9,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 7,
+     "g3": 7
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 3,
+     "g3": 3
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 4,
+     "g2": 4,
+     "g3": 4
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 80,
+   "rutina_objetivo_cab65": "DA99",
+   "rutina_bonus_cab67": "DAB8",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 7,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    0,
+    30,
+    40,
+    9
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 9,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 7,
+     "g3": 7
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 3,
+     "g3": 3
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 7,
+     "g3": 7
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 100,
+     "g2": 100,
+     "g3": 100
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "umbral_dano_objetivo_cab35": 1,
+   "puntos_objetivo_cab36": 15,
+   "puntos_por_superviviente_cab37": 0,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DAC3",
+   "rutina_bonus_cab67": "DA93",
+   "rutina_objetivo_destruido_cab63": "EEFC"
+  },
+  {
+   "mision": 8,
+   "ranuras_entidad_iniciales_cab0": 15,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    0,
+    22,
+    40,
+    18
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 18,
+     "g1": 14,
+     "g2": 14,
+     "g3": 14
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 8,
+     "g2": 8,
+     "g3": 8
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 32,
+     "g2": 32,
+     "g3": 32
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 3,
+     "g2": 3,
+     "g3": 3
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 2,
+     "g2": 2,
+     "g3": 2
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 3,
+     "g3": 3
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 20,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DAA2",
+   "rutina_bonus_cab67": "DA93",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 9,
+   "ranuras_entidad_iniciales_cab0": 20,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    15,
+    15,
+    20,
+    15
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 15,
+     "g1": 14,
+     "g2": 14,
+     "g3": 14
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 0,
+     "g1": 32,
+     "g2": 32,
+     "g3": 32
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 3,
+     "g1": 3,
+     "g2": 6,
+     "g3": 6
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 2,
+     "g2": 4,
+     "g3": 4
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 0,
+     "g2": 3,
+     "g3": 3
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    0,
+    3,
+    1,
+    1,
+    1,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 0,
+   "puntos_objetivo_cab36": 0,
+   "puntos_por_superviviente_cab37": 1,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DAD8",
+   "rutina_bonus_cab67": "DAEB",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 10,
+   "ranuras_entidad_iniciales_cab0": 20,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    5,
+    0,
+    30,
+    15
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 15,
+     "g1": 14,
+     "g2": 14,
+     "g3": 14
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 8,
+     "g2": 8,
+     "g3": 8
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 3,
+     "g3": 3
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 7,
+     "g2": 10,
+     "g3": 10
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 5,
+     "g3": 5
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 6,
+     "g3": 6
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 5,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    5
+   ],
+   "umbral_dano_objetivo_cab35": 2,
+   "puntos_objetivo_cab36": 15,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DA93",
+   "rutina_bonus_cab67": "DA5A",
+   "rutina_objetivo_destruido_cab63": "0000"
+  },
+  {
+   "mision": 11,
+   "ranuras_entidad_iniciales_cab0": 20,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    0,
+    25,
+    40,
+    15
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 15,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 4,
+     "g2": 4,
+     "g3": 7
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 3
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 3,
+     "g3": 3
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 2,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 5,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    5
+   ],
+   "umbral_dano_objetivo_cab35": 1,
+   "puntos_objetivo_cab36": 15,
+   "puntos_por_superviviente_cab37": 2,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DA93",
+   "rutina_bonus_cab67": "DAFE",
+   "rutina_objetivo_destruido_cab63": "F1CC"
+  },
+  {
+   "mision": 12,
+   "ranuras_entidad_iniciales_cab0": 20,
+   "refuerzos_por_turno_cab1": 5,
+   "ventana_aparicion_x0_y0_w_h_cab2_5": [
+    0,
+    22,
+    40,
+    18
+   ],
+   "aliens_por_tipo_y_grupos": {
+    "1": {
+     "g0_no_usado_como_cuenta": 18,
+     "g1": 28,
+     "g2": 28,
+     "g3": 28
+    },
+    "2": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 16,
+     "g2": 16,
+     "g3": 16
+    },
+    "3": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 32,
+     "g2": 32,
+     "g3": 32
+    },
+    "4": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 4,
+     "g2": 7,
+     "g3": 7
+    },
+    "5": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 3,
+     "g3": 3
+    },
+    "6": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 3,
+     "g2": 3,
+     "g3": 6
+    },
+    "7": {
+     "g0_no_usado_como_cuenta": 1,
+     "g1": 1,
+     "g2": 1,
+     "g3": 1
+    },
+    "8": {
+     "g0_no_usado_como_cuenta": 4,
+     "g1": 0,
+     "g2": 0,
+     "g3": 0
+    }
+   },
+   "puntos_por_muerte_tipo_1_7": [
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    4
+   ],
+   "umbral_dano_objetivo_cab35": 2,
+   "puntos_objetivo_cab36": 15,
+   "puntos_por_superviviente_cab37": 1,
+   "puntos_por_baja_cab38": 0,
+   "puntos_minimos_cab75": 100,
+   "rutina_objetivo_cab65": "DA93",
+   "rutina_bonus_cab67": "DA76",
+   "rutina_objetivo_destruido_cab63": "0000"
+  }
+ ]
+}

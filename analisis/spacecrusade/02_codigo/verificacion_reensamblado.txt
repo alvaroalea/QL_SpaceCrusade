@@ -1,0 +1,7 @@
+region fija bytes 32768 reensamblado 32768 IDENTICO bloques 68
+region b0 bytes 16384 reensamblado 16384 IDENTICO bloques 35
+region b1 bytes 16384 reensamblado 16384 IDENTICO bloques 5
+region b3 bytes 16384 reensamblado 16384 IDENTICO bloques 6
+region b4 bytes 16384 reensamblado 16384 IDENTICO bloques 16
+region b6g bytes 2588 reensamblado 2588 IDENTICO bloques 7
+region b6t bytes 5684 reensamblado 5684 IDENTICO bloques 1

@@ -1,0 +1,7 @@
+# Graficos de la vista isometrica (bank1:C000-F2D6). Blanco = tinta (atributo 0x47), negro = papel; mascara -> alfa 0.
+# nombre.png ancho alto  celda_w celda_h separador(px)  json  (pixel 1x1, relacion de aspecto 1,0; separadores negros opacos de 1 px; fondo de celda transparente)
+iso_celdas.png 199 165  32 40 1  ../../json/iso/iso_celdas.json
+iso_unidades.png 197 369  48 45 1  ../../json/iso/iso_unidades.json
+iso_marinos.png 165 601  40 29 1  ../../json/iso/iso_marinos.json
+iso_objetos_mision.png 166 83  32 40 1  ../../json/iso/iso_objetos_mision.json
+iso_fondo.png 34 18  32 16 1  ../../json/iso/iso_fondo.json

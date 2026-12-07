@@ -1,0 +1,8 @@
+# reproductor AY + efectos (in-game), org 0xC000
+C000 c entrada_reproductor: A=0 cuadro, A=4 efecto DE, A>=5 silencio
+C0C3 c escribe_ay
+C1D7 c lanza_efecto: DE = n (puntero en C578+2n)
+C279 c avanza_cuadro
+C542 b estado de los canales (IY base del reproductor)
+C578 w tabla de 25 punteros a efectos
+C5AA b datos de los efectos

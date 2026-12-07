@@ -1,0 +1,498 @@
+{
+ "charset": "ASCII + 0x80=á 0x81=í 0x82=é 0x83=ó 0x84=ú 0x85=ñ 0x7F=©; 0x0D = salto de linea; fuente bank3:D75A",
+ "cadenas_bank3_C000_CDB5": [
+  {
+   "addr": "C000",
+   "texto": "\\x05MISIONES  EXPANSION"
+  },
+  {
+   "addr": "C015",
+   "texto": "\\x04 SELECCIONA MISION"
+  },
+  {
+   "addr": "C029",
+   "texto": "\\x04 SELECCIONA GRUPOS"
+  },
+  {
+   "addr": "C03D",
+   "texto": " HECHO"
+  },
+  {
+   "addr": "C044",
+   "texto": "\n\n\\x05LOS MARINOS DE\n\nLA NAVE\n\nSE HAN PERDIDO\n\n"
+  },
+  {
+   "addr": "C071",
+   "texto": "\nPulsa fuego.     "
+  },
+  {
+   "addr": "C084",
+   "texto": "\\x06INSERTA DIS.CARG/GRAB\n   y pulsa fuego.\n\nSi el disco es nuevo,\ndebe formatearse."
+  },
+  {
+   "addr": "C0D6",
+   "texto": "\\x05INSERTA CINTA DATOS\n    y pulsa fuego."
+  },
+  {
+   "addr": "C0FE",
+   "texto": "\\x02ERROR EN CARG"
+  },
+  {
+   "addr": "C10D",
+   "texto": "COMANDANTE SELECC. ARMA"
+  },
+  {
+   "addr": "C125",
+   "texto": "SELECCIONA EQUIPO"
+  },
+  {
+   "addr": "C137",
+   "texto": "ORDENES"
+  },
+  {
+   "addr": "C13F",
+   "texto": "\\x06  MARINOS SELEC.\n     ARMAS"
+  },
+  {
+   "addr": "C15C",
+   "texto": "MARINOS"
+  },
+  {
+   "addr": "C164",
+   "texto": "\nCOMODORO NODRIZA\nMISION SECUNDARIA:\nEl mensaje dice...\n\n"
+  },
+  {
+   "addr": "C19E",
+   "texto": "INFORME DE MISION"
+  },
+  {
+   "addr": "C1B0",
+   "texto": "Felicidades, has \nlogrado esta misión\n\n"
+  },
+  {
+   "addr": "C1D8",
+   "texto": "Mala suerte has perdido\nesta misión\n\n"
+  },
+  {
+   "addr": "C1FE",
+   "texto": "Has logrado esta Misión\n\n"
+  },
+  {
+   "addr": "C218",
+   "texto": "Has perdido esta misión\n\n"
+  },
+  {
+   "addr": "C232",
+   "texto": "Registro misión:- "
+  },
+  {
+   "addr": "C245",
+   "texto": "COMERC."
+  },
+  {
+   "addr": "C24D",
+   "texto": "\\x07ESTADO"
+  },
+  {
+   "addr": "C255",
+   "texto": "Punt.: "
+  },
+  {
+   "addr": "C25D",
+   "texto": "Víct.: "
+  },
+  {
+   "addr": "C265",
+   "texto": "\\x06Bien hecho, has\n\n ganado la Campaña."
+  },
+  {
+   "addr": "C28B",
+   "texto": "\\x06Los puntos mínimos necesarios\npara la misión\nson "
+  },
+  {
+   "addr": "C2BE",
+   "texto": " puntos.\n"
+  },
+  {
+   "addr": "C2C8",
+   "texto": "\\x07Pulsa tecla y \nselecc.  joystick:\n\n\n\\x061: SINCLAIR    \n\\x052: KEMPSTON    \n\\x043: TECLADO     "
+  },
+  {
+   "addr": "C320",
+   "texto": "\\x05Teclea Cód. Grupo:   "
+  },
+  {
+   "addr": "C337",
+   "texto": "\\x05Cód. Grab. Grupo:    \n"
+  },
+  {
+   "addr": "C34F",
+   "texto": "\\x07Pulsa fuego para cont.,\nQ para salir.       "
+  },
+  {
+   "addr": "C37D",
+   "texto": "\n\\x05Para más detalles lee    \nel manual.           "
+  },
+  {
+   "addr": "C3AF",
+   "texto": "\\x06     SPACE CRUSADE © 1991\n     Hasbro Bradley Inc.       \nTodos los derechos reservados. \n\n\\x07 Space Crusade se ha producido \n      en asociación con        \n     GAMES WORKSHOP Ltd.       \n\n\\x05 'Space Marines' es propiedad  \n    de GAMES WORKSHOP Ltd.     \n\n\\x06Software © 1992 Gremlin Graphics\n          Software Ltd.   \n\n\\x03  Programación -\\x05 Paul Hiley\n\\x03  Gráficos de  -\\x05 Ade Carless\n\\x03  Producido por-\\x05 Peter J. Cook\n\\x03  Música de  - -\\x05 IMAGITEC"
+  },
+  {
+   "addr": "C567",
+   "texto": "\\x13SELECCIONA MARINO "
+  },
+  {
+   "addr": "C57B",
+   "texto": "  INFORMANDO DE   "
+  },
+  {
+   "addr": "C58E",
+   "texto": " SIN ARMAS PESADAS"
+  },
+  {
+   "addr": "C5A1",
+   "texto": ">RELANZAR PUNTOS? "
+  },
+  {
+   "addr": "C5B4",
+   "texto": " MALFUNCIONAMIENTO"
+  },
+  {
+   "addr": "C5C7",
+   "texto": " \"NO EN LA NAVE!  "
+  },
+  {
+   "addr": "C5DA",
+   "texto": " ARMA INTERFERIDA "
+  },
+  {
+   "addr": "C5ED",
+   "texto": "  AUTODEFENSAS    "
+  },
+  {
+   "addr": "C600",
+   "texto": " TRAMPA EXPLOSION "
+  },
+  {
+   "addr": "C613",
+   "texto": "   SIN MUNICION   "
+  },
+  {
+   "addr": "C626",
+   "texto": "     DEFENSA      "
+  },
+  {
+   "addr": "C639",
+   "texto": "CONTROLES PRINCIP."
+  },
+  {
+   "addr": "C64C",
+   "texto": "SELECC. COMPUERTA "
+  },
+  {
+   "addr": "C65F",
+   "texto": " ANDROIDE SUICIDA "
+  },
+  {
+   "addr": "C672",
+   "texto": " FALLO DE ANDROIDE"
+  },
+  {
+   "addr": "C685",
+   "texto": " ASALTO MECANICO  "
+  },
+  {
+   "addr": "C698",
+   "texto": " ATAQUE PSIQUICO  "
+  },
+  {
+   "addr": "C6AB",
+   "texto": " TURNOS RESTANTES "
+  },
+  {
+   "addr": "C6BE",
+   "texto": "   PULSA FUEGO    "
+  },
+  {
+   "addr": "C6D1",
+   "texto": " ESCAN DE NODRIZA "
+  },
+  {
+   "addr": "C6E4",
+   "texto": "VOLVER A DISPARAR "
+  },
+  {
+   "addr": "C6F7",
+   "texto": " REINO DEL CAOS   "
+  },
+  {
+   "addr": "C70A",
+   "texto": "ESCOMBROS      "
+  },
+  {
+   "addr": "C71A",
+   "texto": "HUEVOS         "
+  },
+  {
+   "addr": "C72A",
+   "texto": "RECIP. CEREBRO "
+  },
+  {
+   "addr": "C73A",
+   "texto": "RADIACTIVO     "
+  },
+  {
+   "addr": "C74A",
+   "texto": "ARMA           "
+  },
+  {
+   "addr": "C75A",
+   "texto": "\"CUBO DEL CAOS!"
+  },
+  {
+   "addr": "C76A",
+   "texto": "PANEL          "
+  },
+  {
+   "addr": "C77A",
+   "texto": "PUNTO DEBIL    "
+  },
+  {
+   "addr": "C78A",
+   "texto": "ENERGIA NUCLEAR"
+  },
+  {
+   "addr": "C79A",
+   "texto": "\\x0f BLOOD ANGELS "
+  },
+  {
+   "addr": "C7AA",
+   "texto": "IMPERIAL FISTS"
+  },
+  {
+   "addr": "C7B9",
+   "texto": "ULTRA  MARINES"
+  },
+  {
+   "addr": "C7C8",
+   "texto": "\\x14Sargento           "
+  },
+  {
+   "addr": "C7DD",
+   "texto": "Teniente Junior    "
+  },
+  {
+   "addr": "C7F1",
+   "texto": "Teniente Senior    "
+  },
+  {
+   "addr": "C805",
+   "texto": "Capitán Junior     "
+  },
+  {
+   "addr": "C819",
+   "texto": "Capitán Senior     "
+  },
+  {
+   "addr": "C82D",
+   "texto": "Capitán Supremo    "
+  },
+  {
+   "addr": "C841",
+   "texto": "\\x10NO IDENTIFICADO"
+  },
+  {
+   "addr": "C852",
+   "texto": "GRETCHIN       "
+  },
+  {
+   "addr": "C862",
+   "texto": "ORK            "
+  },
+  {
+   "addr": "C872",
+   "texto": "ROBAGENES   "
+  },
+  {
+   "addr": "C882",
+   "texto": "MARINO DEL CAOS"
+  },
+  {
+   "addr": "C892",
+   "texto": "COMANDANTE CAOS"
+  },
+  {
+   "addr": "C8A2",
+   "texto": "ANDROIDE       "
+  },
+  {
+   "addr": "C8B2",
+   "texto": "ACORAZADO      "
+  },
+  {
+   "addr": "C8C2",
+   "texto": "NO IDENTIFICADO"
+  },
+  {
+   "addr": "C8D2",
+   "texto": "ESCOMBROS      "
+  },
+  {
+   "addr": "C8E2",
+   "texto": "\\x17Buscar y Destruir     "
+  },
+  {
+   "addr": "C8FA",
+   "texto": "Eliminar y Sobrevivir "
+  },
+  {
+   "addr": "C911",
+   "texto": "Desactivar nave alien."
+  },
+  {
+   "addr": "C928",
+   "texto": "Localizar y Rescatar  "
+  },
+  {
+   "addr": "C93F",
+   "texto": "Localizar y Recuperar "
+  },
+  {
+   "addr": "C956",
+   "texto": "Liquidar y Retirarse  "
+  },
+  {
+   "addr": "C96D",
+   "texto": "Detención             "
+  },
+  {
+   "addr": "C984",
+   "texto": "Exterminar            "
+  },
+  {
+   "addr": "C99B",
+   "texto": "Localizar y Exterminar"
+  },
+  {
+   "addr": "C9B2",
+   "texto": "Sabotaje y Retirada   "
+  },
+  {
+   "addr": "C9C9",
+   "texto": "Destruir nave alien.17"
+  },
+  {
+   "addr": "C9E0",
+   "texto": "Destruir Cubo de Caos "
+  },
+  {
+   "addr": "C9F7",
+   "texto": "\\x06Pon contador a 0.\n\\x05Detén la cinta."
+  },
+  {
+   "addr": "CA1B",
+   "texto": "\\x05Rebobina la cinta\n"
+  },
+  {
+   "addr": "CA2F",
+   "texto": "\\x05Pulsa Play"
+  },
+  {
+   "addr": "CA3B",
+   "texto": "\\x05Error de cinta\n"
+  },
+  {
+   "addr": "CA4C",
+   "texto": "Destruye el\nAndroide solitario\nde a bordo."
+  },
+  {
+   "addr": "CA77",
+   "texto": "Busca y destruye\nel Acorazado."
+  },
+  {
+   "addr": "CA96",
+   "texto": "El enemigo ha\ndesplegado cinco\nMarinos del Caos,\nun equipo de\nmarinos debe\nbuscarlos y\ndestruirlos."
+  },
+  {
+   "addr": "CAFA",
+   "texto": "Destruye el panel\nde control de\nmotores situado en\nla sala de\nmáquinas."
+  },
+  {
+   "addr": "CB42",
+   "texto": "Busca y destruye\nel Acorazado y un\nAndroide."
+  },
+  {
+   "addr": "CB6F",
+   "texto": "Localiza y\ndestruye la fuente\nradiactiva. Bastan\ndos o más disparos\npara destruir la\nfuente de RA."
+  },
+  {
+   "addr": "CBD2",
+   "texto": "Busca y destruye\nel paquete de\nenergía nuclear,\npara lo que\nnecesitarás dos o\nmás disparos."
+  },
+  {
+   "addr": "CC2E",
+   "texto": "Mata tantos\nRobagenes\nadultos como sea\nposible. Si sólo\nse despliega un\nequipo de marinos\nal menos deben\ndestruirse diez\nabosrbealmas\nadultos."
+  },
+  {
+   "addr": "CCC0",
+   "texto": "Hay tres Androides\na bordo infestados\npor un virus\ninformático que no\ndebe abandonar la\nnave alienígena.\nBusca y destruye\nlos tres\nAndroides."
+  },
+  {
+   "addr": "CD4E",
+   "texto": "Activa la\nautodestrucción en\nla sala de control\ndestruyendo el\npanel de control\ncon dos o más\ndisparos."
+  }
+ ],
+ "mensajes_barra_estado_C568_19B": [
+  "SELECCIONA MARINO",
+  "  INFORMANDO DE",
+  " SIN ARMAS PESADAS",
+  ">RELANZAR PUNTOS?",
+  " MALFUNCIONAMIENTO",
+  " \"NO EN LA NAVE!",
+  " ARMA INTERFERIDA",
+  "  AUTODEFENSAS",
+  " TRAMPA EXPLOSION",
+  "   SIN MUNICION",
+  "     DEFENSA",
+  "CONTROLES PRINCIP.",
+  "SELECC. COMPUERTA",
+  " ANDROIDE SUICIDA",
+  " FALLO DE ANDROIDE",
+  " ASALTO MECANICO",
+  " ATAQUE PSIQUICO",
+  " TURNOS RESTANTES",
+  "   PULSA FUEGO",
+  " ESCAN DE NODRIZA",
+  "VOLVER A DISPARAR",
+  " REINO DEL CAOS"
+ ],
+ "informes_fin_mision_bank3_CDB6_comprimido": [
+  "El Imperio está muy disgustado\ncon tu incompetencia. Tienes\nsuerte de que sólo te despojen\nde las insignias honoríficas\nque habías ganado.",
+  "Lo has hecho muy mal. El\nImperio está disgustado con tu\nbajo rendimiento e inadecuado\nliderato. Vas a ser despojado\nde las insignias honoríficas\nque podías haber ganado.",
+  "Fue un intento aceptable y te\nhan concedido una insignia de\nhonor como reconocimiento de\ntu valía.",
+  "El Imperio está contento con\ntu fantástico rendimiento y te\nha concedido una insignia de\nhonor, pero espera mejores\ncosas en tu próxima misión.",
+  "Fue un buen rendimiento, que\nte ha puesto en buen lugar a\nlos ojos del Imperio, el cual\nte ha concedido dos insignias\nde honor.",
+  "Felicidades, fue un\nrendimiento heroico. Te han\nconcedido tres insignias de\nhonor y te agradezco que nos\nhayas librado de la escoria\nalienígena.",
+  "No sólo te has deshonrado con\ntu bajo rendimiento, sino que\nno has logrado el objetivo de\ntu misión principal.",
+  "Tu rendimiento fue bastante\nadecuado, no lograste\ncompletar el objetivo de tu\nmisión principal.",
+  "Sin embargo, tu rendimiento\npodía haber sido mejor, ya que\nno lograste el objetivo de tu\nmisión principal.",
+  "El Imperio está contento de\nescuchar el informe de que has\ncompletado con éxito el\nobjetivo de tu misión\nprincipal.",
+  "Has muerto como un héroe\nsirviendo al Imperio. Una\nguardia completa de honor mira\ncómo tu ataúd es enviado\nceremoniosamente a la\ntranquilidad del espacio.",
+  "Tu Comandante ha muerto. Un\nnuevo Comandante con el rango\nde Sargento dirigirá la\nsiguiente misión.",
+  "Felicidades, estamos contentos\nde otorgarte el rango de\nCapitán Supremo, un honor que\nsólo se concede a unos pocos,\nesa extraña raza de\ncomandantes que han probado\nfirmemente su valor y\nhabilidad completando todos\nsus objetivos principales."
+ ],
+ "briefings_bank3_D214_comprimido": [
+  "Busca y destruye el Acorazado.\nLos Alienígenas han bloqueado\nalgunos corredores con\nescombros. Límpialos con uno o\nmás disparos.",
+  "El Imperio no ha logrado\ndestruir todos los Alienígenas\nde a bordo utilizando armas\nbacteriólogicas\nexperimentales. Elimina los\nAlienígenas y cualquier Marino\nde otro Grupo, ya que sólo hay\nun antídoto disponible en la\nNave Nodriza para un grupo de\nMarinos. Si sólo se despliega\nun Grupo de Marinos elimina\nlos cinco Marinos del Caos\ninfestados.",
+  "Desactiva la nave alienígena\ndestruyendo el panel de\ncontrol situado en la sala de\nmáquinas. El panel requiere\ndos o más disparos para\ndestruirlo.",
+  "Localiza el recipiente que\nprotege el cerebro de los\nmejores científicos del\nImperio y devuélvelo al dique.",
+  "Un escuadrón de marinos ha\nsido barrido mientras probaba\nun arma experimental secreta.\nLocaliza el arma experimental\ny devuélvela al dique.",
+  "Inteligencia informa que la\nnave alienígena tiene tres\ncompuertas exteriores. Abre\nuna de ellas y retírate del\nvacío que se extenderá al\nresto de la nave.",
+  "Se han detectado Alienígenas\nen una nave a la deriva. Debes\ndestruir tantos Alienígenas\ncomo sea posible. Inteligencia\ninforma de una fuente\nradiactiva a bordo que se sabe\nque a veces provoca falsas\nlecturas de escáner. Si sólo\nse despliega un equipo de\nmarinos al menos 15\nalienígenas deben ser\ndestruidos.",
+  "Hay informes de una raza muy\npeligrosa de alienígenas\napodados Robagenes a bordo.\nElimina a todos los\nRobagenes que encuentres.\nSi sólo se despliega un equipo\nde marinos al menos diez\nRobagenes deben ser\ndestruidos.",
+  "Se informa que hay huevos de\nRobagenes ocultos a bordo.\nLocaliza la incubadora de\nhuevos y destruye tantos\nhuevos de Robagenes como\npuedas. Los huevos sólo pueden\ndestruirse con uno o más\ndisparos. Si sólo se despliega\nun equipo de marinos todos los\nhuevos deben ser destruidos.",
+  "Inteligencia informa del\ndescubrimiento de un punto\ndébil en el casco exterior.\nLocalízalo, abre un agujero en\nel casco, bastarán tres o más\ndisparos, retírate del vacío\nque se extenderá por toda la\nnave.",
+  "Inteligencia informa que los\nAlienígenas no han activado el\nmecanismo de autodestrucción\nde la nave. Actívalo\ndestruyendo el panel de\ncontrol de la sala de control\ncon dos o más disparos.",
+  "Inteligencia informa que los\nAlienígenas están protegiendo\n'El Cubo del Caos', un\ndispositivo que está a punto\nde ser terminado. Si este\ndispositivo sobrevive, los\nAlienígenas planean utilizarlo\npara abrir un agujero en la\nestructura de espacio y tiempo\ny permitir que el reino del\nCaos entre por él. El Cubo\nrequiere tres o más disparos."
+ ]
+}

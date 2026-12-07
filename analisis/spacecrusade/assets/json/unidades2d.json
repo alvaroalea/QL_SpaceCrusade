@@ -1,0 +1,103 @@
+{
+ "marinos": {
+  "base": "4:CE08",
+  "sprites": 3,
+  "bytes_por_sprite": 68,
+  "atributo_grupo": {
+   "BA": 2,
+   "IF": 6,
+   "UM": 5
+  },
+  "nota": "E0B2: C=2 si n<5, 6 si n<10, 5 si no; escribe C en los 6 bytes de atributo (CE08,CE4A,CE4C,CE8E,CE90,CED2)"
+ },
+ "CDF0": [
+  "D378",
+  "D668",
+  "D404",
+  "D800",
+  "D59C",
+  "D734",
+  "D4D0",
+  "D8CC",
+  "D954",
+  "D9DC",
+  "DA64",
+  "DC4A"
+ ],
+ "nombres": {
+  "0": "blip (oculto)",
+  "1": "Gretchin",
+  "2": "Ork",
+  "3": "Robagenes",
+  "4": "Marino del Caos",
+  "5": "Comandante del Caos",
+  "6": "Androide",
+  "7": "Acorazado cuadrante 0",
+  "8": "Acorazado cuadrante 1",
+  "9": "Acorazado cuadrante 2",
+  "10": "Acorazado cuadrante 3",
+  "11": "objeto tipo 9 (huevo/panel)"
+ },
+ "orientacion": {
+  "tabla": "4:E12F",
+  "entradas": [
+   {
+    "orientacion": 1,
+    "offset_sprite": 0,
+    "espejo_h": false,
+    "volteo_v": true
+   },
+   {
+    "orientacion": 2,
+    "offset_sprite": 0,
+    "espejo_h": false,
+    "volteo_v": false
+   },
+   {
+    "orientacion": 3,
+    "offset_sprite": 68,
+    "espejo_h": true,
+    "volteo_v": false
+   },
+   {
+    "orientacion": 4,
+    "offset_sprite": 68,
+    "espejo_h": false,
+    "volteo_v": false
+   },
+   {
+    "orientacion": 5,
+    "offset_sprite": 136,
+    "espejo_h": false,
+    "volteo_v": false
+   },
+   {
+    "orientacion": 6,
+    "offset_sprite": 136,
+    "espejo_h": true,
+    "volteo_v": false
+   },
+   {
+    "orientacion": 7,
+    "offset_sprite": 136,
+    "espejo_h": false,
+    "volteo_v": true
+   },
+   {
+    "orientacion": 8,
+    "offset_sprite": 136,
+    "espejo_h": true,
+    "volteo_v": true
+   }
+  ]
+ },
+ "hoja": {
+  "celda_w": 16,
+  "celda_h": 16,
+  "separador": 1,
+  "columnas": 8,
+  "filas": 15,
+  "ancho": 137,
+  "alto": 256
+ }
+}

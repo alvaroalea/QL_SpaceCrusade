@@ -1,0 +1,7 @@
+# bank 3 (org 0xC000): textos, fuente
+C000 t cadenas de interfaz
+C568 t mensajes de la barra de estado (19 bytes)
+CDB6 b informes de fin de mision (flujo LZ)
+D214 b briefings (flujo LZ)
+D75A b fuente de 256 caracteres de 8 bytes
+DC3C b grupos por defecto (486 bytes = 3 x 162)

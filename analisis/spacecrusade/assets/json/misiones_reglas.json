@@ -1,0 +1,3087 @@
+{
+ "descripcion": "Reglas propias de cada mision (T014). Origen: registro bank0 E1A8[n] (cabecera 0x77 B + listas) y snapshot de mision (oraculo Z80, 1 grupo Blood Angels). Ver 11_misiones_cartas.md.",
+ "misiones": [
+  {
+   "mision": 1,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:E98D",
+   "cab_bytes_0_4": "0f04001428",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     14,
+     14,
+     14
+    ],
+    "2": [
+     8,
+     8,
+     8
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     4,
+     4
+    ],
+    "5": [
+     1,
+     1,
+     1
+    ],
+    "6": [
+     1,
+     1,
+     1
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 2,
+    "2": 2,
+    "3": 6,
+    "4": 3,
+    "5": 4,
+    "6": 6,
+    "7": 15
+   },
+   "puntos_por_destruir_tipo9": 4,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 17,
+    "y": 34
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": false,
+    "x": 0,
+    "y": 0,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": null,
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": null
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "ESCOMBROS",
+   "objetivo_principal_rutina": "0:DA5A",
+   "objetivo_principal": {
+    "formula": "c6",
+    "detalle": "puntos de muerte del Acorazado (contador k6 = grupo+0x36)"
+   },
+   "secundaria_rutina": "0:DA60",
+   "secundaria": {
+    "formula": "c5",
+    "detalle": "puntos de muerte del Androide (k5 = +0x35)"
+   },
+   "secundaria_texto": "Destruye el\rAndroide solitario\rde a bordo.",
+   "init_rutina": "0:EA04",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      4,
+      12
+     ],
+     [
+      35,
+      12
+     ],
+     [
+      19,
+      15
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      28
+     ],
+     [
+      35,
+      28
+     ],
+     [
+      4,
+      31
+     ],
+     [
+      28,
+      31
+     ]
+    ],
+    "verticales_xy": [
+     [
+      9,
+      5
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      30,
+      6
+     ],
+     [
+      30,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      17,
+      17
+     ],
+     [
+      22,
+      17
+     ],
+     [
+      15,
+      24
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      32,
+      24
+     ],
+     [
+      12,
+      34
+     ],
+     [
+      22,
+      34
+     ],
+     [
+      32,
+      35
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 7,
+     "y": 10,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 1,
+     "x": 7,
+     "y": 11,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 2,
+     "x": 8,
+     "y": 11,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 3,
+     "x": 31,
+     "y": 10,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 4,
+     "x": 32,
+     "y": 10,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 5,
+     "x": 32,
+     "y": 11,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 6,
+     "x": 7,
+     "y": 29,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 7,
+     "x": 8,
+     "y": 29,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 8,
+     "x": 7,
+     "y": 30,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 9,
+     "x": 32,
+     "y": 29,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 10,
+     "x": 31,
+     "y": 30,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 11,
+     "x": 32,
+     "y": 30,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 40,
+     "x": 17,
+     "y": 34,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 1,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 2,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:EA67",
+   "cab_bytes_0_4": "0f060a0514",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     14,
+     14,
+     14
+    ],
+    "2": [
+     8,
+     8,
+     8
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     0,
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0,
+     0
+    ],
+    "6": [
+     4,
+     4,
+     4
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 5,
+    "5": 5,
+    "6": 2,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 1,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 24,
+    "y": 13
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": false,
+    "x": 0,
+    "y": 0,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": null,
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": null
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "ESCOMBROS",
+   "objetivo_principal_rutina": "0:DA66",
+   "objetivo_principal": {
+    "formula": "c9+c3+c4",
+    "detalle": "k9 (+0x39, bajas propias; cab[0x38]=0 siempre) + k3 (Marino del Caos) + k4 (Comandante del Caos)"
+   },
+   "secundaria_rutina": "0:DA5A",
+   "secundaria": {
+    "formula": "c6",
+    "detalle": "puntos de muerte del Acorazado (contador k6 = grupo+0x36)"
+   },
+   "secundaria_texto": "Busca y destruye\rel Acorazado.",
+   "init_rutina": "0:EADE",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      9,
+      3
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      15,
+      26
+     ],
+     [
+      26,
+      30
+     ],
+     [
+      5,
+      31
+     ],
+     [
+      18,
+      31
+     ]
+    ],
+    "verticales_xy": [
+     [
+      12,
+      6
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      33,
+      5
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      32,
+      22
+     ],
+     [
+      36,
+      32
+     ],
+     [
+      3,
+      33
+     ],
+     [
+      8,
+      33
+     ],
+     [
+      15,
+      33
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 21,
+     "y": 9,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 1,
+     "x": 22,
+     "y": 10,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 2,
+     "x": 22,
+     "y": 11,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 3,
+     "x": 19,
+     "y": 15,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 4,
+     "x": 20,
+     "y": 15,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 5,
+     "x": 20,
+     "y": 16,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 6,
+     "x": 20,
+     "y": 17,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 7,
+     "x": 18,
+     "y": 19,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 8,
+     "x": 17,
+     "y": 20,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 9,
+     "x": 24,
+     "y": 18,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 10,
+     "x": 25,
+     "y": 17,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 11,
+     "x": 27,
+     "y": 13,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 12,
+     "x": 27,
+     "y": 14,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 13,
+     "x": 27,
+     "y": 15,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 14,
+     "x": 28,
+     "y": 13,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 15,
+     "x": 30,
+     "y": 15,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 16,
+     "x": 30,
+     "y": 16,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 17,
+     "x": 25,
+     "y": 32,
+     "tipo_real": 5,
+     "estado_tipo": 5,
+     "vida": 1,
+     "orientacion": 4,
+     "visible": true
+    },
+    {
+     "idx": 18,
+     "x": 26,
+     "y": 32,
+     "tipo_real": 4,
+     "estado_tipo": 4,
+     "vida": 1,
+     "orientacion": 1,
+     "visible": true
+    },
+    {
+     "idx": 19,
+     "x": 27,
+     "y": 32,
+     "tipo_real": 4,
+     "estado_tipo": 4,
+     "vida": 1,
+     "orientacion": 3,
+     "visible": true
+    },
+    {
+     "idx": 20,
+     "x": 27,
+     "y": 33,
+     "tipo_real": 4,
+     "estado_tipo": 4,
+     "vida": 1,
+     "orientacion": 4,
+     "visible": true
+    },
+    {
+     "idx": 21,
+     "x": 26,
+     "y": 33,
+     "tipo_real": 4,
+     "estado_tipo": 4,
+     "vida": 1,
+     "orientacion": 4,
+     "visible": true
+    },
+    {
+     "idx": 40,
+     "x": 24,
+     "y": 13,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 2,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 3,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:EB79",
+   "cab_bytes_0_4": "0f06141414",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     4,
+     4
+    ],
+    "5": [
+     1,
+     1,
+     1
+    ],
+    "6": [
+     4,
+     4,
+     4
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 10
+   },
+   "puntos_por_destruir_tipo9": 10,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 30,
+    "y": 30
+   },
+   "zona_objetivo_rect": {
+    "x": 33,
+    "y": 33,
+    "w": 6,
+    "h": 6
+   },
+   "objeto": {
+    "presente": false,
+    "x": 0,
+    "y": 0,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": null,
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": null
+   },
+   "multiplicador_supervivientes": 1,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "PANEL",
+   "objetivo_principal_rutina": "0:DA76",
+   "objetivo_principal": {
+    "formula": "c8",
+    "detalle": "k8 (+0x38): puntos acumulados por destruir entidades de tipo 9 (cab[0x29] cada una)"
+   },
+   "secundaria_rutina": "0:DA5A",
+   "secundaria": {
+    "formula": "c6",
+    "detalle": "puntos de muerte del Acorazado (contador k6 = grupo+0x36)"
+   },
+   "secundaria_texto": "Busca y destruye\rel Acorazado.",
+   "init_rutina": "0:EBF0",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      11,
+      6
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      28,
+      12
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      5,
+      22
+     ],
+     [
+      10,
+      22
+     ],
+     [
+      33,
+      23
+     ],
+     [
+      11,
+      26
+     ],
+     [
+      25,
+      31
+     ],
+     [
+      35,
+      32
+     ],
+     [
+      5,
+      36
+     ]
+    ],
+    "verticales_xy": [
+     [
+      21,
+      5
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      31,
+      9
+     ],
+     [
+      36,
+      7
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      18,
+      8
+     ],
+     [
+      19,
+      17
+     ],
+     [
+      26,
+      17
+     ],
+     [
+      31,
+      17
+     ],
+     [
+      36,
+      26
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      13,
+      18
+     ],
+     [
+      19,
+      25
+     ],
+     [
+      29,
+      26
+     ],
+     [
+      9,
+      28
+     ],
+     [
+      9,
+      33
+     ],
+     [
+      15,
+      33
+     ],
+     [
+      22,
+      33
+     ],
+     [
+      32,
+      35
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 35,
+     "y": 35,
+     "tipo_real": 9,
+     "estado_tipo": 9,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": true
+    },
+    {
+     "idx": 40,
+     "x": 30,
+     "y": 30,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 1,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 4,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:EC4B",
+   "cab_bytes_0_4": "0f050a0414",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     4,
+     4
+    ],
+    "5": [
+     1,
+     1,
+     1
+    ],
+    "6": [
+     4,
+     4,
+     4
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 3
+   },
+   "puntos_por_destruir_tipo9": 0,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 20,
+    "y": 5
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": true,
+    "x": 15,
+    "y": 8,
+    "portatil": true,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": "RECIP. CEREBRO",
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": "4:DB3A"
+   },
+   "multiplicador_supervivientes": 1,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": null,
+   "objetivo_principal_rutina": "0:DA7C",
+   "objetivo_principal": {
+    "formula": "portador",
+    "detalle": "20 si algun marino del grupo tiene +0x4C b7 (lleva el objeto; no se comprueba posicion ni que siga vivo)"
+   },
+   "secundaria_rutina": "0:DAA8",
+   "secundaria": {
+    "formula": "c3+c4==10",
+    "detalle": "20 si k3+k4 == 10 (cinco Marinos del Caos muertos con 2 pts cada uno)"
+   },
+   "secundaria_texto": "El enemigo ha\rdesplegado cinco\rMarinos del Caos,\run equipo de\rmarinos debe\rbuscarlos y\rdestruirlos.",
+   "init_rutina": null,
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      15,
+      3
+     ],
+     [
+      10,
+      14
+     ],
+     [
+      22,
+      14
+     ],
+     [
+      2,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      7,
+      22
+     ],
+     [
+      34,
+      22
+     ],
+     [
+      15,
+      25
+     ],
+     [
+      5,
+      33
+     ],
+     [
+      10,
+      33
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      33,
+      30
+     ],
+     [
+      25,
+      33
+     ],
+     [
+      33,
+      33
+     ]
+    ],
+    "verticales_xy": [
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      28,
+      5
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      31,
+      12
+     ],
+     [
+      35,
+      11
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      31,
+      18
+     ],
+     [
+      18,
+      32
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 40,
+     "x": 20,
+     "y": 5,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 4,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 5,
+   "puertas_exteriores_vecino_0x20": [
+    {
+     "tipo": "H",
+     "x": 32,
+     "y": 2
+    },
+    {
+     "tipo": "H",
+     "x": 32,
+     "y": 38
+    },
+    {
+     "tipo": "V",
+     "x": 38,
+     "y": 20
+    }
+   ],
+   "registro": "0:ECFA",
+   "cab_bytes_0_4": "0f05140514",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     7,
+     7
+    ],
+    "5": [
+     1,
+     3,
+     3
+    ],
+    "6": [
+     4,
+     4,
+     4
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "6": 2,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 10,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 31,
+    "y": 18
+   },
+   "zona_objetivo_rect": {
+    "x": 27,
+    "y": 28,
+    "w": 8,
+    "h": 7
+   },
+   "objeto": {
+    "presente": true,
+    "x": 33,
+    "y": 20,
+    "portatil": true,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 10,
+    "nombre": "ARMA",
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": "4:DBC2"
+   },
+   "multiplicador_supervivientes": 1,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "PANEL",
+   "objetivo_principal_rutina": "0:DA7C",
+   "objetivo_principal": {
+    "formula": "portador",
+    "detalle": "20 si algun marino del grupo tiene +0x4C b7 (lleva el objeto; no se comprueba posicion ni que siga vivo)"
+   },
+   "secundaria_rutina": "0:DA76",
+   "secundaria": {
+    "formula": "c8",
+    "detalle": "k8 (+0x38): puntos acumulados por destruir entidades de tipo 9 (cab[0x29] cada una)"
+   },
+   "secundaria_texto": "Destruye el panel\rde control de\rmotores situado en\rla sala de\rmquinas.",
+   "init_rutina": "0:ED71",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      22,
+      13
+     ],
+     [
+      32,
+      13
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      31,
+      16
+     ],
+     [
+      18,
+      21
+     ],
+     [
+      31,
+      24
+     ],
+     [
+      9,
+      27
+     ],
+     [
+      17,
+      26
+     ],
+     [
+      30,
+      27
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      32,
+      38
+     ]
+    ],
+    "verticales_xy": [
+     [
+      6,
+      14
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      20,
+      15
+     ],
+     [
+      35,
+      20
+     ],
+     [
+      13,
+      23
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      38,
+      20
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 27,
+     "y": 30,
+     "tipo_real": 9,
+     "estado_tipo": 9,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": true
+    },
+    {
+     "idx": 1,
+     "x": 27,
+     "y": 31,
+     "tipo_real": 9,
+     "estado_tipo": 9,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": true
+    },
+    {
+     "idx": 2,
+     "x": 27,
+     "y": 32,
+     "tipo_real": 9,
+     "estado_tipo": 9,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": true
+    },
+    {
+     "idx": 40,
+     "x": 31,
+     "y": 18,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 1,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 6,
+   "puertas_exteriores_vecino_0x20": [
+    {
+     "tipo": "H",
+     "x": 18,
+     "y": 38
+    },
+    {
+     "tipo": "V",
+     "x": 37,
+     "y": 32
+    },
+    {
+     "tipo": "V",
+     "x": 1,
+     "y": 32
+    }
+   ],
+   "registro": "0:EDBA",
+   "cab_bytes_0_4": "0f050a1e14",
+   "puntos_minimos": 80,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     7,
+     7
+    ],
+    "5": [
+     1,
+     3,
+     3
+    ],
+    "6": [
+     4,
+     4,
+     4
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 8,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 18,
+    "y": 31
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": false,
+    "x": 0,
+    "y": 0,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": null,
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": null
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": null,
+   "objetivo_principal_rutina": "0:DA99",
+   "objetivo_principal": {
+    "formula": "compuerta",
+    "detalle": "0x80 si grupo+0x0E b7 (se abrio una puerta contigua a casilla 0x20 = vacio exterior)"
+   },
+   "secundaria_rutina": "0:DAB8",
+   "secundaria": {
+    "formula": "c6+c5",
+    "detalle": "Acorazado + Androide"
+   },
+   "secundaria_texto": "Busca y destruye\rel Acorazado y un\rAndroide.",
+   "init_rutina": null,
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      24,
+      6
+     ],
+     [
+      23,
+      15
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      18,
+      35
+     ],
+     [
+      15,
+      13
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      18,
+      38
+     ]
+    ],
+    "verticales_xy": [
+     [
+      26,
+      22
+     ],
+     [
+      26,
+      32
+     ],
+     [
+      21,
+      12
+     ],
+     [
+      23,
+      31
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      15,
+      31
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      17
+     ],
+     [
+      12,
+      30
+     ],
+     [
+      37,
+      32
+     ],
+     [
+      1,
+      32
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 40,
+     "x": 18,
+     "y": 31,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 2,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 7,
+   "puertas_exteriores_vecino_0x20": [
+    {
+     "tipo": "V",
+     "x": 26,
+     "y": 13
+    },
+    {
+     "tipo": "V",
+     "x": 33,
+     "y": 15
+    },
+    {
+     "tipo": "V",
+     "x": 11,
+     "y": 21
+    }
+   ],
+   "registro": "0:EE57",
+   "cab_bytes_0_4": "0f05001e28",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     1,
+     1,
+     1
+    ],
+    "4": [
+     4,
+     7,
+     7
+    ],
+    "5": [
+     1,
+     3,
+     3
+    ],
+    "6": [
+     4,
+     7,
+     7
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     100,
+     100,
+     100
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2
+   },
+   "puntos_por_destruir_tipo9": 8,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 18,
+    "y": 37
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": true,
+    "x": 20,
+    "y": 32,
+    "portatil": false,
+    "umbral_dano": 1,
+    "puntos_al_destruir": 15,
+    "nombre": "RADIACTIVO",
+    "gancho_destruir_o_soltar": "0:EEFC",
+    "sprite_bank4": "4:DC06"
+   },
+   "multiplicador_supervivientes": 0,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": null,
+   "objetivo_principal_rutina": "0:DAC3",
+   "objetivo_principal": {
+    "formula": "puntuacion>=30 (1 grupo)",
+    "detalle": "valor = puntuacion del grupo (9421); con 1 grupo activo 0 si < 30"
+   },
+   "secundaria_rutina": "0:DA93",
+   "secundaria": {
+    "formula": "c7",
+    "detalle": "k7 (+0x37): cab[0x36] puntos al destruir el objeto de mision (D332)"
+   },
+   "secundaria_texto": "Localiza y\rdestruye la fuente\rradiactiva. Bastan\rdos o ms disparos\rpara destruir la\rfuente de RA.",
+   "init_rutina": null,
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      20,
+      6
+     ],
+     [
+      33,
+      6
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      22,
+      26
+     ],
+     [
+      6,
+      29
+     ],
+     [
+      14,
+      29
+     ],
+     [
+      6,
+      36
+     ],
+     [
+      29,
+      36
+     ],
+     [
+      35,
+      32
+     ]
+    ],
+    "verticales_xy": [
+     [
+      3,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      30,
+      8
+     ],
+     [
+      26,
+      13
+     ],
+     [
+      33,
+      15
+     ],
+     [
+      11,
+      21
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      12,
+      32
+     ],
+     [
+      17,
+      32
+     ],
+     [
+      23,
+      32
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 40,
+     "x": 18,
+     "y": 37,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 3,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 8,
+   "puertas_exteriores_vecino_0x20": [
+    {
+     "tipo": "H",
+     "x": 20,
+     "y": 37
+    }
+   ],
+   "registro": "0:EF14",
+   "cab_bytes_0_4": "0f05001628",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     14,
+     14,
+     14
+    ],
+    "2": [
+     8,
+     8,
+     8
+    ],
+    "3": [
+     32,
+     32,
+     32
+    ],
+    "4": [
+     3,
+     3,
+     3
+    ],
+    "5": [
+     2,
+     2,
+     2
+    ],
+    "6": [
+     3,
+     3,
+     3
+    ],
+    "7": [
+     0,
+     0,
+     0
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 0,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": false,
+    "x": 0,
+    "y": 0
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": true,
+    "x": 13,
+    "y": 35,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 20,
+    "nombre": "ENERGIA NUCLEAR",
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": "4:DC06"
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "HUEVOS",
+   "objetivo_principal_rutina": "0:DAA2",
+   "objetivo_principal": {
+    "formula": "c2",
+    "detalle": "puntos de muerte de Robagenes (k2 = +0x32)"
+   },
+   "secundaria_rutina": "0:DA93",
+   "secundaria": {
+    "formula": "c7",
+    "detalle": "k7 (+0x37): cab[0x36] puntos al destruir el objeto de mision (D332)"
+   },
+   "secundaria_texto": "Busca y destruye\rel paquete de\renerga nuclear,\rpara lo que\rnecesitars dos o\rms disparos.",
+   "init_rutina": "0:EF8B",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      32,
+      10
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      15,
+      13
+     ],
+     [
+      30,
+      13
+     ],
+     [
+      24,
+      19
+     ],
+     [
+      33,
+      19
+     ],
+     [
+      14,
+      22
+     ],
+     [
+      25,
+      28
+     ],
+     [
+      18,
+      31
+     ],
+     [
+      33,
+      31
+     ],
+     [
+      31,
+      36
+     ],
+     [
+      20,
+      37
+     ]
+    ],
+    "verticales_xy": [
+     [
+      5,
+      7
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      30,
+      5
+     ],
+     [
+      35,
+      2
+     ],
+     [
+      35,
+      7
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      27,
+      15
+     ],
+     [
+      36,
+      15
+     ],
+     [
+      4,
+      24
+     ],
+     [
+      8,
+      23
+     ],
+     [
+      17,
+      25
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      31,
+      21
+     ],
+     [
+      36,
+      27
+     ],
+     [
+      8,
+      32
+     ],
+     [
+      11,
+      34
+     ],
+     [
+      15,
+      33
+     ],
+     [
+      26,
+      33
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 18,
+     "y": 34,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 1,
+     "x": 20,
+     "y": 34,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 2,
+     "x": 22,
+     "y": 34,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 3,
+     "x": 24,
+     "y": 34,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 9,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:EFE6",
+   "cab_bytes_0_4": "14050f0f14",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     14,
+     14,
+     14
+    ],
+    "2": [
+     0,
+     0,
+     0
+    ],
+    "3": [
+     32,
+     32,
+     32
+    ],
+    "4": [
+     3,
+     6,
+     6
+    ],
+    "5": [
+     2,
+     4,
+     4
+    ],
+    "6": [
+     0,
+     3,
+     3
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 0,
+    "3": 3,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 2,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 24,
+    "y": 22
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": false,
+    "x": 0,
+    "y": 0,
+    "portatil": false,
+    "umbral_dano": 0,
+    "puntos_al_destruir": 0,
+    "nombre": null,
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": null
+   },
+   "multiplicador_supervivientes": 1,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "HUEVOS",
+   "objetivo_principal_rutina": "0:DAD8",
+   "objetivo_principal": {
+    "formula": "c8==12 (1 grupo)",
+    "detalle": "k8; con 1 grupo solo vale si == 12 (6 huevos x 2 pts)"
+   },
+   "secundaria_rutina": "0:DAEB",
+   "secundaria": {
+    "formula": "c2>=30 (1 grupo)",
+    "detalle": "k2; con 1 grupo solo vale si >= 30 (10 Robagenes x 3 pts)"
+   },
+   "secundaria_texto": "Mata tantos\rAbsorbealmas\radultos como sea\rposible. Si slo\rse despliega un\requipo de marinos\ral menos deben\rdestruirse diez\rabosrbealmas\radultos.",
+   "init_rutina": "0:F05D",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      19,
+      9
+     ],
+     [
+      32,
+      12
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      22,
+      15
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      33,
+      33
+     ],
+     [
+      6,
+      36
+     ]
+    ],
+    "verticales_xy": [
+     [
+      8,
+      5
+     ],
+     [
+      30,
+      7
+     ],
+     [
+      36,
+      8
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      15,
+      25
+     ],
+     [
+      9,
+      26
+     ],
+     [
+      33,
+      23
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 19,
+     "y": 20,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 1,
+     "x": 20,
+     "y": 28,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 2,
+     "x": 25,
+     "y": 31,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 3,
+     "x": 27,
+     "y": 24,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 4,
+     "x": 23,
+     "y": 25,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 5,
+     "x": 31,
+     "y": 22,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 40,
+     "x": 24,
+     "y": 22,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 1,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 10,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:F0AC",
+   "cab_bytes_0_4": "140505001e",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     14,
+     14,
+     14
+    ],
+    "2": [
+     8,
+     8,
+     8
+    ],
+    "3": [
+     3,
+     3,
+     3
+    ],
+    "4": [
+     7,
+     10,
+     10
+    ],
+    "5": [
+     3,
+     5,
+     5
+    ],
+    "6": [
+     3,
+     6,
+     6
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 5
+   },
+   "puntos_por_destruir_tipo9": 0,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 15,
+    "y": 4
+   },
+   "zona_objetivo_rect": null,
+   "objeto": {
+    "presente": true,
+    "x": 15,
+    "y": 1,
+    "portatil": false,
+    "umbral_dano": 2,
+    "puntos_al_destruir": 15,
+    "nombre": "PUNTO DEBIL",
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": "4:DAF6"
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": null,
+   "objetivo_principal_rutina": "0:DA93",
+   "objetivo_principal": {
+    "formula": "c7",
+    "detalle": "k7 (+0x37): cab[0x36] puntos al destruir el objeto de mision (D332)"
+   },
+   "secundaria_rutina": "0:DA5A",
+   "secundaria": {
+    "formula": "c6",
+    "detalle": "puntos de muerte del Acorazado (contador k6 = grupo+0x36)"
+   },
+   "secundaria_texto": "Busca y destruye\rel Acorazado.",
+   "init_rutina": null,
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      22,
+      4
+     ],
+     [
+      32,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      17,
+      11
+     ],
+     [
+      25,
+      11
+     ],
+     [
+      32,
+      12
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      11,
+      21
+     ],
+     [
+      32,
+      21
+     ],
+     [
+      14,
+      27
+     ],
+     [
+      25,
+      27
+     ],
+     [
+      19,
+      30
+     ]
+    ],
+    "verticales_xy": [
+     [
+      8,
+      5
+     ],
+     [
+      20,
+      13
+     ],
+     [
+      28,
+      14
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      17,
+      23
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      30,
+      23
+     ],
+     [
+      3,
+      32
+     ],
+     [
+      9,
+      32
+     ],
+     [
+      30,
+      32
+     ],
+     [
+      36,
+      32
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 40,
+     "x": 15,
+     "y": 4,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 2,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 11,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:F155",
+   "cab_bytes_0_4": "1405001928",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     0,
+     0,
+     0
+    ],
+    "4": [
+     4,
+     4,
+     7
+    ],
+    "5": [
+     1,
+     1,
+     3
+    ],
+    "6": [
+     3,
+     3,
+     3
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 5
+   },
+   "puntos_por_destruir_tipo9": 0,
+   "armadura_tipo9": 0,
+   "acorazado": {
+    "presente": true,
+    "x": 15,
+    "y": 28
+   },
+   "zona_objetivo_rect": {
+    "x": 22,
+    "y": 26,
+    "w": 4,
+    "h": 10
+   },
+   "objeto": {
+    "presente": true,
+    "x": 25,
+    "y": 31,
+    "portatil": false,
+    "umbral_dano": 1,
+    "puntos_al_destruir": 15,
+    "nombre": "PANEL",
+    "gancho_destruir_o_soltar": "0:F1CC",
+    "sprite_bank4": "4:DD16"
+   },
+   "multiplicador_supervivientes": 2,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": null,
+   "objetivo_principal_rutina": "0:DA93",
+   "objetivo_principal": {
+    "formula": "c7",
+    "detalle": "k7 (+0x37): cab[0x36] puntos al destruir el objeto de mision (D332)"
+   },
+   "secundaria_rutina": "0:DAFE",
+   "secundaria": {
+    "formula": "c5==6",
+    "detalle": "20 si k5 == 6 (3 Androides x 2 pts)"
+   },
+   "secundaria_texto": "Hay tres Androides\ra bordo infestados\rpor un virus\rinformtico que no\rdebe abandonar la\rnave aliengena.\rBusca y destruye\rlos tres\rAndroides.",
+   "init_rutina": null,
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      5,
+      6
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      28,
+      6
+     ],
+     [
+      33,
+      6
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      31,
+      17
+     ],
+     [
+      24,
+      22
+     ],
+     [
+      31,
+      22
+     ],
+     [
+      36,
+      22
+     ],
+     [
+      16,
+      25
+     ],
+     [
+      23,
+      25
+     ],
+     [
+      28,
+      25
+     ],
+     [
+      23,
+      36
+     ]
+    ],
+    "verticales_xy": [
+     [
+      21,
+      6
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      4,
+      27
+     ],
+     [
+      8,
+      26
+     ],
+     [
+      8,
+      33
+     ],
+     [
+      11,
+      33
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      21,
+      33
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      34,
+      28
+     ],
+     [
+      34,
+      35
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 40,
+     "x": 15,
+     "y": 28,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 4,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "mision": 12,
+   "puertas_exteriores_vecino_0x20": [],
+   "registro": "0:F214",
+   "cab_bytes_0_4": "1405001628",
+   "puntos_minimos": 100,
+   "limite_turnos": 40,
+   "aliens_por_tipo_y_grupos": {
+    "1": [
+     28,
+     28,
+     28
+    ],
+    "2": [
+     16,
+     16,
+     16
+    ],
+    "3": [
+     32,
+     32,
+     32
+    ],
+    "4": [
+     4,
+     7,
+     7
+    ],
+    "5": [
+     1,
+     3,
+     3
+    ],
+    "6": [
+     3,
+     3,
+     6
+    ],
+    "7": [
+     1,
+     1,
+     1
+    ],
+    "8": [
+     0,
+     0,
+     0
+    ]
+   },
+   "puntos_por_muerte_tipo": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 4
+   },
+   "puntos_por_destruir_tipo9": 10,
+   "armadura_tipo9": 1,
+   "acorazado": {
+    "presente": true,
+    "x": 25,
+    "y": 30
+   },
+   "zona_objetivo_rect": {
+    "x": 1,
+    "y": 31,
+    "w": 7,
+    "h": 8
+   },
+   "objeto": {
+    "presente": true,
+    "x": 35,
+    "y": 36,
+    "portatil": true,
+    "umbral_dano": 2,
+    "puntos_al_destruir": 15,
+    "nombre": "\"CUBO DEL CAOS!",
+    "gancho_destruir_o_soltar": null,
+    "sprite_bank4": "4:DB7E"
+   },
+   "multiplicador_supervivientes": 1,
+   "puntos_por_baja_propia": 0,
+   "nombre_entidad_tipo9": "PANEL",
+   "objetivo_principal_rutina": "0:DA93",
+   "objetivo_principal": {
+    "formula": "c7",
+    "detalle": "k7 (+0x37): cab[0x36] puntos al destruir el objeto de mision (D332)"
+   },
+   "secundaria_rutina": "0:DA76",
+   "secundaria": {
+    "formula": "c8",
+    "detalle": "k8 (+0x38): puntos acumulados por destruir entidades de tipo 9 (cab[0x29] cada una)"
+   },
+   "secundaria_texto": "Activa la\rautodestruccin en\rla sala de control\rdestruyendo el\rpanel de control\rcon dos o ms\rdisparos.",
+   "init_rutina": "0:F28B",
+   "puertas_listas": {
+    "horizontales_xy": [
+     [
+      3,
+      9
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      27,
+      6
+     ],
+     [
+      34,
+      4
+     ],
+     [
+      34,
+      9
+     ],
+     [
+      19,
+      7
+     ],
+     [
+      19,
+      12
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      10,
+      15
+     ],
+     [
+      36,
+      15
+     ],
+     [
+      10,
+      20
+     ],
+     [
+      25,
+      21
+     ],
+     [
+      36,
+      20
+     ],
+     [
+      2,
+      26
+     ],
+     [
+      10,
+      26
+     ],
+     [
+      35,
+      28
+     ],
+     [
+      16,
+      29
+     ],
+     [
+      11,
+      34
+     ],
+     [
+      16,
+      34
+     ]
+    ],
+    "verticales_xy": [
+     [
+      8,
+      11
+     ],
+     [
+      14,
+      9
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      22,
+      9
+     ],
+     [
+      25,
+      9
+     ],
+     [
+      31,
+      11
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      29,
+      17
+     ],
+     [
+      5,
+      23
+     ],
+     [
+      8,
+      22
+     ],
+     [
+      14,
+      22
+     ],
+     [
+      30,
+      24
+     ],
+     [
+      14,
+      31
+     ],
+     [
+      33,
+      30
+     ],
+     [
+      8,
+      36
+     ],
+     [
+      19,
+      36
+     ],
+     [
+      29,
+      35
+     ]
+    ],
+    "nota": "pares (x,y) de la lista A7A2; 1a lista: la puerta ocupa (x,y),(x+1,y); 2a: (x,y),(x,y+1); bit 7 de x = abierta"
+   },
+   "entidades_iniciales_1_grupo_BA": [
+    {
+     "idx": 0,
+     "x": 1,
+     "y": 35,
+     "tipo_real": 9,
+     "estado_tipo": 0,
+     "vida": 1,
+     "orientacion": 2,
+     "visible": false
+    },
+    {
+     "idx": 40,
+     "x": 25,
+     "y": 30,
+     "tipo_real": 7,
+     "estado_tipo": 0,
+     "vida": 3,
+     "orientacion": 4,
+     "visible": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# T003 — Gráficos a QL
+Entrada `analisis/spacecrusade/assets/graficos/` (tiles, sprites con alfa, fuente, pantallas). Salida: `assets/` con Makefile y `assets/build/*.bin|.h` Mode 8 (contrato C1/C2): tiles 16x16, sprites 16x16 con máscara, fuente 8x8, pantalla de título y las de interfaz que se necesiten (o tilemap). Verificar visualmente los PNG QL y que el contraste verde pared/cian suelo se distingue sin brillo.

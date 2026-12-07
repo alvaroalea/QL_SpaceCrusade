@@ -1,0 +1,38 @@
+# Decisiones de diseño
+
+| # | Decisión | Motivo |
+|---|---|---|
+| D1 | Rutas de documentación en `doc/` (singular), como pidió el usuario, aunque CLAUDE.md mencionaba `docs/` | Instrucción explícita del usuario. Después se unificó `docs/` dentro de `doc/`. |
+| D2 | Se analiza la versión 128K (Side 1) como principal; la 48K solo para contrastar | El usuario indicó que la 128K probablemente basta. |
+| D3 | Configuración objetivo: QL "Por Defecto" (640 KB, QSound en `$C0000`, ratón QIMSI/QIMI, disco .WIN) y distribución además en .img (720 KB) | Petición del usuario ("standar, 640Kb, Qsound, ratón"). |
+| D4 | Lógica en C89 portable (compila en PC con gcc -std=c89 -pedantic); capa HAL separada para QL | Regla de CLAUDE.md; permite probar la lógica en PC. |
+| D5 | La IA/movimiento/visión no se extrajeron del Z80 en T001; se lanza un segundo análisis dirigido (T002) y, si no basta, se implementan según las reglas del juego de mesa con los datos extraídos | Evitar bloquear el port; jugabilidad > fidelidad exacta de IA. |
+| D6 | Mode 8 (256x256 8 col.) con layout 1:1 del Spectrum; RNG propio en lugar del registro R | El juego usa 256x192, 7 colores. Mode 8 evita reescalado. |
+| D7 | Orden: contratos → (T002 análisis IA ‖ T003 gráficos ‖ T004 lógica base) → HAL/UI → IA → perfil → asm → sonido → imágenes | Paralelizar tareas que no comparten ficheros ni emulador. |
+| D8 | Los dados conservan el sesgo del RNG original (`rand(6)` con 7 bits: cubos 22/21/21/22/21/21 de 128; ataque 0 = 67,2 %, defensa 3 = 17,2 %) | Fidelidad al original; los tests comparan con la distribución exacta. |
+| D9 | Structs de marino/grupo lógicas, no byte-exactas con el Z80 | El análisis no cierra la disposición; no se necesita compatibilidad binaria. |
+| D10 | Colocación de aliens limitada a 64 entidades (en M7/M12 se colocan 64 de 155/85); admite androide | Hueco de entidades fijo; regla original *(?)*. Revisar con T002. |
+| D11 | Gráficos a escala 1:1 (tiles 16x16 enteros), perfil pixelart sin tramado; el píxel Mode 8 (0,75) alarga la imagen en vertical respecto al Spectrum | Mantener tiles enteros y layout C1; reescalar a 16x21 rompería la rejilla. Revisar tras ver el juego en sQLux. |
+| D12 | Mapas de misión NO van en paquetes gráficos; los genera el programador desde JSON. Claves de paquete = ordinal alfabético; tabla id→clave generada en `src/data` | Huecos en los ids de tiles/sprites. |
+| D13 (sustituye a D11) | Corrección de aspecto pedida por el usuario: Spectrum 256x192 → QL 256x256 (×4/3 vertical); tiles/sprites 16x16 → 16x21; interfaz con Y escalada | El píxel del QL es más alto que ancho en Mode 8; así el juego sale «cuadrado». Error de redondeo 21 vs 21,33 (3 px en la vista 9x9). |
+| D14 | Terminología: «Robagenes» en lugar de «Absorbealmas» (traducción errónea del original); glosario en `doc/glosario.md`, sustitución en textos del port y en `analisis/` | Petición del usuario. |
+| D15 | Fuente 8x11 (factor 11/8) en lugar de 4/3 (10,67); marco de pantalla con Y=4/3 exacto, contenido de la vista con rejilla de 21 px (desfase ≤3 px, se compensa en HAL) | Glifos enteros. |
+| D16 | Dibujo directo a `$20000` por ahora (sin doble buffer F3); ratón elegido por variable SuperBASIC `M$` ("qimsi"/"qimi"), sin autodetección | La detección por `$FEDF` da falsos positivos con TK2; el doble buffer se evaluará tras perfilar. |
+| D17 | Redibujo del mapa por tiles sucios + `hal_blit` en asm (c-a-68k) tras perfilar | 410 ms por mapa 9x9 en C es inviable para jugar. |
+| D18 | Simplificaciones de T006: sin cartas/equipo/órdenes, Acorazado 1 celda, grupos 2-3 sin rampa (celdas libres cercanas), eventos propios con el contador original, aliens no abren puertas, objetivos M4/M6/M10/M11 inventados (objeto en celda más lejana) | El análisis Z80 no cubre esas partes; jugabilidad sobre fidelidad. Pendiente de mejora si hay tiempo. |
+| D19 | El grupo desplegado se tiene que mover varias pasadas en el turno 1 (marinos de atrás bloqueados por los de delante) | Comportamiento del original (hallazgo T006); la UI debe permitirlo. |
+| D20 | `hal_rect/blit/tile/sprite` exigen x y w múltiplos de 4 (error -1); glifos/texto admiten cualquier x | Mode 8 empaqueta 4 px por palabra; el texto necesita posición libre. |
+| D21 | Siguiente iteración: perfilar y optimizar primero algorítmicamente en C (visión, flood-fill, IA), luego asm en las rutinas medidas | Regla CLAUDE.md: correcto en C, medido, luego asm. 9,3 s por turno alien es injugable. |
+| D22 | Fuente editable de gráficos = UNA hoja PNG por conjunto (cuadrícula con separadores negros de 1 px + JSON); los PNG sueltos pasan a ser temporales. Regresión: paquetes `.bin` idénticos byte a byte | Petición del usuario: facilitar la edición. |
+| D23 | Menús, misión y resultado se componen en el juego desde tiles 8x8/iconos/texto (tilemaps), no desde volcados de 256x256 (`menus.bin` 360 KB, `juego.bin` 65 KB); solo título/carga quedan como bitmap | Petición del usuario: ahorro de RAM y disco. |
+| D24 | Se analiza y portará el modo isométrico 3D (botón inferior derecha del tablero) | Petición del usuario; no estaba en el análisis T001/T002. |
+| D25 | Las hojas editables están en la resolución ORIGINAL del Spectrum (celdas 16x16 / 8x8); el escalado vertical 4/3 (16x21 / 8x11) se aplica al convertir | Se edita el píxel-art original sin deformar; la conversión es automática. Si el usuario prefiere editar a resolución QL, cambiar el origen de las hojas. |
+| D26 (corrige D13/D25) | Factor vertical 21/16 = 1,3125 (8→10,5; 16→21), pantalla Spectrum → 256x252 en QL. Estructura: `Original/` (hojas a resolución original), `QL-PNG/` (hojas adaptadas, automáticas), `QL-Manual/` (retoques del usuario, prioridad) | Aclaración del usuario sobre el diseño del proyecto de gráficos (CLAUDE.md). Los tiles 16x21 ya cumplían; las pantallas completas (256x256) y la fuente 8x11 se ajustan en Parte B. |
+| D27 | Visión con rayos cortados a la distancia necesaria + regiones transparentes 8-conexas para descartar rayos; minimapa con caché | Mayor ganancia medida (sc_vision_r 57-74 % del perfil). |
+| D28 | Siguiente paso: asm (c-a-68k) solo en `sc_vision_r`, `sc_alcance`, `hal_blit`, `hal_glyph_h`; luego C incremental para `sc_regiones_calcular` | Rutinas calientes medidas en T008. |
+| D29 | Asm 68000 generado desde `tools/gen_asm.py` (no editar `.asm` a mano); activar con `ASM=1`/`-DSC_ASM`; el C queda como referencia y como fallback ante direcciones impares/recortes | Regla CLAUDE.md (C de referencia + test de equivalencia). |
+| D30 | `iso.bin` se lee por imagen bajo demanda (≤15 KB por escena) en lugar de cargarse entero (99 KB) | Ahorro de RAM (petición del usuario). |
+| D31 | Pendiente de decidir alcance final: mecánicas no analizadas (cartas de equipo/órdenes, eventos reales, objetivos específicos de misión) se analizan en T014 y se implementan si el análisis es fiable | Objetivo del usuario: versión 100 % funcional y jugable. |
+| D32 | Sonido en formato propio SCS1 (los .psg son volcados AY del Spectrum, no PT3; el reproductor de qlsound no sirve); título completo sin recortar (52 KB, cargado solo mientras suena) | Fidelidad; RAM sobra. Solo QSound a 750 kHz. |
+| D33 | Se sustituyen las simplificaciones D18 por las reglas reales de T014 (misiones, eventos, órdenes/equipo, Acorazado 2x2); lo (P) se implementa como se lee y se anota | Mayor fidelidad con evidencia ejecutada. |
+| D34 | Ante conflicto entre `09_reglas_juego.md` y `11_misiones_cartas.md` prevalece el 11 (más reciente y ejecutado): sin evento en el turno 1, ganan todos los grupos empatados | Elección del implementador (P), anotada. |

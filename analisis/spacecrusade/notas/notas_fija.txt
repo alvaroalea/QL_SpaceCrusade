@@ -1,0 +1,64 @@
+# Notas manuales de la region fija (org 0x4000). Formato: <dir_hex> <tipo c|b|t|w> <titulo>   /   @ <dir> label=NOMBRE
+# (confirmado = ejecutado en el oraculo; ver 03_rutinas.md)
+6600 c inicio: DI, borde 0, init, titulo, creditos, disolucion y menu de control
+687F c init_sistema: descomprime reproductor de titulo (bank6:E7EB), limpia variables, IM2 (I=0x90), grupos por defecto
+68BB c reset_marino: pone a cero el registro de entidad IX (162 bytes)
+6705 c n_grupos_activos: A = numero de grupos con bit7 de (IX+0D)
+67A1 c cargar_mision: A = 0..11; copia la cabecera de 119 bytes de bank0:E1A8[A] a 0xA745
+6B4B c informe_mision: pantalla de resultados, rango, puntos
+7626 c mapa_desde_capa: limpia 0x9EBD, descomprime bank0:E1C0 y expande 2 bits/celda
+781A c colocar_aliens_aleatorio
+7860 c crear_alien: alta de entidad (IX) con tipo C en (E,D)
+778B c para_cada_entidad: aplica HL a las 40 entidades y al objetivo
+78BD c para_cada_marino_todos: aplica HL a los 3 grupos x 5 marinos
+78EA c para_cada_marino_grupo: aplica HL a los 5 marinos del grupo IX
+7FD4 c unpack: descompresor LZ (HL origen, DE destino, fin en byte 0)
+8372 c rects: lista de rectangulos [x,y,w,h] -> rect_fill
+8392 c rect_fill: DE=(fila,col) BC=(alto,ancho) atributo (IY+0x56)
+84BC c print_str: HL cadena, DE=(fila,col)
+860E c menu_cursor_inicio
+862D c menu_cursor_paso: cursor y hit-test (tabla 0x9EBB)
+8B65 b tabla de eventos de alien: byte 3 + 13 x [contador, handler16]
+8B8D c handlers de eventos de alien
+9000 b tabla de vectores IM2 (257 bytes 0x91)
+9101 c isr: ISR IM2 (teclado, joystick, musica, contador de cuadros)
+9191 c isr_vector: JP 0x9101
+9202 c mul8: HL = H*L
+9219 c cambia_banco: A=valor bajo; (0x5B5C) y OUT 0x7FFD
+922E c page0
+9233 c page1
+9238 c page3
+923D c page4
+9242 c page6
+9348 t nombres de marinos de cada grupo (texto con terminador 0)
+93ED c mensaje: A=indice de mensaje (bank3:C568)
+9421 c puntos_grupo: HL = puntuacion del grupo IX
+9490 c evento_alien: sortea 1 de 13 eventos
+9548 c add_hl_a
+954F c jp_hl
+9550 c jp_de
+955B c tabla_stride_a: HL += A*[HL-1]
+9594 c tabla_stride_de: HL = HL + D*[HL-1] + E
+95A3 c rnd: A aleatorio 0..255 (usa R)
+95C5 c rand_n: A=n -> A in [0,n)
+95D4 c tirada_combate
+9727 w caras de los dados (3 punteros a graficos)
+972F c mostrar_suma_dados
+9743 c clic_en_dado_relanzar
+97CA c dado_ataque
+97D4 c dado_defensa
+9815 c leer_teclado: 8 semifilas -> 0x9E98..
+9825 c leer_joystick: 5 registros [puerto, mascara] -> IY+0..4
+98A8 c combinar_teclas: tabla 0x98CC
+9B9E c celda_ptr: E=x D=y -> HL = 0x9EBD + y*40 + x, CF = valido
+9DBF b variables del juego (IY = 0x9DBF) y mapa 0x9EBD..0xA4FC, entidades, grupos
+@ 6600 label=INICIO
+@ 687F label=INIT_SISTEMA
+@ 7FD4 label=UNPACK
+@ 9101 label=ISR
+@ 95A3 label=RND
+@ 95C5 label=RAND_N
+@ 95D4 label=TIRADA_COMBATE
+@ 9B9E label=CELDA_PTR
+@ 93ED label=MENSAJE
+@ 9490 label=EVENTO_ALIEN

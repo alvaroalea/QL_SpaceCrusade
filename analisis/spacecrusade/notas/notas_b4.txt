@@ -1,0 +1,17 @@
+# bank 4 (org 0xC000)
+C000 b iconos y graficos de interfaz
+CD9C w tabla de 128 punteros a tiles (36 bytes)
+CDF0 w 12 punteros a conjuntos de sprites
+CED4 b datos de tiles (36 bytes cada uno)
+D378 b 33 sprites de 68 bytes (attr, mascara, imagen, attr)
+DD43 b tabla de zonas pulsables del juego
+DD5A b mapa del interfaz comprimido (flujo LZ)
+DF96 b atributos del interfaz comprimidos
+DFBF b cabecera del flujo literal (2A CC = 2796 bytes literales)
+DFC1 c dibujo de la vista 9x9
+E000 c dibuja_tile
+E0B2 c casillas_aterrizaje
+E14F c dibuja_unidad
+E1E0 c compone_mascara
+E12F b orientaciones de sprites
+@ E000 label=DIBUJA_TILE

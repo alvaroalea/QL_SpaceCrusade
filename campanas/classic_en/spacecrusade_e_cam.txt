@@ -1,0 +1,23 @@
+# Space Crusade QL - campaign. Format: doc/campanas.md (in Spanish)
+
+[campana]
+titulo = Space Crusade - Classic campaign
+autor = Space Crusade QL
+idioma = en
+misiones = 12
+descripcion = The 12 missions of the original game (English edition).
+
+[misiones]
+# N = binary_file  source_text
+1 = spacecrusade_e_sc1 mision_01.txt
+2 = spacecrusade_e_sc2 mision_02.txt
+3 = spacecrusade_e_sc3 mision_03.txt
+4 = spacecrusade_e_sc4 mision_04.txt
+5 = spacecrusade_e_sc5 mision_05.txt
+6 = spacecrusade_e_sc6 mision_06.txt
+7 = spacecrusade_e_sc7 mision_07.txt
+8 = spacecrusade_e_sc8 mision_08.txt
+9 = spacecrusade_e_sc9 mision_09.txt
+10 = spacecrusade_e_scA mision_10.txt
+11 = spacecrusade_e_scB mision_11.txt
+12 = spacecrusade_e_scC mision_12.txt

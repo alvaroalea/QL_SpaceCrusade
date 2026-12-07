@@ -1,0 +1,2 @@
+# reproductor AY + tema de titulo (5684 bytes), org 0xC000. Sin analizar: ver bank6 in-game para la entrada
+C000 c reproductor y datos (sin separar)

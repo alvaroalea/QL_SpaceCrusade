@@ -1,0 +1,8 @@
+# Graficos de interfaz (fuentes, marcos, iconos/botones/insignias/retratos, tileset del marco del tablero). pantallas/*.png = reconstruccion 256x192 desde las ops del original.
+# nombre.png ancho alto  celda_w celda_h separador(px)  json  (pixel 1x1, relacion de aspecto 1,0; separadores negros opacos de 1 px; fondo de celda transparente)
+fuente_hoja.png 145 145  8 8 1  ../../json/ui/fuente.json
+fuente_grande_hoja.png 81 43  4 6 1  ../../json/ui/fuente_grande.json
+marco_tiles_hoja.png 73 19  8 8 1  ../../json/ui/marco_tiles.json
+ui_bloques_hoja.png 329 176  40 24 1  ../../json/ui/ui_bloques.json
+ui_bloques_grandes_hoja.png 517 51  128 24 1  ../../json/ui/ui_bloques_grandes.json
+tablero_marco_tileset_hoja.png 145 46  8 8 1  ../../json/ui/tablero_marco.json

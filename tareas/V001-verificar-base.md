@@ -1,0 +1,2 @@
+# V001 — Verificar T004 (lógica base) + T005 (HAL)
+Contra tareas/T004, T005, doc/contratos.md. Ejecutar `make pc`, `make hal-pc`, tests en sQLux (una sola instancia de sQLux; hay otros sQLux de otro proyecto, no tocarlos), ampliar casos límite (celda_ptr límites, rng, blit con recortes y x no múltiplo de 4, máscara, mapas 12 misiones frente a los JSON). Comprobar que los tiles de assets/build son 16x21 y que hal_blit los dibuja correctamente. No arreglar. Veredicto APROBADO/FALLA con casos.

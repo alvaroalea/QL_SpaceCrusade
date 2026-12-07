@@ -1,0 +1,14 @@
+# bank 0 (org 0xC000)
+C000 c refrescar_zonas: dibuja zonas de aterrizaje de los 3 grupos
+C068 c rect_celdas: aplica rutina sobre rectangulo del mapa
+C3CD c seleccionar_marino: A=1..5
+C3F6 c guardar_marino
+CD80 c disparo
+CFAD c tirada_y_efecto
+D9F0 c disolucion_pantalla
+E094 b tabla de armas (stride 10)
+E0FF b tabla de tipos de alien (stride 6)
+E12F b (parte de la tabla de aliens / orientaciones)
+E1A8 w tabla de 12 punteros a registros de mision
+E1C0 b mapas comprimidos (flujo LZ de 4800 bytes -> 12 x 400)
+@ C3CD label=SELECCIONAR_MARINO

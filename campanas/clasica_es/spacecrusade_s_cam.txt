@@ -1,0 +1,23 @@
+# Space Crusade QL - campana. Formato: doc/campanas.md
+
+[campana]
+titulo = Space Crusade - Campaña clásica
+autor = Space Crusade QL
+idioma = es
+misiones = 12
+descripcion = Las 12 misiones del juego original.
+
+[misiones]
+# N = fichero_binario  fuente_texto
+1 = spacecrusade_s_sc1 mision_01.txt
+2 = spacecrusade_s_sc2 mision_02.txt
+3 = spacecrusade_s_sc3 mision_03.txt
+4 = spacecrusade_s_sc4 mision_04.txt
+5 = spacecrusade_s_sc5 mision_05.txt
+6 = spacecrusade_s_sc6 mision_06.txt
+7 = spacecrusade_s_sc7 mision_07.txt
+8 = spacecrusade_s_sc8 mision_08.txt
+9 = spacecrusade_s_sc9 mision_09.txt
+10 = spacecrusade_s_scA mision_10.txt
+11 = spacecrusade_s_scB mision_11.txt
+12 = spacecrusade_s_scC mision_12.txt

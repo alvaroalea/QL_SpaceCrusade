@@ -1,0 +1,2 @@
+# T004 — Lógica base en C89 (PC primero)
+Implementar en `src/logic/`: types.h, sc_rng, sc_dados (contrato C4; test estadístico contra las probabilidades del oráculo en `analisis/spacecrusade/05_mecanicas.md` §2-3), sc_mapa (carga de misión desde `src/data/mision_NN.c` generado por script desde los JSON de las 12 misiones; celda_ptr, tipos de celda), estructuras de grupos/marinos/aliens (04_estructuras.md). Compilar con gcc `-std=c89 -pedantic -Wall` y con qcc. Tests en `tests/`. Sin HAL todavía. Informe: qué se ejecutó de verdad.

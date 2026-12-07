@@ -1,0 +1,134 @@
+{
+ "titulo": {
+  "archivo": "titulo.psg",
+  "cuadros": 9990,
+  "bucle": "todo el volcado salvo los primeros ~6 cuadros de inicializacion; periodo exacto 9984 cuadros (199,68 s)"
+ },
+ "sfx": {
+  "0": {
+   "archivo": "sfx_00.psg",
+   "cuadros": 5,
+   "puntero_bank6_C578_tabla": null
+  },
+  "1": {
+   "archivo": "sfx_01.psg",
+   "cuadros": 9,
+   "puntero_bank6_C578_tabla": null
+  },
+  "2": {
+   "archivo": "sfx_02.psg",
+   "cuadros": 5,
+   "puntero_bank6_C578_tabla": null
+  },
+  "3": {
+   "archivo": "sfx_03.psg",
+   "cuadros": 5,
+   "puntero_bank6_C578_tabla": null
+  },
+  "4": {
+   "archivo": "sfx_04.psg",
+   "cuadros": 11,
+   "puntero_bank6_C578_tabla": null
+  },
+  "5": {
+   "archivo": "sfx_05.psg",
+   "cuadros": 12,
+   "puntero_bank6_C578_tabla": null
+  },
+  "6": {
+   "archivo": "sfx_06.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "7": {
+   "archivo": "sfx_07.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "8": {
+   "archivo": "sfx_08.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "9": {
+   "archivo": "sfx_09.psg",
+   "cuadros": 43,
+   "puntero_bank6_C578_tabla": null
+  },
+  "10": {
+   "archivo": "sfx_10.psg",
+   "cuadros": 122,
+   "puntero_bank6_C578_tabla": null
+  },
+  "11": {
+   "archivo": "sfx_11.psg",
+   "cuadros": 163,
+   "puntero_bank6_C578_tabla": null
+  },
+  "12": {
+   "archivo": "sfx_12.psg",
+   "cuadros": 4,
+   "puntero_bank6_C578_tabla": null
+  },
+  "13": {
+   "archivo": "sfx_13.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "14": {
+   "archivo": "sfx_14.psg",
+   "cuadros": 15,
+   "puntero_bank6_C578_tabla": null
+  },
+  "15": {
+   "archivo": "sfx_15.psg",
+   "cuadros": 17,
+   "puntero_bank6_C578_tabla": null
+  },
+  "16": {
+   "archivo": "sfx_16.psg",
+   "cuadros": 71,
+   "puntero_bank6_C578_tabla": null
+  },
+  "17": {
+   "archivo": "sfx_17.psg",
+   "cuadros": 11,
+   "puntero_bank6_C578_tabla": null
+  },
+  "18": {
+   "archivo": "sfx_18.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "19": {
+   "archivo": "sfx_19.psg",
+   "cuadros": 84,
+   "puntero_bank6_C578_tabla": null
+  },
+  "20": {
+   "archivo": "sfx_20.psg",
+   "cuadros": 29,
+   "puntero_bank6_C578_tabla": null
+  },
+  "21": {
+   "archivo": "sfx_21.psg",
+   "cuadros": 56,
+   "puntero_bank6_C578_tabla": null
+  },
+  "22": {
+   "archivo": "sfx_22.psg",
+   "cuadros": 12,
+   "puntero_bank6_C578_tabla": null
+  },
+  "23": {
+   "archivo": "sfx_23.psg",
+   "cuadros": 17,
+   "puntero_bank6_C578_tabla": null
+  },
+  "24": {
+   "archivo": "sfx_24.psg",
+   "cuadros": 163,
+   "puntero_bank6_C578_tabla": null
+  }
+ }
+}

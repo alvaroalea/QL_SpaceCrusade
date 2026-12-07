@@ -1,0 +1,94 @@
+# Space Crusade QL - mision 1. Formato y leyenda: doc/campanas.md
+# Se compila con: python3 -I tools/campana.py build campanas/classic_en build/final
+
+[mision]
+numero = 1
+titulo = Seek and Destroy
+objeto = 
+entidad9 = RUBBLE
+
+[briefing]
+Seek and destroy Dreadnought.
+The Aliens have blocked some
+corridors with rubble. Clear
+rubble with weapon hit of one
+or above.
+
+[secundaria]
+Destroy lone
+Android on board.
+
+[reglas]
+# ranuras: entidades iniciales; aparicion: x y ancho alto de la zona donde aparecen aliens; puntos_muerte: tipos 1..7
+# umbral: dano minimo contra el objeto; puntos_*: ver doc/campanas.md
+ranuras = 15
+refuerzos = 4
+aparicion = 0 20 40 20
+puntos_muerte = 2 2 6 3 4 6 15
+umbral = 0
+puntos_objetivo = 0
+puntos_superviviente = 2
+puntos_baja = 0
+puntos_minimos = 80
+puntos_tipo9 = 4
+armadura_tipo9 = 0
+
+[aliens]
+# aliens de cada tipo (1 Gretchin, 2 Orco, 3 Robagenes, 4 Marino Caos, 5 Comandante Caos, 6 Androide, 7 Acorazado, 8 -)
+# segun el numero de grupos de marinos (g1..g3); g0 guarda en el Spectrum los puntos por muerte (informativo)
+g0 = 20  2  2  6  3  4  6 15
+g1 = 14  8  1  4  1  1  1  0
+g2 = 14  8  1  4  1  1  1  0
+g3 = 14  8  1  4  1  1  1  0
+
+[entidades]
+# orden: indice de las entidades fijas (por defecto, en orden de lectura del mapa); x,y = 13 bytes: datos a mano
+orden = 7,10 7,11 8,11 31,10 32,10 32,11 7,29 8,29 7,30 32,29 31,30 32,30
+
+[parches]
+# x,y = tile: lo que el generador de tiles no deduce del dibujo
+6,6 = 0x19
+
+[mapa]
+#0         1         2         3         
+#0123456789012345678901234567890123456789
+      +---------+      +---------+
+      |.........|      |.........|
+      |.........|      |.........Bbbb
+   rr |..+---+..|  yy  |..+---+..Bbbb
+   rr |..|...|..|  yy  |..|...|..|
+   rr |..d...d..|  yy  |..|...|..|
++--RR-+..d...d..+--YY--+..d...d..+-----+
+|........|...|............d...d........|
+|........|...|............|...|........|
++--------+...+-----+------+...+--------+
+|......X...........|...........XX......|
+|......XX..........|............X......|
++---dd---+---------+----------+----dd--+
+|........|....................|........|
+|........|....................d........|
+|........d..+----+-dd-+----+..d........|
+|........d..|....|....|....|..|........|
+|........|..|....d....d....|..|........|
+|........|..|....d....d....|..|........|
+|........|..|....|....|....|..|........|
++---dd---+--+--+-+....+-+--+--+-+------+
+|........|.....|........|.......|......|
+|........|.....|........|.......|......|
+|........|.....|........|.......|......|
+|........|.....d........d.......d......|
+|........|.....d........d.......d......|
+|........|.....|........|.......|......|
+|........|.....|........|.......|......|
++---dd---+-----+--------+-------+--dd--+
+|......XX.......................X......|
+|......X.......................XX......|
++---dd---+..+---------+..+--dd--+------+
+|........|..|.........|..|......|......|
+|........|..|.........|..|......|......|
+|........|..d....1....d..|......|......|
+|........|..d.........d..|......d......|
+|........|..|.........|..|......d......|
+|........|..|.........|..|......|......|
+|........|..|.........|..|......|......|
++--------+--+---------+--+------+------+

@@ -53,3 +53,13 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Proyecto
+tmp/
+build/
+ref/
+__pycache__/
+assets/Original/
+assets/QL-PNG/
+.vscode/
+!Makefile.app

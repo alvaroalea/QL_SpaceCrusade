@@ -1,0 +1,94 @@
+# Space Crusade QL - mision 8. Formato y leyenda: doc/campanas.md
+# Se compila con: python3 -I tools/campana.py build campanas/clasica_es build/final
+
+[mision]
+numero = 8
+titulo = Exterminar
+objeto = ENERGIA NUCLEAR
+entidad9 = HUEVOS
+
+[briefing]
+Hay informes de una raza muy
+peligrosa de alienígenas
+apodados Robagenes a bordo.
+Elimina a todos los
+Robagenes que encuentres.
+Si sólo se despliega un equipo
+de marinos al menos diez
+Robagenes deben ser
+destruidos.
+
+[secundaria]
+Busca y destruye
+el paquete de
+energía nuclear,
+para lo que
+necesitarás dos o
+más disparos.
+
+[reglas]
+# ranuras: entidades iniciales; aparicion: x y ancho alto de la zona donde aparecen aliens; puntos_muerte: tipos 1..7
+# umbral: dano minimo contra el objeto; puntos_*: ver doc/campanas.md
+ranuras = 15
+refuerzos = 5
+aparicion = 0 22 40 18
+puntos_muerte = 1 1 4 1 1 1 4
+umbral = 0
+puntos_objetivo = 20
+puntos_superviviente = 2
+puntos_baja = 0
+puntos_minimos = 100
+puntos_tipo9 = 0
+armadura_tipo9 = 0
+
+[aliens]
+# aliens de cada tipo (1 Gretchin, 2 Orco, 3 Robagenes, 4 Marino Caos, 5 Comandante Caos, 6 Androide, 7 Acorazado, 8 -)
+# segun el numero de grupos de marinos (g1..g3); g0 guarda en el Spectrum los puntos por muerte (informativo)
+g0 = 18  1  1  4  1  1  1  4
+g1 = 14  8 32  3  2  3  0  0
+g2 = 14  8 32  3  2  3  0  0
+g3 = 14  8 32  3  2  3  0  0
+
+[mapa]
+#0         1         2         3         
+#0123456789012345678901234567890123456789
++----+--+-----+            +--+----+---+
+|....|..|.....|            |..|....|...|
+|....|..|.....|            |..|....d...|
+|....|..|.....|            |..|....d...|
+|....|..|.....|            |..|....|...|
++-dd-+..|.....|            |..d....+---+
+|....|..|.....Rrrr      bbbB..d....|...|
+|....d..d.....Rrrr  yy  bbbB..|....d...|
+|....d..d.....|     yy     |..|....d...|
+|....|..|.....|     yy     |..|....|...|
++-dd-+..+-----+-----YY-----+..+-dd-+---+
+|......................................|
+|......................................|
++---dd--+..+---dd--+..+----+--dd----+..|
+|.......|..|.......|..|....|........|..|
+|.......d..|.......|..|....d........d..|
+|.......d..|.......|..|....d........d..|
+|.......|..|.......|..|....|........|..|
+|.......|..|.......|..|....|........|..|
++---+---+..+-------+..+-dd-+---+-dd-+..|
+|...|...|......................|....|..|
+|...|...|......................d....|..|
+|...|...|..+--dd-+-----+----+..d....|..|
+|...|...d..|.....|.....|....|..|....|..|
+|...d...d..|.....|.....d....|..|....|..|
+|...d...|..|.....d.....d....|..+----+..|
+|...|...|..|.....d.....|....|..|....|..|
+|...|...|..|.....|.....|....|..|....d..|
+|...|...|..+-----+-----+-dd-+..|....d..|
++---+---+......................|....|..|
+|.......|......................|....|..|
+|.......|..+---+--dd------+..+-+-dd-+..|
+|.......d..|...|..........|..|......|..|
+|.......d..|...d..........d..|......|..|
+|.......|..d...d..X.X.X.X.d..|......|..|
+|.......|..d.2.|..........|..|......|..|
++-------+..|...|..........|..+-dd---+..|
+|..........|...+----dd----+............|
+|..........|...|          |............|
++----------+---+          +------------+

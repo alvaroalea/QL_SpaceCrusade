@@ -1,0 +1,137 @@
+{
+ "descripcion": "Bloques graficos de interfaz de bank4:C000.. (rutina 8745: [w celdas|bit7=RLE col][h px|bit7=LZ] + datos fila a fila). Color: atributo con el que se dibujo (9E15). Ver 10_ui_iso.md.",
+ "png": "ui_bloques_grandes_hoja.png",
+ "celda_w": 128,
+ "celda_h": 24,
+ "separador": 1,
+ "columnas": 4,
+ "filas": 2,
+ "ancho": 517,
+ "alto": 51,
+ "items": [
+  {
+   "id": 0,
+   "nombre": "gfx_C000",
+   "col": 0,
+   "fila": 0,
+   "x": 1,
+   "y": 1,
+   "w": 128,
+   "h": 24,
+   "bank": 4,
+   "addr": "C000",
+   "formato": "raw",
+   "w_celdas": 16,
+   "h_px": 24,
+   "bytes_en_rom": 386,
+   "atributos_usados": [
+    "45"
+   ],
+   "visto_en_pantallas": true,
+   "nota": null
+  },
+  {
+   "id": 1,
+   "nombre": "gfx_C182",
+   "col": 1,
+   "fila": 0,
+   "x": 130,
+   "y": 1,
+   "w": 48,
+   "h": 13,
+   "bank": 4,
+   "addr": "C182",
+   "formato": "raw",
+   "w_celdas": 6,
+   "h_px": 13,
+   "bytes_en_rom": 80,
+   "atributos_usados": [
+    "05"
+   ],
+   "visto_en_pantallas": true,
+   "nota": null
+  },
+  {
+   "id": 2,
+   "nombre": "gfx_C1D2",
+   "col": 2,
+   "fila": 0,
+   "x": 259,
+   "y": 1,
+   "w": 48,
+   "h": 24,
+   "bank": 4,
+   "addr": "C1D2",
+   "formato": "raw",
+   "w_celdas": 6,
+   "h_px": 24,
+   "bytes_en_rom": 146,
+   "atributos_usados": [
+    "05"
+   ],
+   "visto_en_pantallas": true,
+   "nota": null
+  },
+  {
+   "id": 3,
+   "nombre": "gfx_C2EC",
+   "col": 3,
+   "fila": 0,
+   "x": 388,
+   "y": 1,
+   "w": 56,
+   "h": 24,
+   "bank": 4,
+   "addr": "C2EC",
+   "formato": "raw",
+   "w_celdas": 7,
+   "h_px": 24,
+   "bytes_en_rom": 170,
+   "atributos_usados": [
+    "05"
+   ],
+   "visto_en_pantallas": true,
+   "nota": null
+  },
+  {
+   "id": 4,
+   "nombre": "gfx_C396",
+   "col": 0,
+   "fila": 1,
+   "x": 1,
+   "y": 26,
+   "w": 56,
+   "h": 22,
+   "bank": 4,
+   "addr": "C396",
+   "formato": "raw",
+   "w_celdas": 7,
+   "h_px": 22,
+   "bytes_en_rom": 156,
+   "atributos_usados": [
+    "05"
+   ],
+   "visto_en_pantallas": true,
+   "nota": null
+  },
+  {
+   "id": 5,
+   "nombre": "gfx_C888",
+   "col": 1,
+   "fila": 1,
+   "x": 130,
+   "y": 26,
+   "w": 64,
+   "h": 15,
+   "bank": 4,
+   "addr": "C888",
+   "formato": "RLE",
+   "w_celdas": 8,
+   "h_px": 15,
+   "bytes_en_rom": 117,
+   "atributos_usados": null,
+   "visto_en_pantallas": false,
+   "nota": "no aparece en las capturas: atributo 0x47 por defecto"
+  }
+ ]
+}
